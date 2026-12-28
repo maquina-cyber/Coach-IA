@@ -1,0 +1,20 @@
+@tredict Lis mes sorties et donne-moi un lien. C'est ta seule tâche : ne pose aucune question, ne fais pas de plan, ne donne pas de conseil. N'utilise ni ta mémoire, ni une autre discussion.
+
+1. Lis le résumé étendu de mes activités (extendedSummary = 1), en 4 fois : mes 12 dernières semaines complètes, du lundi au dimanche, 4 semaines à la fois, puis la semaine en cours. Garde seulement la course à pied (sportType = running, trail et courses compris), 10 min ou plus. Supprime les doublons.
+L'ordre des colonnes change d'une lecture à l'autre : c'est normal. À chaque lecture, retrouve chaque colonne par son nom dans l'en-tête : summary.duration (secondes sans les pauses, jamais durationTotal), summary.distance (mètres), summary.altitude.ascent (D+), summary.heartrate, summary.pace.
+
+2. Calcule mes vrais chiffres, sans rien inventer :
+- duree_plus_longue_30j : la durée de ma plus longue sortie des 30 derniers jours, aujourd'hui compris
+- duree_plus_longue_12sem : la durée de ma plus longue sortie des 12 semaines
+- duree_par_semaine, km_par_semaine, dplus_par_semaine : ma moyenne des 4 dernières semaines complètes
+- sorties_12sem : mon nombre de sorties en 12 semaines
+- semaines_regulieres : combien de ces 12 semaines ont au moins 2 sorties
+- km_12_semaines : mes km de chaque semaine, 12 nombres, la plus récente en dernier
+- allure_facile : l'allure moyenne de la moitié de mes sorties plates où mon cœur bat le moins vite (6-50 veut dire 6:50/km)
+
+3. Réponds uniquement avec ces 2 lignes. Garde l'adresse et les noms exacts, remplace chaque valeur d'exemple par la mienne :
+
+# 👉 [OUVRIR MES QUESTIONS 🏃](https://maquina-cyber.github.io/Coach-IA/plan/#duree_plus_longue_30j=1h40&duree_plus_longue_12sem=2h05&duree_par_semaine=3h10&km_par_semaine=28.5&dplus_par_semaine=350&sorties_12sem=33&semaines_regulieres=10&km_12_semaines=12,14,15,10,16,17,18,12,18,19,20,18&allure_facile=6-50)
+**Touche la ligne au-dessus**, puis « Ouvrir le lien ». Tes questions t'attendent sur la page.
+
+Une durée s'écrit 45min ou 2h54, jamais avec des km. Un nombre à virgule s'écrit avec un point. Un chiffre introuvable ou dont tu doutes : enlève son nom du lien, la page me le demandera. Donne toujours le lien, même incomplet : ne refuse jamais. Aucune sortie trouvée : le lien finit par #sorties_12sem=0. Garde le # après /plan/. N'écris jamais mon nom, mon poids, une ville ni un titre d'activité.

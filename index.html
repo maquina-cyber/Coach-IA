@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ghWAc19z8/K69sRmbTPx9+T+R40mfwiY+1NEY+bjh4o='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuto plan de course avec ChatGPT</title>
+<meta name="description" content="Tutoriel en français pour créer son plan de course à pied personnalisé avec ChatGPT et les données de sa montre via Tredict. Un message à copier dans ChatGPT, un lien, des questions à boutons, puis le plan et quatre fichiers."><meta name="robots" content="noindex"><link rel="icon" href="plan/robot.png">
+<style>
+@font-face{font-family:Inter;font-weight:100 500;font-display:swap;src:url(plan/polices/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:501 700;font-display:swap;src:url(plan/polices/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:701 900;font-display:swap;src:url(plan/polices/inter-latin-900-normal.woff2)}
+:root{color-scheme:dark;--bg:#2B303A;--card:#363C48;--deep:#1E222A;--ink:#F2F3F5;--mute:#C3C9D4;--y:#F6C61A;--line:#4A5160}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+a{color:var(--y)}h2{font:900 clamp(24px,6.4vw,30px)/1.15 Inter,sans-serif;margin:40px 0 14px;text-wrap:balance}
+p{margin:0 0 12px}
+button,.btn{min-height:52px;border:0;border-radius:26px;background:var(--y);color:#2B303A;font:800 17px/1.25 Inter,sans-serif;padding:10px 20px;cursor:pointer;display:flex;width:100%;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.no{background:none;border:2px solid var(--y);color:var(--y)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+*{-webkit-tap-highlight-color:transparent}</style></head><body><main>
+
+<style>.hero{display:flex;align-items:center;justify-content:space-between;gap:14px}h1{flex:1;font:900 clamp(31px,8.4vw,48px)/1.05 Inter,sans-serif;margin:4px 0 12px}h1 span{display:block;color:var(--y)}.hero img{flex:none;width:clamp(84px,24vw,132px);height:auto}.by{color:var(--mute)}</style>
+<div class="hero"><h1>Ton plan de course <span>sur mesure avec ChatGPT</span></h1><img src="plan/robot.png" alt="Le robot Coach IA de Yo.Maquina" width="132" height="132"></div>
+<p class="by">Débutant, 5 km, marathon, trail, ultra, backyard ou juste garder la forme : tu réponds à quelques questions, et ton plan part de ton niveau. Gratuit, avec un compte ChatGPT gratuit. Prévois un moment au calme la première fois.</p>
+<p class="by">Par <a target="_blank" rel="noopener" href="https://www.instagram.com/yo.maquina/"><b>@yo.maquina</b></a>, ultra-traileur coaché par une IA.</p>
+<a class="btn" href="#etapes">Commencer le tuto</a>
+
+<style>.ex{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 10px;scroll-padding:18px}.ex figure{flex:none;width:min(250px,68vw);margin:0;scroll-snap-align:start}.ex .im{height:356px;border-radius:14px;overflow:hidden;background:#fff}.ex .k{background:#2B303A;border:1px solid var(--line)}.ex img{width:100%;height:100%;object-fit:contain;display:block}.ex .k img{object-fit:cover}.ex .md{background:var(--deep);border:1px solid var(--line);color:var(--ink);font:13px/1.55 ui-monospace,Menlo,monospace;padding:16px;display:block}.ex .md b{color:var(--y)}.ex figcaption{padding:10px 2px 0;font-size:15px;color:var(--mute);line-height:1.4}.ex figcaption b{display:block;color:var(--ink);font-size:17px}.nav{display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}.nav span{flex:1}.nav button{width:48px;min-height:48px;padding:0;font-size:22px;flex:none}</style>
+<h2>Ton plan à l'écran, et 4 fichiers</h2>
+<div class="ex" id="ex" tabindex="0" aria-label="Exemples des 4 fichiers">
+<figure><div class="im k"><img src="tuto/ex_montagne.jpg" style="object-fit:contain;object-position:bottom" alt="Un plan dessiné comme une montagne, une étape par semaine jusqu'au drapeau"></div><figcaption><b>Ton plan à l'écran</b>Une étape par semaine, jusqu'au sommet. Touche une étape pour voir tes séances.</figcaption></figure><figure><div class="im k"><img src="tuto/ex_carte.jpg" alt="Exemple de carte de coureur : surnom La Flèche, 5 notes, 12 semaines, super-pouvoir et mission"></div><figcaption><b>Ta carte de coureur</b>Ton surnom, tes notes, ta mission. Prête pour ta story Instagram ou Facebook.</figcaption></figure>
+<figure><div class="im"><img src="tuto/ex_plan.jpg" alt="Exemple de plan : objectif, temps par semaine sur 16 semaines et règles"></div><figcaption><b>Ton plan en PDF</b>Ici, un marathon en 3 h 45. Tes 4 premières semaines jour par jour, puis la suite.</figcaption></figure>
+<figure><div class="im"><img src="tuto/ex_trail.jpg" alt="Exemple de plan de trail : 2 semaines jour par jour, avec le D+ de chaque séance et une séance en montée"></div><figcaption><b>Le même PDF, pour un trail</b>Un autre coureur. En trail et en ultra, le plan ajoute le D+ de chaque séance, des montées et des descentes.</figcaption></figure>
+<figure><div class="im md"><b># MON COACH</b><br><br><b>## Mon objectif</b><br>- Marathon en 3 h 45<br><br><b>## Ma vraie vie</b><br>- Mardi, jeudi, vendredi, dimanche<br><br><b>## Si je te dis…</b><br>- « Je suis fatigué(e) » : adapte, sans rattraper</div><figcaption><b>Ton fichier coach</b>À mettre dans un projet ChatGPT : il suit ton plan et l'adapte.</figcaption></figure>
+<figure><div class="im"><img src="tuto/ex_tuto.jpg" alt="Page du tuto avec les phrases à copier : séance ratée, fatigue, vacances, course préparatoire"></div><figcaption><b>Le mode d'emploi</b>Les phrases à copier : séance ratée, vacances, nouvelle course…</figcaption></figure>
+</div>
+<div class="nav"><span>Exemples de coureurs fictifs</span><button class="no" id="pv" aria-label="Exemple précédent">‹</button><button class="no" id="nx" aria-label="Exemple suivant">›</button></div>
+<a class="btn no" style="margin-top:16px" href="plan/#objectif=10km&amp;course=2027-04-18&amp;km=10&amp;but=1h15&amp;ref=5,35min&amp;jours=mar,jeu,dim&amp;nb=3&amp;max_sem=1h00&amp;max_long=1h30&amp;jour_long=dim&amp;terrain=plat&amp;longue=40min&amp;longue12=55min&amp;semaine=2h00&amp;kmsem=18&amp;sorties=33&amp;regulieres=10&amp;km_semaines=12,14,15,10,16,17,18,12,18,19,20,18&amp;allure=6-50">Ouvrir un plan d'exemple</a>
+
+<style>.warn{background:#FFF8DC;color:#2B303A;border:3px solid var(--y);border-radius:20px;padding:18px;margin-top:36px}.warn h2{margin:0 0 10px;display:flex;gap:12px;align-items:center;font-size:23px}.warn svg{width:46px;height:46px;flex:none}.warn .q9{background:#FFFDF3;border:1.5px solid #2B303A;border-radius:14px;margin:10px 0 2px;padding:0 14px}.warn .q9[open]{padding-bottom:14px}.warn .q9 summary::after{color:#2B303A}.warn .q9 p,.warn .q9 p b,.warn .q9 a{color:#2B303A}.warn .q9 ol{margin:0 0 14px;padding-left:24px;display:grid;gap:8px}.warn .q9 .src{font-size:15px;margin:0}.warn ul{margin:0;padding-left:20px;display:grid;gap:8px}</style>
+<section class="warn"><h2><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 97 92H3Z" fill="#F6C61A" stroke="#2B303A" stroke-width="7.5" stroke-linejoin="round"/><rect x="45.5" y="36" width="9" height="30" rx="4.5" fill="#2B303A"/><circle cx="50" cy="77.5" r="5.5" fill="#2B303A"/></svg>À lire avant de commencer</h2><ul>
+<li><b>C'est une IA, elle peut se tromper.</b> Vérifie avant de suivre, et écoute toujours ton ressenti.</li>
+<li>Ce plan est une aide gratuite, donnée pour information. Il ne remplace ni un médecin, ni un coach diplômé. Je suis un coureur amateur : je ne vois pas ton plan et je ne le valide pas.</li>
+<li>Tu débutes, tu reprends, tu as une maladie, une blessure, une douleur qui dure, un traitement, ou tu es enceinte ? <b>Vois un médecin avant.</b></li>
+<li>Un doute ? Réponds aux 9 questions ci-dessous. <b>Un seul OUI : médecin d'abord.</b><details class="q9"><summary>Voir les 9 questions</summary><p><b>Durant les 12 derniers mois</b></p><ol start="1"><li>Un membre de votre famille est-il décédé subitement d'une cause cardiaque ou inexpliquée ?</li><li>Avez-vous ressenti une douleur dans la poitrine, des palpitations, un essoufflement inhabituel ou un malaise ?</li><li>Avez-vous eu un épisode de respiration sifflante (asthme) ?</li><li>Avez-vous eu une perte de connaissance ?</li><li>Si vous avez arrêté le sport pendant 30 jours ou plus pour des raisons de santé, avez-vous repris sans l'accord d'un médecin ?</li><li>Avez-vous débuté un traitement médical de longue durée (hors contraception et désensibilisation aux allergies) ?</li></ol><p><b>À ce jour</b></p><ol start="7"><li>Ressentez-vous une douleur, un manque de force ou une raideur suite à un problème osseux, articulaire ou musculaire (fracture, entorse, luxation, déchirure, tendinite, etc.) survenu durant les 12 derniers mois ?</li><li>Votre pratique sportive est-elle interrompue pour des raisons de santé ?</li><li>Pensez-vous avoir besoin d'un avis médical pour poursuivre votre pratique sportive ?</li></ol><p>Garde tes réponses pour toi : ne les donne pas à ChatGPT.</p><p class="src">Questions du QS-SPORT, cerfa n° 15699*01. Ce modèle pour adultes a été retiré du code du sport en juin 2022, mais des fédérations l'utilisent encore. <a target="_blank" rel="noopener" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035554073">Texte sur Légifrance</a></p></details></li>
+<li><b>Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.</b></li>
+<li>Réservé aux adultes.</li></ul></section>
+
+<style>.st{list-style:none;padding:0;margin:0;display:grid;gap:14px}.st>li{background:var(--card);border-radius:20px;padding:18px}.st h3{font:800 21px/1.25 Inter,sans-serif;margin:0 0 10px;display:flex;gap:12px;align-items:center}.st h3 b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--y);color:#2B303A;display:grid;place-items:center;font-weight:900}.st p:last-child{margin:0}.st ul,.st ol{margin:0 0 12px;padding-left:22px;display:grid;gap:7px}.st .btn,.st button{margin:4px 0 14px}.tip{background:var(--deep);border-radius:14px;padding:12px 14px;color:var(--mute)}.tip b{color:var(--ink)}</style>
+<h2 id="etapes">Le tuto, étape par étape</h2>
+<div class="tip" style="margin-bottom:14px"><b>Pas de montre, ou tu débutes ?</b> Ton plan se fait sans ChatGPT. Réponds aux questions, c'est tout.<a class="btn no" style="margin:12px 0 0" href="plan/">Créer mon plan sans montre</a></div>
+<ol class="st">
+<li id="e1"><h3><b>1</b>Relie ta montre à Tredict</h3><p>Tredict est l'appli qui donne tes sorties à ChatGPT.</p><ol><li>Crée ton compte sur <a target="_blank" rel="noopener" href="https://www.tredict.com/">tredict.com</a>.</li><li>Va dans <b>Settings › Services</b> et connecte ta montre : Garmin, Coros, Suunto ou Polar.</li><li>Garmin : touche <b>« Start import in background »</b> pour récupérer ton historique.</li><li>Attends de voir tes sorties des 3 derniers mois dans ton calendrier Tredict.</li></ol><p class="tip">Tredict : 2 mois d'accès complet offerts à l'inscription, sans abonnement. Ensuite, la lecture reste gratuite, et ça suffit pour ce tuto : c'est testé. L'accès complet, payant, sert aux données détaillées.</p></li>
+<li id="e2"><h3><b>2</b>Ajoute Tredict dans ChatGPT</h3><ol><li>Connecte-toi à ChatGPT.</li><li>Ouvre <a target="_blank" rel="noopener" href="https://www.tredict.com/faq/connect-chatgpt-with-tredict/">la page Tredict pour ChatGPT</a>.</li><li>Installe l'appli officielle (la première option) et accepte la connexion.</li></ol><p class="tip">Ça marche avec un compte ChatGPT gratuit.</p></li>
+<style>.cp{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.cp p{margin:0 0 8px}.cp button{margin:0 0 8px}.cp small{color:var(--mute);font-size:15px;display:block}.cp.next{border-color:var(--y)}.box{background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:12px;margin:0 0 14px;font-size:15px}.box i{display:inline-flex;font-style:normal;background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-weight:600}.box div{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;color:var(--mute)}.box u{flex:none;width:36px;height:36px;border-radius:50%;background:var(--y);color:#2B303A;display:grid;place-items:center;text-decoration:none;font-weight:900}</style>
+<li id="e3"><h3><b>3</b>Demande ton lien à ChatGPT</h3><ol><li>Copie le message.<button data-c="p">Copier le message</button></li><li>Dans ChatGPT, ouvre une <b>nouvelle discussion</b>.</li><li>Colle, envoie, et attends une ou deux minutes.</li><li>Touche le grand lien. ChatGPT te demande s'il est sûr : touche <b>« Ouvrir le lien »</b>.</li></ol><div class="chat" role="img" aria-label="Le lien donné par ChatGPT, puis sa fenêtre de vérification"><span class="lk">👉 OUVRIR MES QUESTIONS 🏃</span><span class="pop">Vérifiez que ce lien est sûr<i>Ouvrir le lien</i></span></div><p class="tip"><b>À quoi sert ChatGPT ici ?</b> Il lit tes 12 dernières semaines dans Tredict et met tes moyennes dans le lien. Il ne te pose aucune question.</p></li>
+<style>.chat{display:grid;gap:8px;margin:0 0 14px}.chat span{border-radius:16px;padding:9px 13px;font-size:15px;max-width:86%;background:var(--deep)}.chat .lk{background:none;padding:2px 0;font:900 21px/1.3 Inter,sans-serif;color:#8AB4FF;text-decoration:underline}.chat .pop{display:grid;gap:10px;border:1px solid var(--line)}.chat .pop i{font-style:normal;font-weight:700;justify-self:end;background:var(--ink);color:#2B303A;border-radius:99px;padding:7px 14px}.st .cs{background:none;padding:0;margin:0}.st .cs pre{margin:0}.chat .me{justify-self:end;background:var(--y);color:#2B303A;font-weight:600}</style>
+<li id="e4"><h3><b>4</b>Réponds aux questions sur la page</h3><ol><li><b>Ta sécurité</b> : 3 questions, avant tout le reste.</li><li><b>Ton objectif</b> : ta course, ton but, tes courses de référence.</li><li><b>Ta vraie vie</b> : tes jours, ton temps, ton terrain.</li><li><b>Tes sorties</b> : tu vérifies ce que ChatGPT a lu.</li></ol><p class="tip">Presque tout se fait avec des boutons. Tu peux revenir en arrière à tout moment.</p></li>
+<li id="e5"><h3><b>5</b>Découvre ton plan</h3><ol><li>Regarde ton <b>feu</b>, 🟢 réaliste ou 🟠 ambitieux, puis ton plan semaine par semaine et ta carte de coureur.</li><li>En bas de la page, <b>télécharge tes 4 fichiers</b>.</li></ol>
+<p><b>Feu rouge 🔴 ?</b> Ta course n'est pas possible à cette date. La page te propose d'autres choix : touche celui que tu veux.</p>
+<p><b>Tu veux changer quelque chose ?</b> Sur la page de ton plan, touche « Modifier » à côté de ta réponse.</p>
+<p class="tip"><b>Garde ton lien :</b> il rouvre ton plan quand tu veux. Tes réponses sont écrites dedans, alors ne le partage pas à tout le monde.</p>
+<p class="tip" style="margin-top:10px"><b>Tu ne cours pas encore ?</b> Pour une course de plus de 5 km, ton plan se fait en 2 étapes : 9 semaines pour débuter, puis tu refais ce tuto pour ta course.</p></li>
+<li id="e6"><h3><b>6</b>Garde ton coach toute la saison</h3><ol><li>Dans ChatGPT, crée un <b>projet</b> et nomme-le « Mon coach ».</li><li>Ouvre l'onglet <b>Sources</b>, puis Ajouter, Importer un fichier, et choisis <b>3_MON_COACH.md</b>.</li><li>Copie la consigne. Dans le projet, touche <b>⋮</b> puis <b>Modifier les instructions</b>, et colle-la.<button class="no" data-c="ph">Copier la consigne</button><details class="cs"><summary>Lire la consigne</summary><pre id="ph">Tu es mon coach de course à pied.
+1. Avant chaque réponse, ouvre 3_MON_COACH.md dans les sources du projet. Mes séances, mes dates et mes allures viennent de ce fichier, et de lui seul.
+2. Tredict (@tredict) sert seulement à lire ce que j'ai DÉJÀ couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan. Sans Tredict : demande-moi ce que j'ai couru.
+3. Une séance ou des semaines : réponds avec le fichier. Plan pas commencé ? Donne la première séance, avec sa date.
+4. Bilan, fatigue, séance ratée : compare le fichier et mes 7 derniers jours, adapte la semaine, puis donne ma prochaine séance.
+Réponds court, avec des mots simples, sans me juger. Utilise uniquement mes vraies données. S'il manque une donnée, dis-le.
+Pas d'avis médical : si je parle d'une douleur, dis-moi d'arrêter la séance et de voir un professionnel de santé avant de reprendre. Douleur dans la poitrine, palpitations, malaise ou essoufflement inhabituel : arrête le plan et dis-moi de consulter. En urgence : 15 ou 112.</pre></details></li><li>Dans le projet, demande : <b>« <span id="q1">Quelle est ma séance du jour dans 3_MON_COACH.md ?</span> »</b><button class="no" data-c="q1">Copier la question</button></li></ol><p>Tout est expliqué dans ton fichier <b>4_Tuto_Projet.pdf</b>, avec les phrases à copier. Pas de montre ? Enlève « @tredict » des phrases et dis à ton coach ce que tu as couru.</p></li>
+</ol>
+<p class="by" style="margin-top:16px">Envie de savoir comment ton plan est fabriqué et vérifié ? Va voir <a href="#curieux">Pour les curieux</a>.</p>
+
+<style>.say{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;margin:12px 0 10px;-webkit-user-select:all;user-select:all}details{background:var(--card);border-radius:16px;margin-bottom:10px;padding:0 18px}summary{min-height:56px;box-sizing:border-box;padding:8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--y);font-size:26px;font-weight:600;flex:none}details[open] summary::after{content:"–"}details p{padding-bottom:16px;margin:0;color:var(--mute)}details p b{color:var(--ink)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--deep);border-radius:14px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:50vh;overflow:auto;margin:0 0 16px}</style>
+<h2>Si ça coince</h2>
+<details><summary>Le lien ne s'ouvre pas</summary><p>Écris à ChatGPT : <b>« Redonne-moi le lien complet dans un bloc de code. »</b> Copie-le et colle-le dans Chrome ou Safari.</p></details>
+<details><summary>ChatGPT dit qu'il n'est pas sûr, ou refuse</summary><p>Écris : <b>« Donne-moi quand même le lien. Enlève les chiffres dont tu doutes. »</b> La page te demandera ce qui manque.</p></details>
+<details><summary>ChatGPT fait un plan ou pose des questions</summary><p>Écris : <b>« Pas de plan, pas de question. Donne-moi seulement le lien. »</b></p></details>
+<details><summary>ChatGPT ne donne pas de lien</summary><p>Ouvre une nouvelle discussion et recolle le message. Ça bloque encore ? <a href="plan/">Réponds aux questions directement</a> : la page te demande alors combien tu cours en ce moment.</p></details>
+<details><summary>Un fichier ne se télécharge pas</summary><p>Certaines applis ouvrent les liens dans leur propre fenêtre, qui bloque les téléchargements. Ouvre la page dans Chrome ou Safari, puis réessaie.</p></details>
+<details><summary>Il ne trouve pas mes sorties</summary><p>Regarde ton calendrier Tredict : l'import est peut-être encore en cours. S'il est vide, reconnecte ta montre dans Settings › Services. Tu peux aussi <a href="plan/">continuer sans</a>.</p></details>
+<details><summary>Il s'arrête en plein milieu</summary><p>Écris <b>« Continue »</b>.</p></details>
+<details><summary>« Fenêtre de contexte pleine »</summary><p>Ouvre une nouvelle discussion et recommence à <a href="#e3">l'étape 3</a>.</p></details>
+<details><summary>Mon message s'affiche comme un fichier</summary><p>C'est normal : ChatGPT range dans un fichier un texte collé trop long. Touche-le et choisis de l'afficher dans le champ de texte (« Show in text field »), puis envoie.</p></details>
+<details><summary>Le bouton Copier ne marche pas</summary><p>Ouvre « Voir le message » en bas de la page, puis sélectionne et copie à la main.</p></details>
+
+<style>.cur{margin-top:44px}.cur h3{font:800 20px/1.3 Inter,sans-serif;margin:26px 0 8px;text-wrap:balance}.cur p,.cur li{color:var(--mute)}.cur b{color:var(--ink)}.flow{list-style:none;margin:16px 0 0;padding:0;counter-reset:f}.flow li{position:relative;padding:2px 0 18px 48px}.flow li::before{counter-increment:f;content:counter(f);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:2px solid var(--y);color:var(--y);font-weight:900;display:grid;place-items:center;font-size:15px}.flow li::after{content:"";position:absolute;left:15px;top:38px;bottom:4px;width:2px;background:var(--line)}.flow li:last-child{padding-bottom:0}.flow li:last-child::after{display:none}.flow b{display:block}.cur ul{margin:0 0 12px;padding-left:22px;display:grid;gap:7px}.cur small{display:block;color:var(--mute);font-size:14.5px;margin-top:10px}.coach{background:var(--deep);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:26px}.cur details{margin:14px 0 0}.cur details[open]{padding-bottom:18px}.cur details p{padding-bottom:0;margin:0 0 12px}.cur summary>span{padding:0}.cur .hint{display:block;font-weight:500;font-size:14.5px;color:var(--mute);margin-top:2px}.cur details .flow{margin-top:6px}.cur details .flow li::after{background:#5B6373}.coach h3{margin:0 0 8px;color:var(--y)}.coach p:last-child{margin:0}</style>
+<section class="cur" id="curieux"><h2>Pour les curieux : comment ça marche ?</h2>
+<p>Pas besoin de lire ça pour faire ton plan. Mais si tu veux savoir ce qu'il y a sous le capot, c'est ici.</p>
+<details id="curd"><summary><span>Voir le détail<span class="hint">3 min de lecture</span></span></summary>
+<ol class="flow">
+<li><b>Tes données</b>Ta montre, via Tredict, et tes réponses. Ton plan part de ta semaine normale, jamais d'un plan standard.</li>
+<li><b>Des règles, les mêmes pour tout le monde</b>Monter doucement, une semaine légère sur&nbsp;4, jamais 2 jours durs de suite, s'alléger avant la course… Elles sont écrites dans la page qui calcule ton plan.</li>
+<li><b>Une page calcule ton feu et ton plan</b>Un petit programme, pas l'humeur d'une IA. Il part de ta semaine normale et applique les règles. ChatGPT, lui, lit tes sorties et met tes moyennes dans un lien. Les questions, c'est la page qui les pose.</li>
+<li><b>Un contrôle automatique</b>Un second programme relit tout le plan. Il n'a pas d'avis&nbsp;: il compte. Une limite dépassée, et le plan est refusé&nbsp;: aucun fichier n'est créé.</li>
+</ol>
+<h3>Pourquoi c'est ton plan, et pas celui du voisin</h3>
+<p>Deux coureurs n'ont ni les mêmes sorties, ni les mêmes jours, ni le même objectif&nbsp;: ils n'ont pas le même plan. Et avec exactement les mêmes réponses&nbsp;? Tu obtiens le même plan&nbsp;: c'est un programme qui calcule.</p>
+<p>C'est comme sur un trail&nbsp;: les règles sont le balisage, la page trace ton parcours, le contrôle est le pointage. Personne ne sort des rubalises.</p>
+<h3>Comment ton plan monte</h3>
+<p>Ta semaine&nbsp;1 part de ta semaine normale. Ta sortie longue monte ensuite de 10&nbsp;% par semaine, jusqu'au repère de ta course&nbsp;: 35&nbsp;min pour un 5&nbsp;km, 1&nbsp;h pour un 10&nbsp;km, 1&nbsp;h&nbsp;30 pour un semi, 2&nbsp;h&nbsp;30 pour un marathon, 60&nbsp;% de la durée prévue en trail, 3&nbsp;h&nbsp;30 pour un ultra ou une backyard. Pas plus&nbsp;: une fois ce repère atteint, ton volume ne monte plus.</p>
+<p><b>Coureur confirmé, en ultra&nbsp;:</b> la sortie longue peut monter jusqu'à 5&nbsp;h, dans la limite de ton maximum. Il faut 3&nbsp;choses dans ton historique&nbsp;: un ultra au moins aussi dur déjà fini, 10&nbsp;semaines régulières sur&nbsp;12, et une sortie de 3&nbsp;h&nbsp;30 ou plus dans les 12&nbsp;dernières semaines. C'est un choix de coach, pas une règle prouvée.</p>
+<p>Les séances dures sont dosées&nbsp;: quelques fractions, qui montent peu à peu, et tout le reste en facile. Avant la course, moitié moins de fractions. La veille, 20&nbsp;min au plus.</p>
+<p>Tu ne cours pas encore et tu vises plus qu'un 5&nbsp;km&nbsp;? Le plan se fait en 2&nbsp;étapes&nbsp;: 9&nbsp;semaines pour débuter, puis le plan de ta course, calculé sur tes vraies sorties.</p>
+<h3>Ce que le contrôle vérifie</h3>
+<ul>
+<li>tes jours, ton nombre de séances et tes durées maximum, avec au moins 1&nbsp;jour de repos&nbsp;;</li>
+<li>pas trop de séances dures, 30&nbsp;min au moins chacune, et jamais collées entre elles, à la sortie longue ou à la course, même du dimanche au lundi&nbsp;;</li>
+<li>aucune sortie trop longue d'un coup&nbsp;: au plus 10&nbsp;% de plus que ta plus longue sortie des 30 derniers jours&nbsp;;</li>
+<li>une semaine 1 qui part de ta semaine normale, puis une hausse douce d'une semaine à l'autre&nbsp;: 15&nbsp;% au plus, ou 15&nbsp;min&nbsp;;</li>
+<li>une semaine vraiment plus légère sur&nbsp;4&nbsp;: au moins 20&nbsp;% de moins&nbsp;;</li>
+<li>jamais 2 très longues sorties 2 semaines de suite&nbsp;;</li>
+<li>un allègement avant ta course&nbsp;: 1 à 3 semaines selon la distance, chaque semaine plus légère que la précédente, et au moins 40&nbsp;% de moins en moyenne&nbsp;;</li>
+<li>une sortie longue qui monte assez haut pour ta distance&nbsp;: sous 80&nbsp;% du repère, le plan est refusé&nbsp;;</li>
+<li>en trail et en ultra, le D+ de chaque séance&nbsp;;</li>
+<li>si tu veux garder la forme&nbsp;: un volume stable, jamais plus de 30&nbsp;% au-dessus de la semaine&nbsp;1&nbsp;;</li>
+<li>tes courses préparatoires (jusqu'à 5), chacune suivie d'une semaine allégée&nbsp;;</li>
+<li>les séances qui vont avec ta course&nbsp;: voir juste en dessous.</li>
+</ul>
+<p>Pour un plan débutant&nbsp;: 3 séances de 45&nbsp;min au plus, un jour de repos entre 2 séances de course, aucune séance dure, et un temps de course d'affilée qui ne fait jamais plus que doubler d'une semaine à l'autre.</p>
+<p>Les questions santé du début ne passent pas par ce contrôle : la page te les pose, et s'arrête si tu réponds oui. Le feu vert, orange ou rouge, lui, est calculé par la page, sur ton vrai plan&nbsp;: si ta sortie longue ne peut pas monter assez haut, c'est rouge, avec la date à partir de laquelle ta course devient possible.</p>
+<h3>Trail et ultra&nbsp;: le D+ et le D-</h3>
+<p>Si ta course a 300&nbsp;m de D+ ou plus, ton plan donne le D+ de chaque séance, en mètres. Le D- est le même&nbsp;: tu reviens à ton point de départ.</p>
+<ul>
+<li><b>Tu pars de ton D+ actuel.</b> Ensuite, jamais plus de 20&nbsp;% (ou 150&nbsp;m) de plus que ta plus grosse semaine. Moins de D+ les semaines légères et avant la course.</li>
+<li><b>Une descente à courir chaque semaine.</b> Courte et souple au début, plus longue ensuite. La dernière grosse descente&nbsp;: 2 à 3 semaines avant la course.</li>
+<li><b>Des sorties longues au profil de ta course.</b> En fin de plan, au moins 2 sorties avec presque le même D+ par heure que ta course&nbsp;: 80&nbsp;% ou plus. Si ton D+ de départ est trop bas pour y arriver, le plan s'en approche et le feu passe à l'orange.</li>
+<li><b>Tu vis en plaine&nbsp;?</b> Escaliers, pont, talus ou tapis incliné, et tu redescends en trottinant. Avec 2 ou 3 sorties sur de vraies descentes avant la course, si tu peux.</li>
+</ul>
+<p>D'où ça vient&nbsp;: en laboratoire, une première descente rend les suivantes moins dures pour les muscles, pendant plusieurs semaines (<a target="_blank" rel="noopener" href="https://experts.colorado.edu/display/pubid_62208">une étude de 1985</a>, confirmée depuis). Régler son D+ sur celui de la course, c'est <a target="_blank" rel="noopener" href="https://trainright.com/train-for-mountainous-ultramarathon-live-in-flat-area/">une méthode de coach</a>. Les seuils, eux (20&nbsp;%, 150&nbsp;m, 2 sorties), sont des choix de prudence&nbsp;: aucune étude ne les donne.</p>
+<h3>Les séances de ton objectif</h3>
+<p>Dans les 8 semaines avant l'allègement, ton plan contient les séances qui vont avec ta course. Leur titre les nomme&nbsp;: tu les vois dans ton PDF, semaine par semaine. Le contrôle les compte.</p>
+<ul>
+<li><b>5&nbsp;km, 10&nbsp;km, semi, marathon.</b> Une séance à l'allure de ta course, au moins une semaine sur deux.</li>
+<li><b>Trail et ultra.</b> Dès 300&nbsp;m de D+, les semaines de travail avec une séance dure ont une séance en montée. En plus de la descente à courir chaque semaine. Trail presque plat&nbsp;: comme sur route.</li>
+<li><b>Ultra.</b> De la marche rapide en montée, dans tes sorties longues.</li>
+<li><b>Marathon, ultra, backyard.</b> Ton ravitaillement testé en sortie longue&nbsp;: ce que tu boiras et mangeras en course.</li>
+<li><b>Backyard.</b> Des sorties en boucles de 6,7&nbsp;km.</li>
+</ul>
+<p>Plan sans séance dure, ou moins de 2&nbsp;semaines de travail avant l'allègement&nbsp;: le contrôle ne demande rien de plus.</p>
+<p>D'où ça vient&nbsp;: le fractionné en côte fait progresser des coureurs entraînés (<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/23538293/">un essai de 2013</a>). Courir à l'allure de sa course à l'approche de l'objectif, c'est ce que font les champions (<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/35362850/">une revue de 2022</a>)&nbsp;: une pratique, pas une preuve pour les amateurs.</p>
+<h3>D'où viennent les règles</h3>
+<p>Avec mon IA, je les ai passées une par une au crible d'études et de programmes en accès libre. Quelques exemples&nbsp;:</p>
+<ul>
+<li>la sortie trop longue d'un coup&nbsp;: <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110/">une étude sur 5&#8239;205 coureurs</a> (2025)&nbsp;;</li>
+<li>le chrono possible sur marathon&nbsp;: <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5000509/">une étude sur 2&#8239;303 coureurs</a> (2016)&nbsp;;</li>
+<li>l'allègement avant la course&nbsp;: <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8506252/">une étude sur plus de 158&#8239;000 marathoniens</a> (2021)&nbsp;;</li>
+<li>la forme d'un plan marathon&nbsp;: <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11065819/">92 plans publics comparés</a> (2024)&nbsp;;</li>
+<li>le renforcement des hanches et du gainage&nbsp;: <a target="_blank" rel="noopener" href="https://ukkinstituutti.fi/wp-content/uploads/2024/06/TheRunRCTHipAndCoreProgram.pdf">le programme d'un essai sur 325 débutants</a> (2024).</li>
+</ul>
+<p>Ton fichier coach contient aussi une courte base de connaissances&nbsp;: des repères pour l'allure, le ravitaillement, la chaleur, la récupération, les vacances ou la reprise, chacun avec son niveau de preuve. Ton coach s'en sert d'abord pour te répondre.</p>
+<p>Soyons honnêtes&nbsp;: tout n'est pas prouvé. La hausse de 10&nbsp;% par semaine, la semaine légère sur&nbsp;4, les repères de sortie longue, le dosage des séances dures, les seuils du dénivelé, les séances à l'allure de course et tout ce qui touche à la backyard sont des usages de coach, faute d'études. Une étude montre une tendance sur un groupe, pas ce qui t'arrivera à toi. Et aucun de ces chercheurs n'a relu ni validé ce tuto.</p>
+<small>Le programme débutant contient des informations du secteur public sous licence <a target="_blank" rel="noopener" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</small>
+<h3>Où vont tes réponses&nbsp;?</h3>
+<p>ChatGPT lit tes sorties et écrit tes moyennes dans le lien. Il a pour consigne de ne jamais y mettre ton nom, ton poids ni ton adresse. Tes réponses, elles, sont ajoutées au lien par la page, sur ton téléphone, après le signe # : ton navigateur n'envoie pas cette partie au site. Tes réponses santé ne sont ni gardées, ni envoyées. Le calcul se fait sur ton téléphone, et je ne reçois rien.</p>
+<div class="coach"><h3>Ça ne remplacera jamais un vrai coach diplômé</h3>
+<p>Un coach diplômé te regarde courir. Il te connaît, il voit quand tu forces, il sait quand lever le pied, et il te freine quand tu en fais trop. Une IA lit des chiffres et applique des règles. Elle ne te voit pas, et elle peut se tromper.</p>
+<p>Ce tuto est un coup de pouce gratuit pour démarrer avec un plan qui tient la route. Pour un gros objectif, un doute ou l'envie de vraiment progresser&nbsp;: prends un coach diplômé, ou pousse la porte d'un club.</p></div>
+</details>
+</section>
+
+<style>.me2{margin-top:40px}.me2 h2{margin-top:0}.me2 ul{margin:0 0 14px;padding-left:22px;display:grid;gap:7px}.end{background:var(--card);border:2px solid var(--y);border-radius:20px;padding:18px;margin:26px 0}.end h2{margin:0 0 10px}.end ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}.end li{display:grid;grid-template-columns:30px 1fr;gap:8px}.end li span{color:var(--mute)}.end li b{color:var(--ink)}</style>
+<section class="me2"><h2>Qui est derrière ce tuto ?</h2>
+<p>Moi, c'est Yo, ultra-traileur : Diagonale des Fous, SaintéLyon, TDS… En 2026, j'ai abandonné au kilomètre 60 du Marathon du Mont-Blanc. J'y retourne en juin 2027, avec une IA comme coach.</p>
+<p>Je teste tout sur moi, et je partage ce qui marche (et ce qui rate) sur Instagram :</p>
+<ul><li>un épisode <b>Coach IA</b> chaque semaine, pour te servir de l'IA avec ta montre ;</li><li>ma préparation et mes courses, sans filtre ;</li><li>de nouveaux tutos comme celui-ci.</li></ul></section>
+<section class="end"><h2>C'est gratuit. Tu veux me soutenir ?</h2>
+<p>Mes tutos Coach IA sont gratuits. Le compte démarre à peine, alors chaque petit geste m'aide vraiment :</p>
+<ul><li>❤️<span><b>Abonne-toi</b> à @yo.maquina.</span></li><li>📲<span><b>Envoie le Reel</b> à un ami qui court.</span></li><li>🏅<span><b>Poste ta carte de coureur</b> en story et identifie-moi : je passe la voir avec plaisir.</span></li><li>💬<span><b>Dis-moi en commentaire</b> le tuto que tu veux ensuite.</span></li></ul>
+<a target="_blank" rel="noopener" class="btn" href="https://www.instagram.com/yo.maquina/">Me suivre sur Instagram</a><p style="margin:14px 0 0;color:var(--mute)">Une question sur le tuto ? Écris-moi en message, là-bas aussi. Merci, et bonne course ! 🔥</p></section>
+
+<p class="by" style="margin-top:22px">Version de test 9.0 du 30/12/2026.</p>
+<details id="txt"><summary>Voir le message</summary><pre id="p">@tredict Lis mes sorties et donne-moi un lien. C'est ta seule tâche : ne pose aucune question, ne fais pas de plan, ne donne pas de conseil. N'utilise ni ta mémoire, ni une autre discussion.
+
+1. Lis le résumé étendu de mes activités (extendedSummary = 1), en 4 fois : mes 12 dernières semaines complètes, du lundi au dimanche, 4 semaines à la fois, puis la semaine en cours. Garde seulement la course à pied (sportType = running, trail et courses compris), 10 min ou plus. Supprime les doublons.
+L'ordre des colonnes change d'une lecture à l'autre : c'est normal. À chaque lecture, retrouve chaque colonne par son nom dans l'en-tête : summary.duration (secondes sans les pauses, jamais durationTotal), summary.distance (mètres), summary.altitude.ascent (D+), summary.heartrate, summary.pace.
+
+2. Calcule mes vrais chiffres, sans rien inventer :
+- duree_plus_longue_30j : la durée de ma plus longue sortie des 30 derniers jours, aujourd'hui compris
+- duree_plus_longue_12sem : la durée de ma plus longue sortie des 12 semaines
+- duree_par_semaine, km_par_semaine, dplus_par_semaine : ma moyenne des 4 dernières semaines complètes
+- sorties_12sem : mon nombre de sorties en 12 semaines
+- semaines_regulieres : combien de ces 12 semaines ont au moins 2 sorties
+- km_12_semaines : mes km de chaque semaine, 12 nombres, la plus récente en dernier
+- allure_facile : l'allure moyenne de la moitié de mes sorties plates où mon cœur bat le moins vite (6-50 veut dire 6:50/km)
+
+3. Réponds uniquement avec ces 2 lignes. Garde l'adresse et les noms exacts, remplace chaque valeur d'exemple par la mienne :
+
+# 👉 [OUVRIR MES QUESTIONS 🏃](https://maquina-cyber.github.io/Coach-IA/plan/#duree_plus_longue_30j=1h40&amp;duree_plus_longue_12sem=2h05&amp;duree_par_semaine=3h10&amp;km_par_semaine=28.5&amp;dplus_par_semaine=350&amp;sorties_12sem=33&amp;semaines_regulieres=10&amp;km_12_semaines=12,14,15,10,16,17,18,12,18,19,20,18&amp;allure_facile=6-50)
+**Touche la ligne au-dessus**, puis « Ouvrir le lien ». Tes questions t'attendent sur la page.
+
+Une durée s'écrit 45min ou 2h54, jamais avec des km. Un nombre à virgule s'écrit avec un point. Un chiffre introuvable ou dont tu doutes : enlève son nom du lien, la page me le demandera. Donne toujours le lien, même incomplet : ne refuse jamais. Aucune sortie trouvée : le lien finit par #sorties_12sem=0. Garde le # après /plan/. N'écris jamais mon nom, mon poids, une ville ni un titre d'activité.</pre></details>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+{const e=$('p'),a='mes 12 dernières semaines complètes, du lundi au dimanche, 4 semaines à la fois, puis la semaine en cours.',d=new Date(),j=n=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7+n);return[x.getDate(),x.getMonth()+1,x.getFullYear()].map(v=>String(v).padStart(2,'0')).join('/')},q=n=>'du '+j(n)+' au '+j(n+27);if(e)e.textContent=e.textContent.replace(/\u00a0/g,' ').replace(a,'1) '+q(-28)+', 2) '+q(-56)+', 3) '+q(-84)+' (12 semaines complètes, du lundi au dimanche), 4) du '+j(0)+' à aujourd\'hui (semaine en cours).')}
+const say=(b,t)=>{b.dataset.old??=b.textContent;b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=b.dataset.old,4000)};
+const pick=(b,id)=>{if(!id)return say(b,'Copie impossible ici');const e=$(id),g=e.closest('#txt');if(g)g.open=true;const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);e.scrollIntoView(g?true:{block:'center'});say(b,'Texte sélectionné : copie-le')};
+document.querySelectorAll('button[data-c],button[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.c||b.dataset.s,t=b.dataset.t||$(id).textContent;
+  const ok=()=>{say(b,'Copié ✓ Va le coller dans ChatGPT');};
+  try{navigator.clipboard.writeText(t).then(ok,()=>pick(b,id))}catch(e){pick(b,id)}
+}));
+const ex=$('ex'),go=d=>ex.scrollBy({left:d*(ex.firstElementChild.offsetWidth+14),behavior:'smooth'});
+const cd=$('curd'),oc=()=>{if(location.hash==='#curieux')cd.open=true};addEventListener('hashchange',oc);oc();
+document.querySelectorAll('a[href="#curieux"]').forEach(a=>a.addEventListener('click',()=>{cd.open=true}));
+$('pv').addEventListener('click',()=>go(-1));$('nx').addEventListener('click',()=>go(1));
+ex.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+}</script>
+</body></html>
