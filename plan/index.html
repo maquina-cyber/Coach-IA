@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-v0AZTl/AIaT9bKoBUDs5mlv28OqJjqXhu0P3QBc0dGQ='; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Ton plan de course · Coach IA de Yo.Maquina</title><link rel="icon" href="robot.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(polices/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(polices/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:900;src:url(polices/inter-latin-900-normal.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--fond:#2B303A;--creux:#1E222B;--trait:#4B5362;--encre:#fff;--douce:#C3C8D3;--jaune:#F6C61A}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:16px 18px 64px}
+.marque{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:26px}.marque img{width:40px;height:40px}
+h1{font:900 clamp(34px,10.5vw,52px)/1.02 Inter,sans-serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:900 25px/1.15 Inter,sans-serif;letter-spacing:-.015em;margin:46px 0 14px}
+p{margin:0 0 12px;overflow-wrap:anywhere}a{color:var(--jaune)}[hidden]{display:none!important}
+.quand{font-size:19px;line-height:1.4;color:var(--douce);margin:12px 0 22px}
+.feu{margin:0 0 6px}.feu b{font-size:20px}.feu span{display:block;color:var(--douce)}
+.panneau{background:var(--creux);border-radius:14px;padding:18px;margin:16px 0}.panneau p:last-child{margin:0}
+/* le profil */
+.profil{position:relative;margin:30px -18px 0}.profil svg{display:block;width:100%;height:auto}
+.profil svg{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}.profil input{position:absolute;left:0;bottom:0;width:100%;height:24px;margin:0;opacity:0;pointer-events:none}
+.profil:focus-within{outline:3px solid #fff;outline-offset:2px}
+.aide{color:var(--douce);font-size:15px;margin:6px 0 0}
+/* la semaine */
+.tete{display:flex;align-items:center;gap:8px;margin:22px 0 2px}.tete h2{margin:0;flex:1}
+.fl{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--creux);color:#fff;cursor:pointer;display:grid;place-items:center}.fl:disabled{opacity:.35;cursor:default}
+.resume{color:var(--douce);margin:0 0 14px}
+.sem{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
+.sem li{display:grid;grid-template-columns:48px 1fr auto;gap:2px 12px;padding:15px 0;border-bottom:1px solid var(--trait)}
+.sem .j{font-weight:900;font-size:18px}.sem .t{font-weight:700;line-height:1.35}.sem .d{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.sem .d small{display:block;color:var(--douce);font-weight:400;font-size:15px}
+.sem .e{grid-column:2/4;color:var(--douce);font-size:15.5px;line-height:1.45}
+.dur{display:inline-block;background:var(--jaune);color:var(--fond);border-radius:5px;padding:0 7px;font-size:14px;line-height:1.5;font-weight:700;margin-left:6px;vertical-align:1px}
+.sem li.course{background:var(--jaune);color:var(--fond);border-radius:12px;border:0;padding:16px 14px;margin-top:10px}.sem li.course .e,.sem li.course small{color:var(--fond)}
+.pas{list-style:none;counter-reset:p;margin:0 0 18px;padding:0}.pas>li{counter-increment:p;position:relative;padding:4px 0 18px 46px}.pas>li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--jaune);color:var(--fond);font-weight:900;display:grid;place-items:center}.pas details{border:0;padding:4px 0}
+fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}legend{font-weight:700;font-size:19px;padding:0;margin:0 0 10px}.z{display:flex;flex-wrap:wrap;gap:10px 14px}.z label{display:flex;align-items:center;gap:8px}
+.z input:not([type=checkbox]),.z select{font:700 18px/1.2 Inter,sans-serif;color:#fff;background:var(--creux);border:2px solid var(--trait);border-radius:12px;padding:13px 14px;min-height:52px;color-scheme:dark}.z input[type=number]{width:112px}.z input[type=date],.z select{width:100%}.z label:has([type=date]){width:100%}
+.z.rf{width:100%;padding:0 0 12px;border-bottom:1px solid var(--trait)}.rf label{flex:1 0 40%}#qz .rf .nm{flex:1 0 100%}#qz .rf .nm input{flex:1}.rt{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;min-height:44px}#qz{counter-reset:c}.rt{counter-increment:c}.rt .rn{width:auto}.rn::after{content:' ' counter(c)}
+.z .jr{position:relative;width:60px;height:52px;justify-content:center;border:2px solid var(--trait);border-radius:12px;font-weight:700;cursor:pointer}.z .jr.te{width:auto;padding:0 14px}.jr input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.z .jr:has(:checked){background:var(--jaune);border-color:var(--jaune);color:var(--fond)}.jr:has(:focus-visible),.z input:focus-visible,.z select:focus-visible{outline:3px solid #fff;outline-offset:2px}#mal{color:#fff;font-weight:700}#md{border:0}
+/* questionnaire */
+.calme .warn{display:none}
+.qh{display:flex;align-items:center;gap:14px;min-height:48px;margin:-10px 0 18px}.qb{flex:1;height:8px;border-radius:4px;background:var(--creux);overflow:hidden}.qb i{display:block;height:100%;background:var(--jaune);border-radius:4px;transition:width .25s}#qn{color:var(--douce);font-size:15px}
+#qz h1{font-size:clamp(30px,8.6vw,44px);line-height:1.08;margin-bottom:16px;outline:0}#qz .quand{margin:0 0 20px}.gros{display:grid;gap:10px}.sq{font:700 19px/1.3 Inter,sans-serif;letter-spacing:0;margin:26px 0 10px}.lus{list-style:none;margin:0 0 20px;padding:0}.lus li{padding:12px 0;border-top:1px solid var(--trait)}.lus span{display:block;color:var(--douce);font-size:15px}
+.cx{font:700 18px/1.3 Inter,sans-serif;color:#fff;background:var(--creux);border:2px solid var(--trait);border-radius:14px;padding:17px 16px;text-align:left;cursor:pointer;min-height:60px}.cx small{display:block;font-weight:400;font-size:15px;color:var(--douce)}.cx.on,.cx:active,.ps.on{background:var(--jaune);border-color:var(--jaune);color:var(--fond)}.cx.on small,.cx:active small{color:var(--fond)}
+.ps{font:700 17px/1.2 Inter,sans-serif;color:#fff;background:var(--creux);border:2px solid var(--trait);border-radius:12px;padding:12px 15px;min-height:52px;min-width:58px;cursor:pointer}.cx:focus-visible,.ps:focus-visible{outline:3px solid #fff;outline-offset:2px}.faute{font-weight:700;margin:16px 0 0}.faute:empty{display:none}#qz .z+.z{margin-top:12px}#qz .z+.btn,#qz div+.btn,#qz .aide+.btn,#qz .faute+.btn{margin-top:24px}#qz .btn+.btn{margin-top:0}#qz .rf{padding-bottom:18px;margin-bottom:6px}.rn{width:100%}#qz .faute{border-left:4px solid var(--jaune);padding-left:12px}@media(prefers-reduced-motion:reduce){.qb i{transition:none}}
+/* fichiers, boutons */
+#carte{width:100%;border-radius:14px;display:block;aspect-ratio:9/13;object-fit:cover}
+.fic{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--trait);color:#fff;text-decoration:none}.fic:first-child{border-top:1px solid var(--trait)}
+.fic b{font-size:18px}.fic span{grid-column:1;color:var(--douce);font-size:15.5px;line-height:1.4}.fic i{grid-column:2;grid-row:1/3;width:48px;height:48px;border-radius:50%;background:var(--jaune);color:var(--fond);display:grid;place-items:center}
+.btn{display:block;width:100%;text-align:center;background:var(--jaune);color:var(--fond);font:700 17px/1.3 Inter,sans-serif;border:0;border-radius:12px;padding:16px;margin:12px 0;text-decoration:none;cursor:pointer}.btn.sec{background:var(--creux);color:#fff}
+.btn:focus-visible,summary:focus-visible,.fl:focus-visible,.fic:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.warn{background:#FFF6DA;color:var(--fond);border-radius:14px;padding:18px;margin:34px 0}.warn p{margin:0}
+details{border-bottom:1px solid var(--trait);padding:15px 0}summary{cursor:pointer;font-weight:700}
+#verif{margin:14px 0 0}#verif ul{list-style:none;margin:10px 0 0;padding:0}#allures ul{list-style:none;margin:8px 0 0;padding:0}#allures li{padding:7px 0;border-top:1px solid var(--trait)}#allures li b{display:block;font-weight:400;font-size:15px;color:var(--douce)}#allures .aide{margin:8px 0 0}#allures .aide:empty{display:none}#verif li{padding:7px 0;border-top:1px solid var(--trait)}#titre,#verif li>div{overflow-wrap:anywhere;min-width:0}#verif li{display:flex;gap:12px;align-items:center;justify-content:space-between}#verif li b{display:block;font-weight:400;font-size:15px;color:var(--douce)}.mod{flex:none;font:700 15px/1 Inter,sans-serif;color:var(--jaune);background:none;border:0;min-height:44px;padding:0 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.mod:focus-visible{outline:3px solid #fff}
+.z .nm{width:100%}.z .nm input{width:100%}.z .nm input::placeholder{color:var(--douce);font-weight:400;opacity:1}.cx.co{display:flex;justify-content:space-between;align-items:center}.cx.co::after{content:'';flex:none;width:24px;height:24px;border:2px solid var(--trait);border-radius:7px}.cx.co.on::after{content:'✓';content:'✓' / '';border-color:var(--fond);display:grid;place-items:center;font-size:17px;line-height:1}
+dl{margin:14px 0 0}dt{color:var(--douce);font-size:15px}dd{margin:0 0 10px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;font:400 15.5px/1.5 Inter,sans-serif;margin:12px 0 0;overflow-wrap:anywhere}.pied{color:var(--douce);font-size:15px;margin-top:26px}
+.att{display:flex;gap:14px;align-items:center}.rond{flex:none;width:26px;height:26px;border:4px solid var(--trait);border-top-color:var(--jaune);border-radius:50%;animation:t 1s linear infinite}@keyframes t{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.rond{animation:none}}
+</style></head><body><main>
+<div class="marque"><img src="robot.png" alt=""><span>Coach IA de Yo.Maquina</span></div>
+<div class="panneau att" id="att" role="status"><span class="rond"></span><span id="msg">Je prépare le calcul…</span></div>
+<div id="quiz" hidden><div class="qh"><button class="fl" id="qr" type="button" aria-label="Question précédente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><div class="qb" id="qb"><i></i></div><span id="qn"></span></div><div id="qz"></div></div>
+<div id="manque" hidden><div id="vite" hidden><h1 id="vh">Encore une petite chose</h1><p class="quand" id="vq"></p><div id="champs"></div><p id="mal" class="aide" role="alert"></p><button class="btn" id="go" type="button">Voir mon plan</button></div><div id="md" hidden><h1>Une réponse à revoir</h1><p class="quand" id="mt"></p><button class="btn" id="mb" type="button">Modifier mes réponses</button></div></div>
+<div id="non" hidden><h1 id="nonT">Pas possible à cette date</h1><div id="texte" style="margin-top:20px"></div><div id="choix"></div></div>
+<div id="dl" hidden>
+<h1 id="titre"></h1><p class="quand" id="quand"></p><p class="feu" id="feu"></p><div id="notes"></div><div id="allures" class="panneau" hidden><p><b>Tes allures</b></p><ul id="al"></ul><p class="aide" id="ap2"></p></div><div id="verif" class="panneau"><p><b>Tes réponses</b></p><ul id="vl"></ul></div>
+<div class="profil" id="profil"></div><p class="aide">Une étape par semaine, jusqu'au sommet.<span id="tente"> Une tente, c'est une semaine légère.</span> Touche une étape, le robot y va.</p>
+<div class="tete"><h2 id="st" aria-live="polite"></h2><button class="fl" id="av" type="button" aria-label="Semaine précédente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button class="fl" id="ap" type="button" aria-label="Semaine suivante"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+<p class="resume" id="sr"></p><ul class="sem" id="sl"></ul><p class="aide" id="renfo">Ajoute chaque semaine 2 fois 10 à 15 min de renforcement (hanches, gainage) et un peu de mobilité.</p>
+<h2>Ta carte de coureur</h2><img id="carte" alt="Ta carte de coureur">
+<h2>Télécharge tes 4 fichiers</h2><div id="btns"></div><p class="aide">Rien ne se télécharge ? Ouvre cette page dans Chrome ou Safari.</p><button class="btn sec" id="lien" type="button">Copier le lien de mon plan</button>
+<h2>Garde ton coach toute la saison</h2><ol class="pas"><li>Dans ChatGPT, crée un <b>projet</b> et nomme-le « Mon coach ».</li><li>Ouvre l'onglet <b>Sources</b>, puis Ajouter, Importer un fichier, et choisis <b>3_MON_COACH.md</b>.</li><li>Copie la consigne. Dans le projet, touche <b>⋮</b> puis <b>Modifier les instructions</b>, et colle-la.<button class="btn" id="cons" type="button">Copier la consigne</button><details><summary>Lire la consigne</summary><pre id="ct"></pre></details></li><li>Ouvre une discussion dans le projet et demande : <b>« <span id="q1">Quelle est ma séance du jour dans 3_MON_COACH.md ?</span> »</b><button class="btn sec" id="cq" type="button">Copier la question</button></li></ol><p>Tout est redit dans ton mode d'emploi, avec les phrases à copier pour la suite.</p><p>Tu veux changer quelque chose dans ton plan ? Reprends tes réponses, elles sont déjà remplies.</p><button class="btn sec" id="refaire" type="button">Modifier mes réponses</button>
+</div>
+<div class="warn"><p><b>⚠️ ATTENTION. Ce plan est créé par une IA, qui peut se tromper.</b> Il ne remplace ni un médecin, ni un coach diplômé. Demande un avis médical avant de commencer si tu débutes, si tu reprends ou au moindre doute. <b>Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.</b> Écoute toujours ton ressenti.</p></div>
+<div id="res" hidden><details id="tplan"><summary>Lire tout mon plan en texte</summary><pre id="plan"></pre></details><details id="recap"><summary>Voir toutes mes réponses</summary><dl id="rep"></dl></details></div>
+<p class="pied">Version de test. Le calcul se fait sur ton téléphone. <a target="_blank" rel="noopener" href="https://www.instagram.com/yo.maquina">@yo.maquina</a></p>
+</main>
+<script type="module">
+const $ = i => document.getElementById(i);
+// type : d = durée, n = nombre, j = date, l = liste, c = choix, t = texte
+const CH = {objectif:['Mon objectif','c',{forme:'Garder la forme',debut:'Débuter ou reprendre','5km':'5 km','10km':'10 km',semi:'Semi-marathon',marathon:'Marathon',trail:'Trail',ultra:'Ultra (plus de 42 km)',backyard:'Backyard'}],nom:['Nom de ma course','N'],course:['Date de ma course','j'],km:['Distance de ma course, en km','n'],dplus:['D+ de ma course, en mètres','n'],boucles:['Nombre de boucles visé','n'],duree:['Durée que je prévois pour ma course','d'],but:['Chrono que je vise','d'],finir:['Je veux juste finir','c',{'':'Non',oui:'Oui'}],ref:['Mon meilleur chrono récent (distance, durée)','r'],plus_longue:['Ma plus longue course finie (km, D+)','l'],refs:['Mes courses de référence','R'],prep:['Courses de préparation (date, km, D+)','p'],jours:['Jours où je peux courir','t'],nb:['Séances par semaine','n'],max_sem:['Temps maximum, une séance en semaine','d'],max_long:['Temps maximum, sortie longue','d'],jour_long:['Jour de la sortie longue','c',{lun:'Lundi',mar:'Mardi',mer:'Mercredi',jeu:'Jeudi',ven:'Vendredi',sam:'Samedi',dim:'Dimanche'}],terrain:['Mes terrains','T',{plat:'Plat',cotes:'Côtes courtes',montagne:'Montagne',tapis:'Tapis de course'}],semaine:['Temps de course par semaine, en ce moment','d'],kmsem:['Km par semaine, en ce moment','n'],dplus_sem:['D+ par semaine, en ce moment','n'],longue:['Ma plus longue sortie depuis 30 jours (durée)','d'],longue12:['Ma plus longue sortie depuis 12 semaines (durée)','d'],affilee:['Temps de course sans marcher','d'],sorties:['Mes sorties sur 12 semaines','n'],regulieres:['Semaines avec au moins 2 sorties, sur 12','n'],km_semaines:['Mes km de chaque semaine, sur 12 semaines','l'],allure:['Mon allure facile, par km','t']};
+const nu = s => { const v = parseFloat(String(s).replace(/[\s\u00a0]/g, '').replace(',', '.')); return isFinite(v) ? v : null; };
+// Une durée écrite « 2h54 », « 17h », « 45min », « 2:54 » ou « 174 » (minutes) → minutes. null si ce n'est pas une durée.
+function minutes(s) {
+  s = String(s ?? '').toLowerCase().replace(/[\s\u00a0]/g, '').replace(',', '.'); let m;
+  if (!s) return null;
+  if (m = s.match(/^(\d+)(?:h|:)(\d{1,2})?(?:mn|min|m)?(?::\d\d)?$/)) return +m[1] * 60 + +(m[2] || 0);
+  if (m = s.match(/^(\d+(?:\.\d+)?)h(?:eures?)?$/)) return Math.round(m[1] * 60);
+  if (m = s.match(/^(\d+(?:\.\d+)?)(?:mn|min|minutes?|m|')$/)) return Math.round(m[1]);
+  if (/^\d+$/.test(s)) return +s;
+  return null;
+}
+// Sécurité : rien du lien n'est gardé tel quel. Chaque champ est ramené à une valeur connue ou à un nombre dans ses bornes.
+const BORNES = {km:[0,1000],dplus:[0,100000],boucles:[0,200],nb:[1,7],kmsem:[0,400],dplus_sem:[0,30000],sorties:[0,400],regulieres:[0,12]}, DMAX = 12000;
+const sansAccent = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const JR = ['lun','mar','mer','jeu','ven','sam','dim'], unJour = s => { const j = sansAccent(s).trim().slice(0, 3); return JR.includes(j) ? j : null; };
+// un nom de course : des lettres, des chiffres et quelques signes, 30 caractères au plus
+const nomPropre = s => String(s ?? '').normalize('NFC').replace(/[^\p{Script=Latin}\p{N} '’()-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim();
+const SUR = {
+  jours: v => [...new Set(sansAccent(v).split(/[^a-z]+/).map(unJour).filter(Boolean))].join(','),
+  jour_long: v => unJour(v),
+  terrain: v => { const s = sansAccent(v), L = [/plat/.test(s) && 'plat', /cote|vallon/.test(s) && 'cotes', /montagne/.test(s) && 'montagne', /tapis/.test(s) && 'tapis'].filter(Boolean); return L.length ? L.join(',') : null; },
+  nom: v => nomPropre(v) || null,
+  finir: v => /^(oui|1|true|a|3a)$/.test(sansAccent(v)) ? 'oui' : null,
+  km_semaines: v => { const l = v.split(/[,;]/).map(x => nu(x)); return l.length === 12 && l.every(x => x != null && x >= 0 && x <= 1000) ? l.join(',') : null; },
+  allure: v => { const m = v.match(/^(\d{1,2})\s*(?:min|mn|m|[-:'’.])\s*(\d{2})\s*(?:s|"|'')?(?:\s*\/?\s*km)?$/i); return m && +m[1] < 30 && +m[2] < 60 ? m[1] + '-' + m[2] : null; }
+};
+const hm = m => m >= 60 ? Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0') : m + 'min';
+const date = s => { s = String(s || '').trim(); let m = s.match(/^(\d{4})-(\d\d?)-(\d\d?)/); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`; m = s.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
+const objet = s => { s = String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); return CH.objectif[2][s] ? s : ({semimarathon:'semi',debuter:'debut',reprendre:'debut',ultratrail:'ultra','5':'5km','10':'10km',garderlaforme:'forme'})[s] || (/ultra/.test(s) ? 'ultra' : /backyard/.test(s) ? 'backyard' : /trail/.test(s) ? 'trail' : /semi/.test(s) ? 'semi' : /marathon/.test(s) ? 'marathon' : /debut|repren/.test(s) ? 'debut' : /forme/.test(s) ? 'forme' : null); };
+// Lit les réponses du lien : r = valeurs propres, D = ce qui manque ou semble faux (champ → pourquoi)
+function propre(brut) {
+  const r = {}, D = {}, N = []; const o = objet(brut.objectif); if (o) r.objectif = o; else D.objectif = '';
+  for (const [k, v] of Object.entries(brut)) {
+    if (k === 'objectif' || k === 'refs') continue; const ty = CH[k][1];
+    if (ty === 'd') { const m = minutes(v); if (m == null || m > DMAX) D[k] = ''; else r[k] = m; }
+    else if (ty === 'n') { const n = nu(v), [lo, hi] = BORNES[k] || [0, 1e5]; if (n != null && n >= lo && n <= hi) r[k] = n; }
+    else if (ty === 'j') { const j = date(v), a = j && +j.slice(0, 4), ok = a >= 2020 && a <= 2100 && !isNaN(new Date(j + 'T12:00:00Z')); if (ok) r[k] = j; else if (k === 'course') D[k] = ''; }
+    else if (ty === 'p') { const L = []; for (const u of v.split(';').some(u => date(u) && v.includes(';')) ? v.split(';').filter(u => date(u)) : [v]) { const [pv, pn] = u.split('~'), nm = nomPropre(pn), [d, x, y] = pv.split(/[,;]/), j = date(d), q = nu(x) || 0, z = nu(y) || 0; if (j && +j.slice(0, 4) >= 2020 && +j.slice(0, 4) <= 2100 && !isNaN(new Date(j + 'T12:00:00Z')) && q >= 0 && q <= 1000 && z >= 0 && z <= 100000) L.push([j, q, z].join(',') + (nm ? '~' + nm : '')); } if (L.length) r.prep = L.slice(0, 5).sort().join(';'); }
+    else if (k === 'ref') { const [a, b] = v.split(/[,;]/); const x = nu(a), y = minutes(b); if (x > 0 && x <= 1000 && y > 0 && y <= DMAX) r.ref = x + ',' + y; }
+    else if (k === 'plus_longue') { const [a, b] = v.split(/[,;]/); const x = nu(a), y = nu(b) || 0; if (x != null && x >= 0 && x <= 1000 && y >= 0 && y <= 100000) r[k] = x + ',' + y; }
+    else { const x = Object.hasOwn(SUR, k) ? SUR[k](v) : null; if (x) r[k] = x; }
+  }
+  { const L = lisRefs(brut.refs || ''); if (L.length) { r.refs = ecrisRefs(L); choisis(r); } else { const [a, b] = (r.plus_longue || '').split(','), [c, d] = (r.ref || '').split(','), M = []; if (+a) M.push({km: +a, dp: +b || 0, d: 0, an: 0}); if (+c) M.push({km: +c, dp: 0, d: +d, an: 0}); if (M.length) r.refs = ecrisRefs(M); } }
+  // un temps par semaine écrit en heures (« 4.3 ») : l'allure dit si c'est des heures ou des minutes
+  if (D.semaine != null && r.kmsem) { const h = nu(brut.semaine), a = h * 60 / r.kmsem; if (h && a > 3 && a < 16) { r.semaine = Math.round(h * 60); delete D.semaine; } }
+  if (r.semaine && r.kmsem) { const a = r.semaine / r.kmsem; if (a < 2.7 && a * 60 > 3 && a * 60 < 16) r.semaine *= 60; else if (a < 2.7 || a > 25) D.semaine = `${hm(r.semaine)} pour ${r.kmsem} km : ça ne colle pas.`; }
+  // une sortie longue donnée en km : on la convertit avec l'allure de la semaine
+  const al = r.semaine && r.kmsem ? r.semaine / r.kmsem : 0, x = nu(brut.longue);
+  if (al >= 2.7 && al <= 25 && /^[\d.,]+(km)?$/i.test(brut.longue || '') && x > 0 && (D.longue != null || r.longue < .6 * r.semaine / Math.max(r.nb || 3, 1)) && x * al <= r.semaine) { r.longue = Math.floor(x * al); delete D.longue; N.push(`Ta plus longue sortie : ${String(x).replace('.', ',')} km, comptée ${hm(r.longue)} d'après ton allure moyenne. Si c'est faux, corrige-la.`); }
+  if (r.longue && r.semaine && r.longue < .6 * r.semaine / Math.max(r.nb || 3, 1)) D.longue = '';
+  if (r.longue > 1200) D.longue = '';
+  if (D.longue12 != null || (r.longue12 && r.longue && r.longue12 < r.longue)) { delete D.longue12; delete r.longue12; }      // facultatif : on s'en passe
+  for (const k of ['affilee', 'but']) delete D[k];
+  const oo = r.objectif, trail = oo === 'trail' || oo === 'ultra', faut = k => { if (r[k] == null || r[k] === '') D[k] ??= ''; };
+  if (oo && !['forme', 'debut'].includes(oo)) faut('course');
+  if (trail) { faut('km'); if (!r.duree && r.but) { r.duree = r.but; delete D.duree; } faut('duree'); faut('dplus'); } else delete D.duree;
+  if (oo === 'backyard') faut('boucles');
+  // un détail oublié par ChatGPT : la page choisit une valeur prudente et le dit, au lieu de renvoyer la personne en arrière
+  const J = (r.jours || '').split(',').filter(Boolean), PRIS = [], P = [], prend = (k, v, dit) => { if (r[k] == null || r[k] === '') { r[k] = v; delete D[k]; PRIS.push(dit); P.push(k === 'plus_longue' ? 'refs' : k); } };
+  if (J.length) {
+    if (!J.includes(r.jour_long)) delete r.jour_long;
+    const jl = J.includes('dim') ? 'dim' : J.includes('sam') ? 'sam' : J.at(-1); prend('jour_long', jl, 'sortie longue le ' + CH.jour_long[2][jl].toLowerCase());
+    prend('nb', J.length, J.length + ' séance' + (J.length > 1 ? 's' : '') + ' par semaine');
+  }
+  if (oo) { prend('max_sem', 60, '1 h au plus pour une séance en semaine'); const ml = {forme:60,debut:45,'5km':60,'10km':90,semi:120,marathon:150,trail:180}[oo] || 210; prend('max_long', ml, `${hm(ml).replace('h', ' h ').replace(' h 00', ' h').replace('min', ' min')} au plus pour la sortie longue`); }
+  const beau = m => hm(m).replace('h', ' h ').replace('min', ' min'), dl = 'longue' in D || r.longue == null, ds = r.longue !== 0 && ('semaine' in D || r.semaine == null), KS = (r.km_semaines || '').split(',').map(Number), ks = r.kmsem || (KS.length === 12 ? Math.round(KS.slice(-4).reduce((x, y) => x + y, 0) / .4) / 10 : 0), al2 = r.allure ? +r.allure.split('-')[0] + r.allure.split('-')[1] / 60 : 7;
+  if (ds && ks > 0) { delete r.semaine; prend('semaine', Math.round(ks * al2), 'environ ' + beau(Math.round(ks * al2)) + ` de course par semaine, d'après tes ${String(ks).replace('.', ',')} km`); r.kmsem ??= ks; }
+  if (dl && r.semaine > 0 && !('semaine' in D)) { delete r.longue; const x = Math.min(Math.round(1.3 * r.semaine / Math.max(r.nb || 3, 3)), r.longue12 || 1e9); prend('longue', x, 'environ ' + beau(x) + ' pour ta plus longue sortie du mois'); }
+  if (oo === 'ultra' || oo === 'backyard') prend('plus_longue', '0,0', 'aucun ultra déjà fini');
+  if (PRIS.length) N.push(`Je n'ai pas reçu tous tes choix, alors j'ai pris : ${PRIS.join(', ')}.`);
+  const kme = (x, y) => (+x || 0) + (+y || 0) / 100, [ek, ed] = (r.plus_longue || '0,0').split(',');
+  if (oo === 'ultra' && r.km && kme(ek, ed) < kme(r.km, r.dplus)) { if (!P.includes('refs')) { P.push('refs'); N.push(`Ta référence la plus dure : ${kme(ek, ed) ? ek.replace('.', ',') + ' km et ' + ed + ' m de D+' : 'aucune'}. Tu as déjà fini plus dur, même hors Tredict ? Ajoute la course juste en dessous, ton plan en dépend.`); } }
+  if (oo === 'ultra' && r.regulieres >= 10 && r.longue12 == null && r.longue < 210) N.push("Ta plus longue sortie des 12 dernières semaines n'est pas connue : au-delà de 3 h 30, course comprise, ton plan pourrait aller plus loin.");
+  for (const k of ['jours', 'longue']) faut(k);
+  if (r.longue !== 0) faut('semaine');
+  if (r.sorties >= 10 && !('regulieres' in r)) r.sorties = 9;                       // sans ce chiffre, la carte prend sa version simple
+  if (oo in KMO) { const k = lisRefs(r.refs || '').find(x => r.ref === x.km + ',' + x.d); if (!r.ref) N.push('Sans chrono sur route, tes allures se font au ressenti. Cours un 5 km ou un 10 km, puis ajoute ton temps dans « Tes réponses ».'); else if (k && k.an && k.an < new Date().getFullYear() - 2) N.push(`Ton chrono de référence date de ${k.an} : tes allures sont peut-être trop rapides. Un 5 km ou un 10 km récent sera plus juste.`); }
+  const Q = !Object.keys(D).length && r.refs == null && !('refs' in brut) && (oo === 'ultra' || oo === 'backyard' || (oo in KMO && r.but)) ? r.prep ? ['refs'] : ['refs', 'prep'] : [];
+  if ('refs' in brut && r.refs == null) r.refs = 'aucune';
+  return {r, D, N, P, Q};
+}
+const EX = '#objectif=10km&course=2027-04-18&km=10&but=1h15&ref=5,35min&jours=mar,jeu,dim&nb=3&max_sem=1h00&max_long=1h30&jour_long=dim&terrain=plat&longue=40min&longue12=55min&semaine=2h00&kmsem=18&sorties=33&regulieres=10&km_semaines=12,14,15,10,16,17,18,12,18,19,20,18&allure=6-50';
+let w, urls = [], R = {}, NOTES = [];
+function demande(txt) { dit(''); $('res').hidden = $('dl').hidden = $('non').hidden = $('vite').hidden = $('quiz').hidden = true; $('mt').textContent = fr(txt); $('md').hidden = $('manque').hidden = false; }
+const reprends = seul => { $('res').hidden = $('dl').hidden = $('non').hidden = $('manque').hidden = true; const l = {}; if (R.sorties > 0) for (const k of LUS) if (R[k] != null) l[k] = R[k]; quiz(R.sorties > 0 ? l : null, {...R}, seul); };
+const AIDE = {duree:'Ton estimation suffit.',dplus:'0 si elle est plate.',longue:'0 si tu ne cours pas en ce moment.',semaine:'En moyenne, sur le dernier mois.',plus_longue:'La plus dure de toute ta vie, même ancienne, même si elle n\'est pas dans Tredict. 0 si aucune.',refs:'Les courses finies les plus proches de ton objectif, même anciennes, même absentes de Tredict. Laisse vide si tu n\'en as pas.',prep:'Laisse vide si tu n\'en as pas.'};
+function complete(L) {                    // seulement ce qui manque, avec le bon champ
+  demande(''); $('md').hidden = true; $('vite').hidden = false; $('mal').textContent = ''; $('vh').textContent = 'Encore une petite chose'; $('vq').textContent = 'Il manque ' + (L.length > 1 ? 'des réponses' : 'une réponse') + '. Complète ici, et ton plan s\'affiche.';
+  $('champs').replaceChildren(...L.map(k => { const ty = CH[k][1], f = document.createElement('fieldset'), l = document.createElement('legend'), z = document.createElement('div'); f.dataset.k = k; z.className = 'z'; l.textContent = CH[k][0]; f.append(l);
+    const inp = (type, nom, u, max) => { const b = document.createElement('label'), x = document.createElement('input'); x.type = type; x.setAttribute('aria-label', CH[k][0] + (u ? ', ' + u : '')); if (nom) x.name = nom; if (type === 'number') { x.inputMode = 'decimal'; x.min = 0; x.max = max || 100000; } b.append(x, u || ''); return b; };
+    if (k === 'jours') z.append(...JR.map((j, i) => { const b = inp('checkbox', j, JOURS[i]); b.className = 'jr'; return b; }));
+    else if (ty === 'T') z.append(...Object.entries(CH[k][2]).map(([v, n]) => { const b = inp('checkbox', v, n); b.className = 'jr te'; return b; }));
+    else if (ty === 'c') { const s = document.createElement('select'); s.append(new Option('Choisis', ''), ...Object.entries(CH[k][2]).map(([v, n]) => new Option(n, v))); s.setAttribute('aria-label', CH[k][0]); z.append(s); }
+    else if (ty === 'j') z.append(inp('date')); else if (ty === 'd') z.append(inp('number', 'h', 'h', 99), inp('number', 'm', 'min', 59)); else if (ty === 'l') z.append(inp('number', 'km', 'km', 1000), inp('number', 'dp', 'm de D+')); else if (ty === 'R') for (let i = 0; i < 3; i++) { const g = document.createElement('div'); g.className = 'z rf'; g.append(inp('number', 'km', 'km', 1000), inp('number', 'dp', 'm D+'), inp('number', 'h', 'h', 999), inp('number', 'm', 'min', 59)); z.append(g); } else if (ty === 'p') z.append(inp('date', 'date'), inp('number', 'km', 'km', 1000), inp('number', 'dp', 'm de D+')); else z.append(inp('number', '', ''));
+    f.append(z); if (AIDE[k]) { const p = document.createElement('p'); p.className = 'aide'; p.textContent = AIDE[k]; f.append(p); } return f; }));
+}
+$('go').onclick = () => {
+  const r = {...R}; let vide = 0;
+  for (const f of $('champs').children) { const k = f.dataset.k, I = [...f.querySelectorAll('input')]; let v;
+    if (k === 'jours' || k === 'terrain') v = I.filter(x => x.checked).map(x => x.name).join(','); else if (CH[k][1] === 'c') v = f.querySelector('select').value; else if (CH[k][1] === 'd') v = I.some(x => x.value !== '') ? Math.round((+I[0].value || 0) * 60 + (+I[1].value || 0)) : ''; else if (CH[k][1] === 'l') v = I[0].value === '' ? '' : I[0].value + ',' + (I[1].value || 0); else if (k === 'refs') { const L = []; for (let i = 0; i < I.length; i += 4) { const [a, b, h, m] = I.slice(i, i + 4).map(x => +x.value || 0); if (a) L.push({km: a, dp: b, d: h * 60 + m, an: +I[i].dataset.an || 0}); } for (const x of ['refs', 'ref', 'plus_longue']) delete r[x]; r.refs = L.length ? ecrisRefs(L) : 'aucune'; continue; } else if (CH[k][1] === 'p') { const [d, x, y] = I.map(x => x.value); if (!d && !+x) { delete r.prep; continue; } v = d && +x ? d + ',' + x + ',' + (y || 0) : ''; } else v = I[0].value;
+    if (v === '' || v == null) vide++; else r[k] = v; }
+  if (r.jours && +r.nb > r.jours.split(',').length) r.nb = r.jours.split(',').length;
+  if (vide) { $('mal').textContent = vide > 1 ? 'Il reste des cases vides.' : 'Il reste une case vide.'; return; }
+  ouvre(r);
+};
+$('mb').onclick = $('refaire').onclick = () => reprends();
+const fr = s => s.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (h|min|km|m|%)(?![\wÀ-ÿ])/g, '$1\u00a0$2').replace(/(\d\u00a0h) (\d\d)/g, '$1\u00a0$2');
+// ChatGPT écrit parfois « ?objectif=… » à la place de « #objectif=… » : on lit les deux, et on range tout après le #
+if (/[?&](objectif|duree_|km_|dplus_|sorties_)[^=]*=/i.test(location.search) && !/(objectif|duree_|km_|dplus_|sorties_)[^=]*=/i.test(location.hash)) history.replaceState(null, '', location.pathname + '#' + location.search.slice(1));
+// ChatGPT oublie parfois le format exact : on reconnaît les noms voisins, puis on cherche la bonne valeur dans ce qu'il a écrit (« 22.9km,2h54,684m » → 2h54)
+const NOM = {nom:'nom_course',refs:'courses_references',course:'date_course',km:'km_course',dplus:'dplus_course',duree:'duree_prevue',but:'chrono_vise',ref:'record_km_duree',nb:'seances_par_semaine',max_sem:'max_par_seance',max_long:'max_sortie_longue',jour_long:'jour_sortie_longue',longue:'duree_plus_longue_30j',longue12:'duree_plus_longue_12sem',semaine:'duree_par_semaine',kmsem:'km_par_semaine',dplus_sem:'dplus_par_semaine',affilee:'duree_sans_marcher',plus_longue:'course_finie_km_dplus',prep:'course_avant_date_km_dplus',sorties:'sorties_12sem',regulieres:'semaines_regulieres',km_semaines:'km_12_semaines',allure:'allure_facile'};
+function cle(k) {
+  if (Object.hasOwn(CH, k)) return k; const e = Object.keys(NOM).find(x => NOM[x] === k); if (e) return e;
+  const n = sansAccent(k).replace(/[^a-z0-9]/g, ''), a = x => x.test(n), sem = a(/sem|hebdo/);
+  if (a(/^(type)?objectif(principal)?$/)) return 'objectif'; if (a(/^nom(course|decourse)?$/)) return 'nom'; if (a(/marcher|affilee/)) return 'affilee'; if (a(/refer|repere/)) return 'refs'; if (a(/prep|avant/)) return 'prep'; if (a(/regul/)) return 'regulieres';
+  if (a(/jour/)) return a(/long/) ? 'jour_long' : a(/course/) ? 'course' : 'jours'; if (a(/max/)) return a(/long/) ? 'max_long' : a(/seance|sem/) ? 'max_sem' : null;
+  if (a(/long/)) return a(/12/) ? 'longue12' : a(/course|ultra|distance|finie/) && !a(/30|sortie/) ? 'plus_longue' : 'longue';
+  if (a(/allure|pace/)) return 'allure'; if (a(/seance/)) return 'nb'; if (a(/sorties/)) return sem && !a(/12/) ? null : 'sorties';
+  if (a(/dplus|deniv/)) return sem ? 'dplus_sem' : 'dplus'; if (a(/km|dist/)) return a(/semaines|12/) ? 'km_semaines' : sem ? 'kmsem' : 'km';
+  if (a(/date/)) return 'course'; if (a(/record|^ref|meilleur/)) return 'ref'; if (a(/chrono|vise|cible/)) return 'but'; if (a(/terrain/)) return 'terrain'; if (a(/boucle/)) return 'boucles'; if (a(/finir/)) return 'finir';
+  if (a(/duree|temps|heure|volume|charge/)) return sem ? 'semaine' : 'duree'; return a(/^(sem|hebdo)/) ? 'semaine' : null;
+}
+const MOIS = ['janv','fevr','mars','avri','mai','juin','juil','aout','sept','octo','nove','dece'];
+const uneDuree = v => { let m = v.match(/(\d+)[.,](\d+)\s*h(?![\d])/i); if (m && !/\d\s*h\s*\d/i.test(v)) return Math.round(+(m[1] + '.' + m[2]) * 60) + 'min'; m = v.match(/(\d{1,3})\s*h(?:eures?|rs?)?\s*(\d{1,2})?(?!\d)/i); if (m) return m[1] + 'h' + (m[2] || '00').padStart(2, '0'); m = v.match(/(\d{1,2}):(\d\d)(?::\d\d)?(?!\s*\/)/); if (m) return m[1] + 'h' + m[2]; m = v.match(/(\d{1,4})\s*(?:min|mn|')/i); return m ? m[1] + 'min' : null; };
+const sansDate = v => v.replace(/\d{4}-\d\d?-\d\d?|\d\d?[/.-]\d\d?[/.-]\d{4}|\d\d?(er)?[\s_-]*[a-zà-ÿ]{3,9}\.?[\s_-]*\d{4}/gi, ' ; ');
+const desKm = v => { const m = v.match(/(\d+(?:[.,]\d+)?)\s*k(?:m|ms|ilom[eè]tres?)?(?![a-z])/i); return m ? m[1].replace(',', '.') : null; };
+const duDp = v => { const m = v.match(/(\d[\d \u00a0.]*)\s*m(?:[eè]tres?)?(?![a-z])/i) || v.match(/d\+\s*:?\s*(\d[\d ]*)/i); return m ? m[1].replace(/[^\d]/g, '') : null; };
+const uneDate = v => { let m = v.match(/\d{4}-\d\d?-\d\d?/) || v.match(/\d\d?[/.-]\d\d?[/.-]\d{4}/); if (m) return date(m[0]); m = sansAccent(v).match(/(\d\d?)(?:er)?[\s_-]*([a-z]{3,9})\.?[\s_-]*(\d{4})/); const x = m ? MOIS.findIndex(y => m[2].startsWith(y.slice(0, 4)) || y.startsWith(m[2])) : -1; return x < 0 ? null : `${m[3]}-${String(x + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
+const kmDp = v => { const x = desKm(v), y = duDp(v), L = (v.match(/\d+(?:\.\d+)?/g) || []).map(Number); return x == null ? [L[0] || 0, y ?? (L[1] || 0)] : [+x, +(y ?? (v.match(/km\D{0,4}(\d{2,6})/i) || [])[1] ?? 0)]; };
+// les courses de référence : « km,D+,temps,année » séparées par ; dans n'importe quelle écriture raisonnable
+function lisRefs(v) {
+  const L = []; for (const [brut, nm] of String(v).split(/[;|\n]/).slice(0, 8).map(x => x.split('~'))) {
+    let s = brut.toLowerCase().replace(/^(\D*\d{1,3}),(\d{1,3})\s*(?=km)/, '$1.$2').replace(/(^|[^\d.])(\d{1,3})[ \u00a0](\d{3})(?!\d)/g, '$1$2$3'), m, km = null, dp = null, d = 0;
+    if (m = s.match(/(\d+(?:\.\d+)?)\s*km/)) { km = +m[1]; s = s.replace(m[0], ' '); }
+    if (m = s.match(/(\d{1,3})\s*h(?:\s*(\d{1,2})(?!\d))?|(\d{1,3}):(\d\d)(?::\d\d)?|(\d{1,4})\s*(?:min|mn)/)) { d = m[1] ? m[1] * 60 + +(m[2] || 0) : m[3] ? m[3] * 60 + +m[4] : +m[5]; s = s.replace(m[0], '#'); }
+    if (m = s.match(/(\d+)\s*m(?![a-z])(?:\s*d\+)?|(\d+)\s*d\+/)) { dp = +(m[1] || m[2]); s = s.replace(m[0], ' '); }
+    const [av, ap] = s.split('#').map(x => (x.match(/\d+(?:\.\d+)?/g) || []).map(Number)), an1 = x => x >= 1970 && x <= 2100, fin = (ap || []).find(an1); if (km == null) km = av.shift(); let an = fin || 0;
+    if (!an && av.length && an1(av.at(-1)) && (dp != null || av.length > 1)) an = av.pop(); if (dp == null) dp = av.shift() ?? 0;
+    if (d && /:/.test(brut) && d / km > 60) d = Math.round(d / 60);      // « 45:17 » sur 10 km : des minutes et des secondes
+    if (km > 0 && km <= 1000 && dp >= 0 && dp <= 100000 && !(d > DMAX)) L.push({km, dp: Math.round(dp), d, an, nm: nomPropre(nm)});
+  } return L.slice(0, 5);
+}
+const ecrisRefs = L => L.map(x => [x.km, x.dp, x.d ? hm(x.d) : '', x.an || ''].join(',').replace(/,+$/, '') + (x.nm ? '~' + nomPropre(x.nm) : '')).join(';'), effort = x => x.km + x.dp / 100;
+const KMO = {'5km': 5, '10km': 10, semi: 21.1, marathon: 42.195};
+// route : le temps sur la course la plus proche de l'objectif. Ultra : la course la plus dure déjà finie.
+function choisis(r) {
+  const L = lisRefs(r.refs), an = new Date().getFullYear(), o = r.objectif, route = o in KMO, but = route ? r.km || KMO[o] : (r.km || 0) + (r.dplus || 0) / 100;
+  let C = L.filter(x => x.d && (!route || x.dp <= 10 * x.km)); const neuf = C.filter(x => !x.an || x.an >= an - 2); if (neuf.length) C = neuf;
+  if (but) C.sort((a, b) => Math.abs(Math.log((route ? a.km : effort(a)) / but)) - Math.abs(Math.log((route ? b.km : effort(b)) / but)));
+  // route : une course au moins aussi récente, de distance voisine et mieux courue, dit mieux ton niveau du moment
+  // (pas pour le marathon : un vrai marathon parle mieux qu'une course plus courte)
+  if (route && but && but <= 30 && C[0]) { const eq = x => x.d * (but / x.km) ** 1.06, V = C.filter(x => x === C[0] || (x.an && x.an >= C[0].an && Math.abs(Math.log(x.km / but)) <= .8)); C = V.sort((a, b) => eq(a) - eq(b)); }
+  delete r.ref; delete r.plus_longue; if (C[0] && but) r.ref = C[0].km + ',' + C[0].d; const D = [...L].sort((a, b) => effort(b) - effort(a))[0]; if (D) r.plus_longue = D.km + ',' + D.dp;
+}
+function range(r) {
+  const mets = (k, v) => { if (v && !r[k]) r[k] = v; };
+  if (r.prep === '2027-04-11,20,800') delete r.prep; if (r.refs === '21.1,150,1h55,2026;10,40,50min,2025') delete r.refs; if (r.km_semaines === '12,14,15,10,16,17,18,12,18,19,20,18') { if (!r.objectif) return {}; delete r.km_semaines; }      // valeurs du modèle recopiées par erreur
+  for (const k of ['max_sem', 'max_long', 'duree', 'but', 'nb']) if (r[k] && /^0+(\s*(h|min|m)\s*0*)?$/i.test(r[k])) delete r[k];
+  if (r.course) { const v = r.course, d = uneDate(v); if (d) { r.course = d; const y = sansDate(v); mets('km', desKm(y)); mets('dplus', duDp(y)); } }
+  if (r.km && /[a-z]/i.test(r.km)) { const v = r.km, x = desKm(v); if (x) { r.km = x; mets('dplus', duDp(v)); mets('course', uneDate(v)); } }
+  for (const k of ['dplus', 'dplus_sem']) if (r[k]) r[k] = r[k].replace(/^(\d{1,3})[ \u00a0.,](\d{3})(?!\d)/, '$1$2').replace(/^\D+/, '');
+  for (const k of ['duree', 'but', 'max_sem', 'max_long', 'longue', 'longue12', 'affilee']) if (r[k]) { const x = uneDuree(r[k]); if (x) r[k] = x; }
+  if (r.semaine) { const v = r.semaine, x = uneDuree(v); mets('kmsem', desKm(v)); if (/km/i.test(v)) mets('dplus_sem', duDp(v)); if (x) r.semaine = x; else if (desKm(v)) delete r.semaine; }
+  if (r.kmsem) { const x = uneDuree(r.kmsem); if (x) { mets('semaine', x); r.kmsem = desKm(r.kmsem) || ''; if (!r.kmsem) delete r.kmsem; } }
+  if (r.ref && !/^[\d.,]+?(km)?[,;]\s*\d+(h|min|:)\d{0,2}$/i.test(r.ref)) {      // plusieurs chronos : celui dont la distance est la plus proche de ma course
+    const L = [...r.ref.matchAll(/(\d+(?:[.,]\d+)?)\s*km/gi)].map((m, i, a) => [+m[1].replace(',', '.'), uneDuree(r.ref.slice(m.index + m[0].length, a[i + 1]?.index))]).filter(x => x[1]), c = nu(r.km) || 0;
+    if (L.length) { L.sort((a, b) => Math.abs(a[0] - c) - Math.abs(b[0] - c)); r.ref = L[0].join(','); } }
+  if (r.plus_longue && /km/i.test(r.plus_longue)) { const v = r.plus_longue, L = [...v.matchAll(/(\d+(?:[.,]\d+)?)\s*km/gi)].map((m, i, a) => [+m[1].replace(',', '.'), kmDp(v.slice(m.index, a[i + 1]?.index))[1]]).sort((a, b) => b[0] + b[1] / 100 - a[0] - a[1] / 100); r.plus_longue = L[0].join(','); }
+  if (r.prep && !/^\d{4}-\d\d-\d\d(,[\d.]+){0,2}(~[^;]*)?(;\d{4}-\d\d-\d\d(,[\d.]+){0,2}(~[^;]*)?)*$/.test(r.prep)) { const v = r.prep, d = uneDate(v); if (d) r.prep = [d, ...kmDp(sansDate(v))].join(','); }
+  return r;
+}
+const lit = () => { const r = {}, V = []; for (const m of location.hash.slice(1).slice(0, 6000).replace(/&amp;/g, '&').split(/&|%26(?=[a-z_0-9]+(?:=|%3D))/i)) { let x = m.replace(/\+/g, ' ').replace(/(d) (?=[,;]|$)/gi, '$1+'); for (let n = 0; n < 2 && /%[0-9a-f]{2}/i.test(x); n++) try { x = decodeURIComponent(x); } catch (e) { break; } const i = x.indexOf('='); if (i > 0) { const k = x.slice(0, i).trim().toLowerCase(), v = x.slice(i + 1).trim(); if (v) V.push([k, v.slice(0, 600)]); } } V.sort((a, b) => Object.hasOwn(CH, b[0]) - Object.hasOwn(CH, a[0])); for (const [k, v] of V) { const c = cle(k); if (c && !(c in r)) r[c] = v; } return range(r); };
+const jour = () => { const d = new Date(), p = x => String(x).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; };
+const lu = (k, v) => k === 'terrain' ? terrains(v) : k === 'refs' ? lisRefs(v).map(nomRef).join(' ; ') || 'aucune' : k === 'prep' ? prens(v).map(ditPrep).join(' ; ') || 'aucune' : CH[k][1] === 'd' ? hm(v) : CH[k][1] === 'c' ? CH[k][2][v] || v : CH[k][1] === 'j' ? v.split('-').reverse().join('/') : CH[k][1] === 'p' ? v.split(',').map((x, i) => i ? (+x ? x + [' km', ' m D+'][i - 1] : '') : x.split('-').reverse().join('/')).filter(Boolean).join(', ') : k === 'ref' ? v.split(',')[0] + ' km en ' + hm(+v.split(',')[1]) : String(v).replace(/,/g, ', ');
+// les réponses que ChatGPT recopie mal le plus souvent : on les montre toujours, et on peut les corriger ici
+const nomRef = x => (x.nm ? x.nm + ', ' : '') + String(x.km).replace('.', ',') + ' km' + (x.dp ? ', ' + x.dp.toLocaleString('fr-FR') + ' m de D+' : '') + (x.d ? ' en ' + joli(x.d) : '') + (x.an ? ' (' + x.an + ')' : '');
+const joli = m => hm(m).replace(/^(\d+)h00$/, '$1 h').replace('h', ' h ').replace('min', ' min').replace(/ +/g, ' ').trim();
+const terrains = v => (v || '').split(',').filter(Boolean).map(x => CH.terrain[2][x].toLowerCase()).join(', ') || 'pas dit';
+const jma = d => d.split('-').reverse().join('/'), pren = v => { const [a, nm] = v.split('~'), [d, x, y] = a.split(','); return {d, km: +x || 0, dp: +y || 0, nm: nm || ''}; };
+const prens = v => String(v || '').split(';').filter(Boolean).map(pren), ditPrep = q => [q.nm, jma(q.d), q.km ? String(q.km).replace('.', ',') + ' km' : '', q.dp ? q.dp.toLocaleString('fr-FR') + ' m de D+' : ''].filter(Boolean).join(', ');
+// [titre, texte, écran du questionnaire à rouvrir]
+function lignes() {
+  const o = R.objectif, L = [], c = !['forme', 'debut'].includes(o) && R.course, P7 = R.jours ? R.jours.split(',').map(x => CH.jour_long[2][x].toLowerCase()).join(', ') : '';
+  if (c) L.push(['Ta course', [R.nom, jma(R.course), R.km ? String(R.km).replace('.', ',') + ' km' : '', R.dplus ? (+R.dplus).toLocaleString('fr-FR') + ' m de D+' : '', R.duree && MONT.includes(o) ? joli(R.duree) + ' prévues' : R.but ? joli(R.but) + ' visées' : ''].filter(Boolean).join(', '), 'course']);
+  if (c) { const S = lisRefs(R.refs || ''), k = o in KMO ? S.find(x => R.ref === x.km + ',' + x.d) : o === 'trail' ? null : S.find(x => R.plus_longue === x.km + ',' + x.dp); L.push(['Courses de référence', S.map(nomRef).join(' ; ') || 'aucune', 'refs']); if (S.length > 1 && k) L.push(['Celle qui sert à ton plan', (k.nm || String(k.km).replace('.', ',') + ' km') + (o in KMO ? S.some(x => x.d && x.dp <= 10 * x.km && Math.abs(Math.log(x.km / KMO[o])) < Math.abs(Math.log(k.km / KMO[o]))) ? ', ton meilleur niveau récent' : ', la plus proche de ton objectif' : ', la plus dure')]); }
+  if (c) { const S = prens(R.prep); L.push([S.length > 1 ? 'Courses prévues avant' : 'Course prévue avant', S.map(ditPrep).join(' ; ') || 'aucune', 'prep']); }
+  L.push(['Tes jours', P7 + ' ; ' + R.nb + ' séance' + (R.nb > 1 ? 's' : '') + ' par semaine', 'jours'], ['Ton temps maximum', joli(R.max_sem) + ' en semaine, ' + joli(R.max_long) + ' pour la sortie longue' + (R.jour_long ? ' du ' + CH.jour_long[2][R.jour_long].toLowerCase() : ''), 'temps'], ['Tes terrains', terrains(R.terrain), 'terrain']);
+  if (R.longue != null) L.push(['En ce moment', R.longue ? joli(R.semaine) + ' par semaine, plus longue sortie ' + joli(R.longue) : 'tu ne cours pas', 'avant']);
+  return L;
+}
+const CLE = ['objectif','nom','course','km','dplus','boucles','but','duree','refs','ref','finir','jours','nb','max_sem','max_long','jour_long','terrain','longue','longue12','semaine','kmsem','dplus_sem','affilee','plus_longue','prep','sorties','regulieres','km_semaines','allure'];
+function ouvre(r) { const h = '#' + CLE.filter(k => r[k] != null && r[k] !== '').map(k => k + '=' + encodeURIComponent(CH[k][1] === 'd' && typeof r[k] === 'number' ? hm(r[k]) : r[k]).replace(/%2C/g, ',')).join('&'); if (h === location.hash) va(); else location.hash = h; scrollTo(0, 0); }
+function choix(texte, ch) {                   // feu rouge : A, B, C deviennent des boutons
+  const L = [], add = (nom, r) => L.push([nom, r]), base = {...R}; let m;
+  if (ch && !ch.date) {                                   // la course est possible, pas le chrono : deux autres chronos, ou aucun
+    const tr = !(base.objectif in KMO), au = v => { const r = {...base, but: v}; delete r.finir; if (tr) r.duree = v; return r; }, t = v => hm(v).replace('h', ' h ').replace('min', ' min');
+    if (ch.ambitieux) add(`A) Viser ${t(ch.ambitieux)} : ambitieux`, au(ch.ambitieux)); add(`${ch.ambitieux ? 'B' : 'A'}) Viser ${t(ch.realiste)} : réaliste`, au(ch.realiste));
+    const r = {...base, finir: 'oui'}; delete r.but; if (tr) r.duree = ch.realiste; add((ch.ambitieux ? 'C' : 'B') + ') Sans viser de chrono', r);
+  } else {
+  if (m = texte.match(/^A\).*?(\d\d\/\d\d\/\d{4})/m)) add('A) Le même objectif, à partir du ' + m[1], {...base, course: date(m[1]), ...(ch ? {but: ch.realiste, ...(base.objectif in KMO ? {} : {duree: ch.realiste})} : {})});
+  if (m = texte.match(/^B\) .*$/m)) { const b = m[0], o = /marathon/.test(b) && !/semi/.test(b) ? 'marathon' : /semi/.test(b) ? 'semi' : /10 km/.test(b) ? '10km' : /5 km/.test(b) ? '5km' : null; if (o && !/Aucune/.test(b)) { const r = {...base, objectif: o, km: {'5km': 5, '10km': 10, semi: 21.1, marathon: 42.195}[o]}; for (const k of ['nom', 'dplus', 'duree', 'but', 'boucles', 'prep']) delete r[k]; r.finir = 'oui'; add('B) ' + CH.objectif[2][o] + ', à la même date', r); } }
+  if (m = texte.match(/^C\).*$/m)) { const r = {...base, objectif: /débuter/.test(m[0]) ? 'debut' : 'forme'}; for (const k of ['nom', 'course', 'km', 'dplus', 'duree', 'but', 'boucles', 'prep', 'finir']) delete r[k]; add('C) ' + CH.objectif[2][r.objectif] + ', sans course', r); }
+  }
+  $('choix').replaceChildren(...L.map(([nom, r]) => { const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = nom; b.onclick = () => ouvre(r); return b; }));
+  return L.length;
+}
+function dit(t) { $('att').hidden = !t; $('msg').textContent = t || ''; }
+function para(zone, lignes) { zone.replaceChildren(...lignes.filter(Boolean).map(fr).map(l => { const p = document.createElement('p'); const m = l.match(/^([^.:]{2,60}[.:])(\s.*)$/s); if (m && !/^Nous sommes/.test(l)) { const b = document.createElement('b'); b.textContent = m[1]; p.append(b, m[2]); } else p.textContent = l; return p; })); }
+async function image(pdf) { const L = await import('./moteur/pdf.min.mjs'); L.GlobalWorkerOptions.workerSrc = new URL('./moteur/pdf.worker.min.mjs', location.href.split('#')[0]).href; const d = await L.getDocument({data: pdf.slice()}).promise, pg = await d.getPage(1), v = pg.getViewport({scale: 2}), c = document.createElement('canvas'); c.width = v.width; c.height = v.height; await pg.render({canvas: c, canvasContext: c.getContext('2d'), viewport: v}).promise; return new Promise(r => c.toBlob(r, 'image/png')); }
+const FIC = {'1_Ma_Carte.png':['Ma carte de coureur','Une image, à partager en story si tu veux'],'2_Mon_Plan.pdf':['Mon plan complet','Un PDF avec toutes tes semaines'],'3_MON_COACH.md':['Mon coach','Le fichier à donner à ChatGPT'],'4_Tuto_Projet.pdf':["Le mode d'emploi",'Pour créer ton coach dans ChatGPT']};
+function bouton(nom, blob) { const u = URL.createObjectURL(blob); urls.push(u); const a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span'); a.className = 'fic'; a.href = u; a.download = nom; b.textContent = FIC[nom][0]; s.textContent = FIC[nom][1]; a.append(b, s); a.insertAdjacentHTML('beforeend', '<i><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v11m-5-5 5 5 5-5M4 19h14"/></svg></i>'); a.setAttribute('aria-label', 'Télécharger : ' + FIC[nom][0]); return a; }
+// ---- le profil : une semaine = un point, sa hauteur = mon temps de course
+const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'], NB = '\u00a0';
+const duree = m => m >= 60 ? Math.floor(m / 60) + NB + 'h' + (m % 60 ? NB + String(m % 60).padStart(2, '0') : '') : m + NB + 'min';
+const mille = n => String(n).replace(/\B(?=(\d{3})+$)/g, NB);
+const BLOC = {Base:'on installe la régularité, tout en douceur',Allégée:'on récupère, c\'est là que tu progresses','Spécifique':'on s\'entraîne comme le jour de la course','Affûtage':'on réduit, pour arriver frais',Course:'le grand jour',Travail:'on avance pas à pas',Alternance:'course et marche, en alternance',Continu:'la course sans arrêt, de plus en plus longue'};
+let P = null, cour = 0;
+const total = w => w.s.reduce((a, q) => a + q[1], 0), deniv = w => w.s.filter(q => q[3] !== 'Course').reduce((a, q) => a + (q[5] || 0), 0);
+const fmt = (d, o) => new Intl.DateTimeFormat('fr-FR', o).format(d);
+const jourDe = (i, j) => { const d = new Date(P.debut + 'T12:00:00'); d.setDate(d.getDate() + 7 * i + j); return d; };
+function profil() {                                   // la montagne : un sentier en lacets, une étape par semaine, la course au sommet
+  const S = P.semaines, n = S.length, max = Math.max(...S.map(total)), R = Math.max(3, Math.min(8, Math.round(n / 4))), X = 200, bas = 424, haut = 118;
+  const V = [[X - 172, bas]]; for (let k = 1; k <= R; k++) { const f = k / R; V.push([k === R ? X : X + (k % 2 ? 1 : -1) * (150 - 122 * f), bas - (bas - haut) * f]); }
+  let d = `M${V[0]}`; for (let k = 1; k < R; k++) { const [a, b, c] = [V[k - 1], V[k], V[k + 1]], q = (u, v, s) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]), e = Math.min(s, l / 2) / l; return [(u[0] + (v[0] - u[0]) * e).toFixed(1), (u[1] + (v[1] - u[1]) * e).toFixed(1)]; }; d += `L${q(b, a, 16)}Q${b} ${q(b, c, 16)}`; } d += `L${V[R]}`;
+  $('profil').innerHTML = `<svg viewBox="0 0 390 450" role="img" aria-label="Ton plan en ${n} semaines, dessiné comme un sentier qui monte jusqu'au sommet.">
+<circle cx="306" cy="96" r="40" fill="#F6C61A"/>
+<path d="M0 250 48 196 92 232 140 168 200 236 262 178 318 228 390 160V450H0Z" fill="#363D4A"/><path d="M0 330 60 268 118 316 176 260 250 322 330 250 390 300V450H0Z" fill="#3E4655"/>
+<path d="M200 84 226 118 246 130 286 214 312 236 352 330 390 380V450H0V404L46 340 84 300 116 222 146 186 172 122Z" fill="#596478"/><path d="M200 84 226 118 246 130 286 214 312 236 352 330 390 380V450H236L262 372 226 300 244 232 208 168 214 128Z" fill="#4A5466"/>
+<path d="M200 84 226 118 240 127 222 146 212 134 200 152 188 136 176 148 166 137 172 122Z" fill="#EEF1F6"/>
+<path id="pr" d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><path id="pf" d="${d}" fill="none" stroke="#F6C61A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="et"></g><g transform="translate(200 88)"><path d="M0 0V-50" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M1.5-50h30l-7 9.5 7 9.5h-30z" fill="#fff"/></g>
+<g id="moi"><circle r="23" fill="#2B303A"/><image href="robot.png" x="-20" y="-20" width="40" height="40"/></g><g fill="#fff" font-family="Inter,sans-serif"><text id="b1" x="18" y="46" font-size="26" font-weight="900" letter-spacing="-.4"></text><text id="b2" x="18" y="70" font-size="16" fill="#C3C8D3"></text><text id="b3" x="18" y="91" font-size="16" fill="#C3C8D3"></text></g></svg>
+<input type="range" min="1" max="${n}" value="1" aria-label="Choisir une semaine">`;
+  $('tente').hidden = !S.some(w => w.bloc === 'Allégée');
+  const svg = $('profil').querySelector('svg'), r = $('profil').querySelector('input'), pf = $('pf'), LG = pf.getTotalLength(), en = i => n > 1 ? LG * i / (n - 1) : LG, pt = S.map((_, i) => pf.getPointAtLength(en(i)));
+  $('et').innerHTML = S.map((w, i) => { const {x, y} = pt[i]; return (i < n - 1 && w.s.some(q => q[3] === 'Course') ? `<path d="M${x} ${y}V${y - 27}${pt[i + 1].x > x ? 'h-15l4 5-4 5h15' : 'h15l-4 5 4 5h-15'}" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>` : '') + (w.bloc === 'Allégée' ? `<path data-i="${i}" d="M${x - 9} ${y + 6}L${x} ${y - 9}L${x + 9} ${y + 6}Z" fill="#fff" stroke="#2B303A" stroke-width="2" stroke-linejoin="round"/>` : `<circle data-i="${i}" cx="${x}" cy="${y}" r="${(3.5 + 4 * total(w) / max).toFixed(1)}" stroke="#2B303A" stroke-width="2"/>`); }).join('');
+  let ici = 0, raf = 0; const pose = l => {
+    ici = l; const q = pf.getPointAtLength(l); pf.style.strokeDasharray = `${l} ${LG + 9}`;
+    $('moi').setAttribute('transform', `translate(${q.x} ${q.y})`);
+    for (const e of $('et').children) if (e.tagName === 'circle') e.setAttribute('fill', en(+e.dataset.i) <= l + 1 ? '#F6C61A' : '#fff'); };
+  P.pos = i => { r.value = i + 1; r.setAttribute('aria-valuetext', `Semaine ${i + 1}, ${duree(total(S[i]))}`); $('b1').textContent = `Étape ${i + 1}`; $('b2').textContent = `${duree(total(S[i]))}${S[i].s.some(q => q[3] === 'Course') ? ', puis la course' : ' de sport'}`; $('b3').textContent = deniv(S[i]) ? `${mille(deniv(S[i]))}${NB}m de D+` : ''; cancelAnimationFrame(raf);
+    const de = ici, a = en(i), t0 = performance.now(), T = P.vu && !matchMedia('(prefers-reduced-motion:reduce)').matches ? Math.min(900, 260 + Math.abs(a - de)) : 0; P.vu = true; if (!T) return pose(a);
+    const pas = t => { const f = Math.min(1, Math.max(0, (t - t0) / T)); pose(de + (a - de) * (1 - (1 - f) ** 3)); if (f < 1) raf = requestAnimationFrame(pas); }; raf = requestAnimationFrame(pas); };
+  r.oninput = () => semaine(r.value - 1);
+  const vers = e => { const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * 390 / b.width, y = (e.clientY - b.top) * 450 / b.height; let m = 0, dm = 1e9; pt.forEach((q, i) => { const k = Math.hypot(q.x - x, q.y - y); if (k < dm) { dm = k; m = i; } }); if (m !== cour) semaine(m); };
+  let dep = null; svg.onclick = vers; svg.onpointerdown = e => { dep = [e.clientX, e.clientY]; }; svg.onpointermove = e => { if (dep && Math.abs(e.clientX - dep[0]) > 10 && Math.abs(e.clientX - dep[0]) > Math.abs(e.clientY - dep[1])) vers(e); }; svg.onpointerup = svg.onpointercancel = svg.onpointerleave = () => { dep = null; };
+}
+function semaine(i) {
+  cour = i; const w = P.semaines[i], n = P.semaines.length, a = jourDe(i, 0), b = jourDe(i, 6), dp = deniv(w), crs = w.s.find(q => q[3] === 'Course');
+  P.pos(i); $('st').textContent = `Semaine ${i + 1}`; $('av').disabled = !i; $('ap').disabled = i === n - 1;
+  $('sr').textContent = `Du ${fmt(a, a.getMonth() === b.getMonth() ? {day: 'numeric'} : {day: 'numeric', month: 'long'})} au ${fmt(b, {day: 'numeric', month: 'long'})}. ${duree(total(w))}${crs ? ' avant la course' : ''}${dp ? ', ' + mille(dp) + NB + 'm de D+' : ''}. ${w.bloc}${NB}: ${BLOC[w.bloc] || ''}.`;
+  $('sl').replaceChildren(...w.s.map(q => { const li = document.createElement('li'), f = (c, x) => { const e = document.createElement('div'); e.className = c; e.textContent = fr(x); li.append(e); return e; };
+    f('j', JOURS[q[0]]); const t = f('t', q[2]); if (q[3] === 'Dur' || q[3] === 'Soutenu') { const s = document.createElement('span'); s.className = 'dur'; s.textContent = q[3]; t.append(s); }
+    const d = f('d', q[1] ? duree(q[1]) : ''), m = q[5]; if (m) { const s = document.createElement('small'); s.textContent = mille(m) + NB + 'm D+'; d.append(s); } f('e', q[4]); if (q[3] === 'Course') li.className = 'course'; return li; }));
+}
+$('av').onclick = () => semaine(Math.max(0, cour - 1)); $('ap').onclick = () => semaine(Math.min(P.semaines.length - 1, cour + 1));
+async function montre(m) {
+  if (m.etape) return dit(m.etape);
+  $('choix').replaceChildren();
+  if (m.erreur) { demande('Le calcul n\'a pas marché : ' + m.erreur + '. Recharge la page, ou vérifie tes réponses.'); return; }
+  const r = m.resultat, L = r.texte.split('\n').filter(Boolean);
+  if (r.etat === 'message') return demande(r.texte.replace(/^POUR TOI\s*:\s*/, '').split(/,? puis relance/i)[0].replace(/[\s:,]+$/, '') + '.');
+  $('res').hidden = false; $('tplan').hidden = r.etat !== 'plan';
+  if (r.etat === 'rouge') { const n = choix(r.texte, r.chronos); $('nonT').textContent = r.chronos && !r.chronos.date ? 'Chrono trop rapide pour l\'instant' : 'Pas possible à cette date'; para($('texte'), L.filter(l => !/^Nous sommes|^[ABC]\)/.test(l) || !n).map(l => l.replace(/^🔴 PAS POSSIBLE( à cette date)?\.\s*/, '').replace(/ Choisis la suite :$/, ' Choisis la suite, juste en dessous.'))); $('non').hidden = false; return dit(''); }
+  P = r.p; $('titre').textContent = fr(P.titre.replace(/, [\d\s]+m D\+$/, ''));
+  const c = P.semaines.at(-1).s.find(q => q[3] === 'Course'), dc = c && jourDe(P.semaines.length - 1, c[0]), nb = Math.max(...P.semaines.map(w => w.s.filter(q => q[1]).length)), lg = Math.max(...P.semaines.flatMap(w => w.s.map(q => q[1])));
+  $('quand').textContent = fr((dc ? `${fmt(dc, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}).replace(/^./, x => x.toUpperCase())}${c[5] ? ', ' + mille(c[5]) + NB + 'm de D+' : ''}. ` : '') + `${P.semaines.length} semaines, ${nb} séance${nb > 1 ? 's' : ''} par semaine, jusqu'à ${duree(lg)} de sortie.`);
+  const f = L.find(l => /^[🟢🟠]/u.test(l)) || ''; const b = document.createElement('b'), s = document.createElement('span'); b.textContent = (f ? [...f][0] + ' ' : '') + fr(P.feu); s.textContent = fr(f ? f.replace(/^[🟢🟠]\s*[^.]*\.\s*/u, '') : P.raison); $('feu').replaceChildren(b, s);
+  const connu = /^(Nous sommes|🟢|🟠|Ton plan|Les blocs|Ta semaine 1|Ta plus grosse|Ta plus longue sortie :|À ajouter|Ça te va)/u;
+  para($('notes'), [...L.filter(l => !connu.test(l)), ...NOTES]); $('notes').className = $('notes').childElementCount ? 'panneau' : ''; $('allures').hidden = !P.reperes.length; $('al').replaceChildren(...P.reperes.map(x => { const l = document.createElement('li'), [a, b] = x.split(' : '), s = document.createElement('b'); s.textContent = fr(a); l.append(s, b[0].toUpperCase() + fr(b.slice(1))); return l; })); $('ap2').textContent = P.chiffres ? 'Sur le plat. En côte, au chaud ou fatigué : au ressenti.' : ''; $('vl').replaceChildren(...lignes().map(([a, b, k]) => { const l = document.createElement('li'), s = document.createElement('div'), x = document.createElement('b'); x.textContent = a; s.append(x, fr(b)); l.append(s); if (k) { const m = document.createElement('button'); m.type = 'button'; m.className = 'mod'; m.textContent = 'Modifier'; m.setAttribute('aria-label', 'Modifier : ' + a); m.onclick = () => reprends(k); l.append(m); } return l; }));
+  $('plan').textContent = r.plan; $('ct').textContent = r.consigne; $('dl').hidden = false; profil(); semaine(Math.max(0, Math.min(P.semaines.length - 1, Math.floor((Date.now() - jourDe(0, 0).getTime() + 432e5) / 6048e5)))); dit('Je dessine ta carte et tes fichiers…'); const B = [];
+  try { const im = await image(m.fichiers['carte.pdf']); const a = bouton('1_Ma_Carte.png', im); $('carte').src = a.href; $('carte').hidden = false; B.push(a); } catch (e) { console.error(e); $('carte').hidden = true; }
+  for (const [n, ty] of [['2_Mon_Plan.pdf', 'application/pdf'], ['3_MON_COACH.md', 'text/markdown'], ['4_Tuto_Projet.pdf', 'application/pdf']]) if (m.fichiers[n]) B.push(bouton(n, new Blob([m.fichiers[n]], {type: ty})));
+  $('btns').replaceChildren(...B); dit('');
+}
+// ---------- le questionnaire : toutes les questions sont ici, une par écran. ChatGPT n'apporte que les chiffres de Tredict.
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = fr(x); return e; };
+const ROUTE = ['5km', '10km', 'semi', 'marathon'], MONT = ['trail', 'ultra', 'backyard'], LUS = ['longue', 'longue12', 'semaine', 'kmsem', 'dplus_sem', 'sorties', 'regulieres', 'km_semaines', 'allure'];
+const AUJ = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+let Z = {r: {}, i: 0, lu: false}, PRE = {};
+const court = m => joli(+m), nomJ = j => CH.jour_long[2][j].toLowerCase();
+function garde() { try { sessionStorage.setItem('quiz', JSON.stringify({r: Z.r, e: Z.i > 3 ? etapes()[Z.i] : null, t: Z.t})); } catch (e) { /* sans stockage, on continue */ } }      // les réponses de santé ne sont jamais gardées
+const partiel = () => !Z.lu && (PRE.semaine > 0 || PRE.longue > 0 || PRE.kmsem > 0 || PRE.sorties > 0);      // un lien incomplet : on garde ce qui est arrivé
+const etapes = () => { const o = Z.r.objectif, c = o && !['forme', 'debut'].includes(o); return ['intro', 's1', 's2', 's3', 'objectif', ...(c ? ['course', ...(o === 'backyard' ? [] : ['but']), 'refs', 'prep'] : []), 'jours', 'temps', 'terrain', 'avant']; };
+function quiz(lus, debut, seul) {
+  Z = {r: debut || {}, i: 0, lu: !!lus && lus.longue != null && lus.semaine != null, t: JSON.stringify(lus || {})}; PRE = lus || {};
+  Z.seul = seul; if (seul) { Z.i = Math.max(0, etapes().indexOf(seul)); if (seul === 'avant') Z.main = true; } else if (debut) Z.i = 4; else { try { const s = JSON.parse(sessionStorage.getItem('quiz') || 'null'); if (s && s.t === Z.t && s.e) { Z.r = propre({...enTexte(s.r)}).r; for (const k of Object.keys(Z.r)) if (!(k in s.r)) delete Z.r[k]; const n = etapes().indexOf(s.e); if (n > 0) Z.i = n; } } catch (e) { /* on repart du début */ } }
+  dit(''); history.replaceState({q: Z.i}, ''); ecran();
+}
+const enTexte = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, CH[k] && CH[k][1] === 'd' ? v + 'min' : String(v)]));
+function suite() { const fait = etapes()[Z.i]; if (Z.seul && fait === 'jours' && !Z.r.jour_long) Z.i = etapes().indexOf('temps'); else Z.i = Z.seul ? 99 : Z.i + 1; if (Z.i >= etapes().length) { const r = {...Z.r}; try { sessionStorage.setItem('quiz', JSON.stringify({r, e: 'avant', t: Z.t})); } catch (e) { /* rien */ } $('quiz').hidden = true; return ouvre(r); } garde(); history.pushState({q: Z.i}, ''); ecran(); }
+addEventListener('popstate', e => { if (e.state && e.state.q != null && !$('quiz').hidden) { Z.i = Math.min(e.state.q, etapes().length - 1); ecran(); } });
+function ecran() {
+  const L = etapes(), k = L[Z.i], B = $('qz'), r = Z.r; $('quiz').hidden = false; B.replaceChildren();
+  $('qb').firstElementChild.style.width = Math.max(3, Math.round(100 * Z.i / L.length)) + '%'; $('qr').hidden = !Z.i; document.body.classList.toggle('calme', Z.i > 3); $('qb').hidden = !!Z.seul; $('qn').textContent = Z.seul ? 'Une seule réponse à revoir' : Z.i < 4 ? (Z.i ? 'Ta sécurité' : '') : 'Question ' + (Z.i - 3) + (k === 'objectif' ? '' : ' sur ' + (L.length - 4));
+  const titre = (t, a) => { const h = el('h1', '', t); h.tabIndex = -1; B.append(h); if (a) B.append(el('p', 'quand', a)); }, faute = el('p', 'faute'); faute.setAttribute('role', 'alert');
+  const bouton = (t, f, sec) => { const b = el('button', 'btn' + (sec ? ' sec' : ''), Z.seul && t === 'Continuer' ? 'Valider' : t); b.type = 'button'; b.onclick = f; B.append(b); return b; };
+  const non = t => { faute.textContent = fr(t); };
+  const choixL = (O, v, f) => { const z = el('div', 'gros'); for (const [val, nom, pl] of O) { const b = el('button', 'cx' + (v === val ? ' on' : ''), nom); b.type = 'button'; if (pl) b.append(el('small', '', pl)); b.onclick = () => f(val); z.append(b); } B.append(z); };
+  const sous = t => B.append(el('h2', 'sq', t));
+  const champ = (type, u, v, max, nom) => { const b = el('label'), x = el('input'); x.type = type; x.setAttribute('aria-label', nom || u); if (type === 'number') { x.inputMode = 'decimal'; x.min = 0; x.max = max || 100000; } if (v != null && v !== '') x.value = v; b.append(x, u || ''); b.x = x; return b; };
+  const nomme = (v, nom) => { const b = champ('text', '', v, 0, nom); b.className = 'nm'; b.x.maxLength = 30; b.x.autocomplete = 'off'; b.x.placeholder = 'Son nom, si tu veux'; return b; };
+  const lot = (n, vu, champs) => { const G = Array.from({length: n}, (_, i) => { const g = el('div', 'z rf'), C = champs(i), h = el('div', 'rt'); h.append(el('b', 'rn', 'Course')); if (i) { const x = el('button', 'mod', 'Retirer'); x.type = 'button'; x.setAttribute('aria-label', 'Retirer la course ' + (i + 1)); x.onclick = () => { C.forEach(c => { c.x.value = ''; }); g.hidden = true; aj.hidden = false; aj.focus(); }; h.append(x); } g.append(h, ...C); g.hidden = i >= Math.max(1, vu); B.append(g); return C.map(c => c.x); });
+    const L = [...B.querySelectorAll('.rf')], aj = bouton('+ Ajouter une course', () => { const g = L.find(x => x.hidden); if (g) { g.hidden = false; g.querySelector('input').focus(); } aj.hidden = !L.some(x => x.hidden); }, true); aj.hidden = vu >= n; return G; };
+  const ligne = (...C) => { const z = el('div', 'z'); z.append(...C); B.append(z); return C.map(c => c.x); };
+  const temps = (v, max, nom) => { const I = ligne(champ('number', 'h', v == null ? '' : Math.floor(v / 60), max || 99, nom + ', heures'), champ('number', 'min', v == null ? '' : v % 60, 59, nom + ', minutes')); return () => I.every(x => x.value === '') ? null : Math.round((+I[0].value || 0) * 60 + (+I[1].value || 0)); };
+  // des pastilles à toucher ; « Autre » ouvre une case heures et minutes
+  const pastilles = (O, v, f, plus) => { const z = el('div', 'z'), b = O.map(([val, nom]) => { const x = el('button', 'ps' + (v === val ? ' on' : ''), nom); x.type = 'button'; x.setAttribute('aria-pressed', v === val); x.onclick = () => { b.forEach(y => { y.classList.toggle('on', y === x); y.setAttribute('aria-pressed', y === x); }); if (plus) { plus.hidden = val !== 'autre'; if (val === 'autre') plus.querySelector('input').focus(); } f(val); }; return x; }); z.append(...b); B.append(z); };
+  const durees = (O, v, nom, f) => { const plus = el('div', 'z'), h = champ('number', 'h', '', 99, nom + ', heures'), m = champ('number', 'min', '', 59, nom + ', minutes'), autre = v != null && !O.includes(v); plus.append(h, m); plus.hidden = !autre; if (autre) { h.x.value = Math.floor(v / 60); m.x.value = v % 60; } const lire = () => f(Math.round((+h.x.value || 0) * 60 + (+m.x.value || 0)) || null); h.x.oninput = m.x.oninput = lire; pastilles([...O.map(x => [x, court(x)]), ['autre', 'Autre']], autre ? 'autre' : v, x => x === 'autre' ? lire() : f(x), plus); B.append(plus); };
+  const E = {
+    intro() {
+      titre('Crée ton plan de course', 'Quelques questions, des boutons à toucher, et ton plan s\'affiche. Compte 3 minutes.');
+      if (Z.lu) B.append(el('p', 'panneau', `✅ Tes sorties Tredict sont bien arrivées : ${court(PRE.semaine)} de course par semaine en ce moment.`));
+      else if (partiel()) B.append(el('p', 'panneau', '✅ Une partie de tes sorties Tredict est arrivée. Je te demanderai ce qui manque.'));
+      else { const p = el('p', 'panneau', 'Tu as une montre ? Commence par le tuto : ChatGPT lira tes sorties, et ton plan sera plus précis. '), a = el('a', '', 'Voir le tuto'); a.href = '../#etapes'; p.append(a); B.append(p); }
+      const p = el('p', '', 'Ce plan est une aide gratuite, donnée pour information. Yo.Maquina ne le voit pas et ne le valide pas. Lis aussi l\'avertissement juste en dessous.'); B.append(p);
+      bouton('J\'ai compris, je commence', suite); const x = el('a', 'btn sec', 'Voir un plan d\'exemple'); x.id = 'ex'; x.href = EX; B.append(x);
+    },
+    s1() { titre('Tu as 18 ans ou plus ?'); choixL([['o', 'Oui'], ['n', 'Non']], null, v => v === 'o' ? suite() : arret('Ce plan est réservé aux adultes', 'Parles-en à tes parents et à un club près de chez toi : un entraîneur te fera un programme adapté à ton âge.')); },
+    s2() { titre('Ces 12 derniers mois, as-tu eu l\'un de ces signes ?', 'Douleur dans la poitrine, palpitations, malaise, perte de connaissance, essoufflement inhabituel, respiration sifflante, ou mort subite dans ta famille.'); sante(); },
+    s3() { titre('Aujourd\'hui, es-tu dans l\'un de ces cas ?', 'Maladie, traitement de longue durée, blessure ou douleur qui dure, grossesse, sport arrêté pour raison de santé ou repris sans accord médical, ou déconseillé par un médecin.'); sante(); },
+    objectif() { titre('Quel est ton objectif ?'); choixL([['5km', '5 km'], ['10km', '10 km'], ['semi', 'Semi-marathon'], ['marathon', 'Marathon'], ['trail', 'Trail', 'Jusqu\'à 42 km'], ['ultra', 'Ultra', 'Plus de 42 km'], ['backyard', 'Backyard'], ['forme', 'Garder la forme', 'Sans course'], ['debut', 'Débuter ou reprendre', 'Sans course']], r.objectif, v => { if (v !== r.objectif) for (const x of ['nom', 'km', 'dplus', 'duree', 'but', 'boucles', 'finir', 'max_sem', 'max_long']) delete r[x]; if (v === 'forme' || v === 'debut') for (const x of ['nom', 'course', 'refs', 'ref', 'plus_longue', 'prep']) delete r[x]; r.objectif = v; suite(); }); },
+    course() {
+      const o = r.objectif, tr = o === 'trail' || o === 'ultra'; titre('Ta course'); sous('Son nom'); const [nm] = ligne(nomme(r.nom, 'Nom de ma course')); sous('La date'); const [d] = ligne(champ('date', '', r.course, 0, 'Date de ma course')); let km, dp, du, bo;
+      if (tr) { sous('La distance et le dénivelé'); [km, dp] = ligne(champ('number', 'km', r.km, 1000, 'Distance'), champ('number', 'm de D+', r.dplus, 100000, 'Dénivelé positif')); sous('Le temps que tu penses mettre'); du = temps(r.duree, 999, 'Durée prévue'); B.append(el('p', 'aide', 'Une estimation suffit.')); }
+      if (o === 'backyard') { sous('Combien de boucles tu vises ?'); [bo] = ligne(champ('number', 'boucles de 6,7 km', r.boucles, 200, 'Boucles')); }
+      B.append(faute); bouton('Continuer', () => {
+        const j = date(d.value), a = AUJ(); if (!j) return non('Il manque la date de ta course.'); if (j <= a) return non('Cette date est déjà passée.'); if (+j.slice(0, 4) > +a.slice(0, 4) + 3) return non('Vérifie l\'année de ta course.');
+        if (tr) { const k = +km.value, x = du(); if (!(k > 0)) return non('Il manque la distance.'); if (o === 'ultra' && k <= 42) return non('Un ultra fait plus de 42 km. Reviens en arrière et choisis « Trail ».'); if (o === 'trail' && k > 42.2) return non('Au-delà de 42 km, c\'est un ultra. Reviens en arrière et choisis « Ultra ».'); if (dp.value === '') return non('Il manque le dénivelé. Écris 0 si ta course est plate.'); if (!x) return non('Il manque le temps que tu penses mettre.'); const v = k / (x / 60); if (v > 20 || v < 1) return non(`${String(k).replace('.', ',')} km en ${court(x)} : vérifie ces deux chiffres.`); r.km = k; r.dplus = Math.round(+dp.value); r.duree = x; }
+        if (o === 'backyard') { if (!(+bo.value >= 1)) return non('Il manque le nombre de boucles.'); r.boucles = Math.round(+bo.value); }
+        const n = nomPropre(nm.value); if (n) r.nom = n; else delete r.nom; if (r.prep) { const S = r.prep.split(';').filter(x => pren(x).d < j); if (S.length) r.prep = S.join(';'); else delete r.prep; } r.course = j; suite(); });
+    },
+    but() {
+      const route = ROUTE.includes(r.objectif); titre('Ton but, ce jour-là ?');
+      if (!route) return choixL([['f', 'Juste finir'], ['a', 'Finir à l\'aise'], ['c', 'Tenir le temps que j\'ai prévu', court(r.duree)]], null, v => { delete r.finir; delete r.but; if (v === 'f') r.finir = 'oui'; if (v === 'c') r.but = r.duree; suite(); });
+      const z = el('div'); z.hidden = r.but == null; choixL([['f', 'Juste finir'], ['a', 'Finir à l\'aise'], ['c', 'Faire un chrono']], r.but != null ? 'c' : r.finir ? 'f' : null, v => { if (v === 'c') { z.hidden = false; z.querySelector('input').focus(); return; } delete r.finir; delete r.but; if (v === 'f') r.finir = 'oui'; suite(); });
+      B.append(z); const l = temps(r.but, 99, 'Chrono visé'); z.append(el('h2', 'sq', 'Quel chrono ?'), B.lastElementChild, faute); const b = bouton('Continuer', () => { const x = l(), k = KMO[r.objectif]; if (!x) return non('Écris le chrono que tu vises.'); const al = x / k; if (al < 2.7 || al > 15) return non(`${court(x)} pour ${String(k).replace('.', ',')} km : vérifie ce chrono.`); delete r.finir; r.but = x; suite(); }); z.append(b);
+    },
+    refs() {
+      const route = ROUTE.includes(r.objectif); titre('Tes courses de référence', 'Tes courses finies les plus proches de ton objectif' + (route ? ', sur route. ' : r.objectif === 'trail' ? '. ' : '. Ajoute la plus dure de ta vie, si elle est plus longue. ') + 'Même anciennes, même absentes de Tredict.');
+      const S = lisRefs(r.refs || ''), G = lot(5, S.length, i => { const x = S[i] || {}; return [nomme(x.nm, `Course ${i + 1}, nom`), champ('number', 'km', x.km, 1000, `Course ${i + 1}, distance`), champ('number', 'm D+', x.dp || '', 100000, `Course ${i + 1}, dénivelé`), champ('number', 'h', x.d ? Math.floor(x.d / 60) : '', 200, `Course ${i + 1}, heures`), champ('number', 'min', x.d ? x.d % 60 : '', 59, `Course ${i + 1}, minutes`), champ('number', 'année', x.an || '', 2100, `Course ${i + 1}, année`)]; });
+      B.append(faute); bouton('Continuer', () => { const L = []; for (const g of G) { const nm = nomPropre(g[0].value), [km, dp, h, m, an] = g.slice(1).map(x => +x.value || 0); if (!km && (dp || h || m || nm)) return non('Il manque la distance d\'une course.'); if (!km) continue; const d = Math.round(h * 60 + m), v = d ? km / (d / 60) : 5; if (v > 23 || v < 1) return non(`${String(km).replace('.', ',')} km en ${court(d)} : vérifie ces chiffres.`); if (an && (an < 1970 || an > +AUJ().slice(0, 4))) return non('Vérifie l\'année.'); if (route && !d) return non('Il manque ton temps : c\'est lui qui donne ton niveau.'); if (!an) return non(`Il manque l\'année ${nm ? 'de « ' + nm + ' »' : 'de ta course de ' + String(km).replace('.', ',') + ' km'}.`); L.push({km, dp: Math.round(dp), d, an, nm}); } if (!L.length) return non('Remplis une course, ou touche « Je n\'en ai pas ».'); for (const x of ['ref', 'plus_longue']) delete r[x]; r.refs = ecrisRefs(L); suite(); });
+      bouton('Je n\'en ai pas', () => { for (const x of ['ref', 'plus_longue']) delete r[x]; r.refs = 'aucune'; suite(); }, true);
+    },
+    prep() {
+      titre('D\'autres courses avant celle-ci ?', 'Tes courses de préparation déjà prévues. Elles entrent dans ton plan, et la semaine d\'après est légère.'); const S = prens(r.prep);
+      const G = lot(5, S.length, i => { const x = S[i] || {}, d = champ('date', 'date', x.d, 0, `Course ${i + 1}, date`); d.className = 'nm'; return [nomme(x.nm, `Course ${i + 1}, nom`), d, champ('number', 'km', x.km || '', 1000, `Course ${i + 1}, distance`), champ('number', 'm D+', x.dp || '', 100000, `Course ${i + 1}, dénivelé`)]; });
+      B.append(faute); bouton('Continuer', () => { const L = []; for (const [n, d, k, x] of G) { const j = date(d.value), nm = nomPropre(n.value), q = nm ? `« ${nm} »` : 'ta course'; if (!j && !+k.value && !+x.value && !nm) continue; if (!j) return non(`Il manque la date de ${q}.`); if (!(+k.value > 0)) return non(`Il manque la distance de ${q}.`); if (j <= AUJ()) return non(`La date de ${q} est déjà passée.`); if (j >= r.course) return non(`${q[0].toUpperCase() + q.slice(1)} doit avoir lieu avant ton objectif du ${jma(r.course)}.`); if (L.some(z => z.startsWith(j))) return non(`Deux courses ont la même date : le ${jma(j)}.`); L.push([j, +k.value, Math.round(+x.value || 0)].join(',') + (nm ? '~' + nm : '')); } if (!L.length) return non('Remplis une course, ou touche « Non, aucune ».'); r.prep = L.sort().join(';'); suite(); });
+      bouton('Non, aucune', () => { delete r.prep; suite(); }, true);
+    },
+    jours() {
+      titre('Quels jours peux-tu courir ?', 'Touche tous les jours possibles.'); const J = new Set((r.jours || '').split(',').filter(Boolean)), z = el('div', 'z sm'), s = el('div'); let nb = r.nb;
+      const seances = () => { s.replaceChildren(); const m = Math.min(J.size, r.objectif === 'debut' ? 3 : 7); if (!m) return; if (m === 1) nb = 1; else if (!nb || nb < 2 || nb > m) nb = null; s.append(el('h2', 'sq', 'Combien de séances par semaine ?')); const p = el('div', 'z'); for (let n = m === 1 ? 1 : 2; n <= m; n++) { const b = el('button', 'ps' + (nb === n ? ' on' : ''), String(n)); b.type = 'button'; b.setAttribute('aria-pressed', nb === n); b.onclick = () => { nb = n; seances(); }; p.append(b); } s.append(p); };
+      JR.forEach((j, i) => { const b = el('button', 'ps' + (J.has(j) ? ' on' : ''), JOURS[i]); b.type = 'button'; b.setAttribute('aria-label', CH.jour_long[2][j]); b.setAttribute('aria-pressed', J.has(j)); b.onclick = () => { J.has(j) ? J.delete(j) : J.add(j); b.classList.toggle('on', J.has(j)); b.setAttribute('aria-pressed', J.has(j)); seances(); }; z.append(b); }); B.append(z, s, faute); seances();
+      bouton('Continuer', () => { if (!J.size) return non('Touche au moins un jour.'); if (!nb) return non('Choisis ton nombre de séances.'); r.jours = JR.filter(j => J.has(j)).join(','); r.nb = nb; if (!J.has(r.jour_long)) delete r.jour_long; suite(); });
+    },
+    temps() {
+      const o = r.objectif, J = r.jours.split(','), deb = o === 'debut'; let a = r.max_sem, b = r.max_long, c = r.jour_long || (J.includes('dim') ? 'dim' : J.includes('sam') ? 'sam' : J.at(-1)); titre('Ton temps maximum');
+      sous(deb ? 'Pour une séance' : 'Pour une séance en semaine'); durees(deb ? [30, 45, 60] : [30, 45, 60, 75, 90, 120], a, 'Séance', v => { a = v; });
+      if (!deb) { sous('Pour ta sortie longue'); durees(o === 'forme' || o === '5km' ? [45, 60, 75, 90, 120] : o === '10km' || o === 'semi' ? [60, 75, 90, 120, 150] : o === 'marathon' ? [90, 120, 150, 180, 210] : [120, 180, 240, 300, 360], b, 'Sortie longue', v => { b = v; }); }
+      if (J.length > 1) { sous(deb ? 'Le jour de ta séance la plus longue' : 'Le jour de ta sortie longue'); pastilles(J.map(j => [j, CH.jour_long[2][j]]), c, v => { c = v; }); }
+      B.append(faute); bouton('Continuer', () => { if (deb) b = a; if (!a) return non('Choisis ton temps pour une séance.'); if (!b) return non('Choisis ton temps pour la sortie longue.'); if (a < 20) return non('Il faut au moins 20 minutes par séance.'); if (b < a) return non('Ta sortie longue doit être au moins aussi longue qu\'une séance en semaine.'); if (b > 720) return non('12 h au maximum pour une sortie longue.'); r.max_sem = a; r.max_long = b; r.jour_long = c; suite(); });
+    },
+    terrain() {
+      titre('Sur quels terrains peux-tu courir ?', 'Touche tous ceux que tu as.'); const T = new Set((r.terrain || '').split(',').filter(Boolean)), z = el('div', 'gros');
+      for (const [v, n] of Object.entries(CH.terrain[2])) { const b = el('button', 'cx co' + (T.has(v) ? ' on' : ''), n); b.type = 'button'; b.setAttribute('aria-pressed', T.has(v)); b.onclick = () => { T.has(v) ? T.delete(v) : T.add(v); b.classList.toggle('on', T.has(v)); b.setAttribute('aria-pressed', T.has(v)); faute.textContent = ''; }; z.append(b); }
+      B.append(z, faute); bouton('Continuer', () => { if (!T.size) return non('Touche au moins un terrain.'); r.terrain = Object.keys(CH.terrain[2]).filter(v => T.has(v)).join(','); suite(); });
+    },
+    avant() {
+      const o = r.objectif, vert = MONT.includes(o);
+      if ((o === 'debut' && PRE.longue > 0) || partiel()) Z.main = true;
+      if (Z.lu && !Z.main) {
+        titre('Tes sorties, lues dans Tredict', 'C\'est juste ?'); const u = el('ul', 'lus'), li = (a, b) => { const x = el('li'); x.append(el('span', '', a), el('b', '', b)); u.append(x); }, v = PRE;
+        li('Par semaine, en ce moment', [court(v.semaine), v.kmsem ? String(v.kmsem).replace('.', ',') + ' km' : '', v.dplus_sem != null ? Math.round(v.dplus_sem).toLocaleString('fr-FR') + ' m de D+' : ''].filter(Boolean).join(', ')); li('Plus longue sortie, 30 derniers jours', v.longue ? court(v.longue) : 'aucune'); if (v.longue12) li('Plus longue sortie, 12 semaines', court(v.longue12)); if (v.sorties) li('Nombre de sorties, 12 semaines', String(v.sorties)); if (v.allure) li('Allure facile', v.allure.replace('-', ':') + ' par km'); B.append(u);
+        bouton('C\'est juste, voir mon plan', () => { for (const x of LUS) if (v[x] != null) r[x] = v[x]; delete r.affilee; suite(); }); bouton('Non, je corrige', () => { Z.main = true; ecran(); }, true); return;
+      }
+      titre('En ce moment, tu cours comment ?', partiel() ? 'Complète ce qui manque, en moyenne sur le dernier mois.' : 'En moyenne, sur le dernier mois.'); const s = {...PRE, ...r};
+      sous('Temps de course par semaine'); const f = temps(s.semaine, 40, 'Par semaine'); sous('Ta plus longue sortie du mois'); const g = temps(s.longue, 60, 'Plus longue sortie'); let dp, af;
+      if (vert) { sous('Ton D+ par semaine'); [dp] = ligne(champ('number', 'm de D+', s.dplus_sem, 30000, 'D+ par semaine')); B.append(el('p', 'aide', 'Laisse vide si tu ne sais pas.')); } if (o === 'debut') { sous('Sans marcher, tu tiens combien de temps ?'); [af] = ligne(champ('number', 'min', s.affilee, 300, 'Minutes sans marcher')); }
+      const fin = (a, b) => { for (const x of LUS) delete r[x]; delete r.affilee; r.semaine = a; r.longue = b; if (!b) r.sorties = 0; else if (Z.main && PRE.sorties) for (const x of ['sorties', 'regulieres', 'km_semaines', 'allure', 'kmsem']) if (PRE[x] != null) r[x] = PRE[x]; if (Z.main && r.kmsem && (a / r.kmsem < 3 || a / r.kmsem > 16)) delete r.kmsem; if (Z.main && PRE.longue12 >= b && b) r.longue12 = PRE.longue12; if (dp && dp.value !== '') r.dplus_sem = Math.round(+dp.value); if (af && b) r.affilee = Math.min(Math.round(+af.value || 0), b); if (r.sorties == null) r.sorties = 0; suite(); };
+      B.append(faute); bouton('Voir mon plan', () => { const a = f(), b = g(); if (a == null || b == null) return non('Remplis les deux temps, ou touche « Je ne cours pas en ce moment ».'); if (!a || !b) return fin(0, 0); if (b > a && a < 1200) return non('Ta plus longue sortie dépasse ton temps par semaine : vérifie ces deux temps.'); if (b < .6 * a / 7) return non('Ta plus longue sortie semble trop courte pour ce temps par semaine : vérifie ces deux temps.'); fin(a, b); });
+      bouton('Je ne cours pas en ce moment', () => fin(0, 0), true);
+    }
+  };
+  const sante = () => { choixL([['n', 'Non, aucun'], ['o', 'Oui, ou j\'ai un doute']], null, v => v === 'n' ? suite() : arret('Vois un médecin d\'abord', 'Un seul signe ou un doute suffit : demande son avis avant de commencer. Si ça t\'arrive en ce moment, appelle le 15 ou le 112.', true)); B.append(el('p', 'aide', 'Ta réponse reste sur cet écran : elle n\'est ni gardée, ni envoyée.')); };
+  const arret = (t, x, medecin) => { B.replaceChildren(); titre(t, x); if (medecin) { bouton('Un médecin m\'a donné son accord', suite); B.append(el('p', 'aide', 'Respecte les limites qu\'il t\'a données : elles passent avant ton plan.')); } bouton('Revenir à la question', ecran, true); scrollTo(0, 0); };
+  E[k](); scrollTo(0, 0); B.querySelector('h1').focus({preventScroll: true});
+}
+$('qr').onclick = () => { if (Z.seul) { $('quiz').hidden = true; return va(); } if (Z.main && etapes()[Z.i] === 'avant') { Z.main = false; return ecran(); } if (Z.i) { Z.i--; garde(); history.pushState({q: Z.i}, ''); ecran(); } };
+// les seules valeurs que ChatGPT apporte ; tout le reste vient des réponses données ici
+function lusDans(b) { const {r, P: pris} = propre({...b, objectif: 'forme', jours: JR.join(',')}), o = {}; for (const k of LUS) if (r[k] != null && (k in b || k === 'semaine' || k === 'kmsem') && !(pris.includes(k) && k !== 'semaine')) o[k] = r[k]; if (!('longue' in o) && r.sorties === 0) { o.longue = 0; o.semaine = 0; } return o; }
+function va() {
+  const b = lit(); urls.forEach(URL.revokeObjectURL); urls = []; $('res').hidden = $('manque').hidden = $('non').hidden = $('dl').hidden = true;
+  $('quiz').hidden = true; document.body.classList.remove('calme'); if (!('objectif' in b)) return quiz(lusDans(b));
+  const {r, D, N, Q} = propre(b); R = r; NOTES = N; $('recap').open = false;
+  $('rep').replaceChildren(...Object.keys(CH).filter(k => k in r).flatMap(k => { const a = document.createElement('dt'), d = document.createElement('dd'); a.textContent = CH[k][0]; d.textContent = lu(k, r[k]); return [a, d]; }));
+  const m = Object.keys(CH).filter(k => k in D); if (m.length) return complete(m);
+  if (Q.length) return complete(Q);
+  dit('Je prépare le calcul… La première fois, compte quelques secondes de chargement.');
+  if (!w) { w = new Worker('calcul.js?v=a2bac18f', {type: 'module'}); w.onmessage = e => montre(e.data); w.onerror = () => montre({erreur: 'le calcul n\'a pas pu démarrer dans ce navigateur'}); }
+  w.postMessage({reponses: {...r, refs_l: lisRefs(r.refs || '').map(x => [x.km, x.dp, x.d, x.an]), refs_txt: lisRefs(r.refs || '').map(x => nomRef({...x, nm: x.nm && '« ' + x.nm + ' »'})).join(' ; ').replace(/[\u00a0\u202f]/g, ' ')}, auj: jour()});
+}
+$('cons').onclick = async e => { try { await navigator.clipboard.writeText($('ct').textContent); e.target.textContent = 'Copié ✔ Colle-la dans ton projet'; } catch (x) { $('ct').parentElement.open = true; getSelection().selectAllChildren($('ct')); e.target.textContent = 'Texte sélectionné, copie-le'; } };
+for (const k of ['cons', 'cq', 'lien']) { const b = $(k), d = b.textContent; b.addEventListener('click', () => { clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = d; }, 5000); }); }      // const remets : les boutons reprennent leur texte
+$('cq').onclick = async e => { try { await navigator.clipboard.writeText($('q1').textContent); e.target.textContent = 'Copié ✔'; } catch (x) { getSelection().selectAllChildren($('q1')); } };
+$('lien').onclick = async e => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Copié ✔'; } catch (x) { e.target.textContent = 'Copie-le depuis la barre d\'adresse'; } };
+addEventListener('hashchange', va); va();
+</script></body></html>
