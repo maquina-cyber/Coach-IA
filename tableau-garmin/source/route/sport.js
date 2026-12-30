@@ -8,7 +8,7 @@ const SPORT = {
     chaque: 'Chaque tour est une semaine de course', haut: 'La plus haute', vise: 'Choisis ta prochaine course.', or: 'En lignes d’or, les tours qu’il te reste à construire',
     dessine: 'Pas encore de course. Ajoute ton prochain dossard, sa tour sortira de terre.', defi: ['Ce qu’il va falloir courir', 'Ce qu’il va falloir courir'], exemple: 'Semi de Paris', des: 'de course'
   },
-  perf: ['chronos', 'allures', 'vo2', 'moteur'], annee: ['total', 'marathons', 'mois', 'journees'], mesures: [['km', 'Km'], ['h', 'Heures']],
+  perf: ['chronos', 'allures', 'vo2', 'moteur'], annee: ['total', 'sports', 'mois', 'journees'], mesures: [['km', 'Km'], ['h', 'Heures']],
   annonce: c => prevu(c) ? `<p class="info">Garmin me voit en <b>${chrono(prevu(c))}</b>, soit ${allure(prevu(c) / c.km)} par km.</p>` : '',
   detail: c => prevu(c) ? ` <small>${chrono(prevu(c))} annoncé</small>` : '',
   cadre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { hy: (petit ? .388 : .362) + cale, hs: (petit ? .452 : .424) + cale, wl, sb: wl - (petit ? 22 : 24) / H, sa: petit ? .006 : .009, tree: 1 } },

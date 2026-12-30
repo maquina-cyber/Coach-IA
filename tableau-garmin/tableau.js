@@ -43,7 +43,7 @@ const COURT = {
   get_vo2max_trend: ['[date, vo2_max]', L => ({ trend: L.map(x => ({ date: x[0], vo2_max: x[1] })) })],
   get_hill_score: ['[date, overall], la première ligne étant [latest_overall_score, latest_strength_score, latest_endurance_score]', L => ({ latest_overall_score: L[0][0], latest_strength_score: L[0][1], latest_endurance_score: L[0][2], daily_scores: L.slice(1).map(x => ({ date: x[0], overall: x[1] })) })]
 };
-const LEGER = ['get_morning_training_readiness', 'get_sleep_data', 'get_activity_resampled_stream', 'get_gear', 'get_activity_gear', 'get_hill_score', 'get_calendar_events', 'get_power_duration_curve'];
+const LEGER = ['annee', 'get_morning_training_readiness', 'get_sleep_data', 'get_activity_resampled_stream', 'get_gear', 'get_activity_gear', 'get_hill_score', 'get_calendar_events', 'get_power_duration_curve'];
 
 // ---------- contrôle des données avant de fabriquer la page ----------
 function verifier(d) {

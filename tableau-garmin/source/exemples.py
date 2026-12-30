@@ -53,6 +53,8 @@ def poser(D, A, S, types):
     """les deux sorties détaillées remplacent celles du même jour"""
     jours = {s['d'][:10] for s in S}; D['sorties'] = S; D['activites'] = sorted([a for a in A if not (a[0][:10] in jours and any(t in a[1] for t in types))] + [[s['d'], k, s['nom'], s['s'], s['km'], s['dplus']] for s, k in zip(S, types)], key=lambda a: a[0], reverse=True)
 
+def autres_sports(**k): return {t: [n, h * 3600] for t, (n, h) in k.items()}  # l'année des autres sports : [séances, heures]
+
 def route():
     R = random.Random(42); U = R.uniform
     def semaine(act, l, f, gros, w):
@@ -70,6 +72,7 @@ def route():
     D['estim'] = [1171, 2434, 5381, 11318]; D['records'] = {'5': [1196, J(-229)], '10': [2521, J(-10)], '21': [5601, J(-73)], '42': [12104, J(-31)]}
     D['endurance'] = dict(score=7480, seuils=[5100, 5800, 6600, 7300, 8100, 8800], v=[[J(-7 * (12 - i)), 6900 + i * 48] for i in range(13)]); D['seuil'] = dict(allure=250, fc=169, watts=351, date=J(-12)); D['capacite'] = dict(max=78.0, charge=58.6, km=52.0); D['age'] = 26
     D['seances'] = [[J(1), 'Footing 45 min', [['e', 2700, None, 118, 138, 'fc']], 2700, 'running'], [J(3), '10 x 400 m', [['w', 1200, None, 118, 138, 'fc']] + sum([[['e', None, 400, 226, 234, 'allure'], ['r', 75, None, 330, 400, 'allure']] for _ in range(10)], []) + [['c', 600, None, 110, 135, 'fc']], 3600, 'running'], [J(4), 'Sortie longue, allure marathon', [['w', 2700, None, 118, 138, 'fc'], ['e', None, 8000, 270, 276, 'allure'], ['r', 600, None, 115, 135, 'fc'], ['e', None, 6000, 270, 276, 'allure'], ['c', 900, None, 115, 135, 'fc']], 8400, 'running']]
+    D['groupes'] = autres_sports(strength_training=(92, 58), cycling=(28, 35), walking=(40, 31), lap_swimming=(22, 17), mobility=(64, 16))
     D['chaussures'] = [['Route blanche', 388.0, 800], ['Tempo bleue', 312.0, 700], ['Compétition jaune', 214.0, 400], ['Vieille grise', 742.0, 800]]
     D['reglages'] = dict(courses=[dict(d=J(32), nom='10 km des Quais', km=10, dplus=40, note=''), dict(d=J(67), nom='Semi des Ponts', km=21.1, dplus=95, note='Répétition générale'), dict(d=J(102), nom='Marathon du Fleuve', km=42.2, dplus=230, note='Objectif : moins de 3 h 10', but=1), dict(d=J(158), nom='20 km de la Vallée', km=20, dplus=150, note='')])
     return D
@@ -91,6 +94,7 @@ def trail():
     D['endurance'] = dict(score=7060, seuils=[5100, 5800, 6600, 7300, 8100, 8800], v=[[J(-7 * (12 - i)), 6600 + i * 38] for i in range(13)]); D['cote'] = dict(score=68, force=71, endurance=64, v=[[J(3 * i - 90), round(54 + 14 * (i / 30) + 2 * math.sin(i / 2))] for i in range(30)] + [[iso(AUJ), 68]])
     D['seuil'] = dict(allure=254, fc=168, watts=342, date=J(-16)); D['capacite'] = dict(max=72.0, charge=54.0, km=49.0); D['age'] = 27
     D['seances'] = [[J(1), 'Côtes 8 x 2 min', [['w', 900, None, 115, 138, 'fc']] + sum([[['e', 120, None, 155, 170, 'fc'], ['r', 120, None, 110, 135, 'fc']] for _ in range(8)], []) + [['c', 600, None, 110, 135, 'fc']], 3420, 'running'], [J(3), 'Footing 50 min', [['e', 3000, None, 118, 138, 'fc']], 3000, 'running'], [J(4), 'Sortie longue, bloc rythmé', [['w', 2700, None, 118, 138, 'fc'], ['e', 3600, None, 145, 156, 'fc'], ['r', 600, None, 115, 135, 'fc'], ['e', 1800, None, 145, 156, 'fc'], ['c', 1500, None, 115, 135, 'fc']], 10200, 'running']]
+    D['groupes'] = autres_sports(strength_training=(96, 71), cycling=(44, 52), hiking=(18, 46), indoor_climbing=(31, 43), mobility=(88, 22), lap_swimming=(14, 11))
     D['chaussures'] = [['Trail bleue', 214.0, 800], ['Route blanche', 388.0, 800], ['Trail noire', 705.0, 800], ['Compétition jaune', 462.0, 600]]
     D['reglages'] = dict(courses=[dict(d=J(25), nom='Trail des Bruyères', km=32, dplus=1150, note=''), dict(d=J(74), nom='Semi du Printemps', km=21.1, dplus=90, note=''), dict(d=J(109), nom='Ronde des Crêtes', km=58, dplus=2500, note='Répétition générale'), dict(d=J(151), nom='Ultra des Trois Cols', km=82, dplus=5100, note='Objectif : finir avant la nuit', but=1)]); return D
 
@@ -111,6 +115,7 @@ def velo():
     D['recordsV'] = {'long': [148200, J(-150)], 'dplus': [3150, J(-198)], 'q40': [4020, J(-94)], 'w20': [262, J(-3)]}
     D['endurance'] = dict(score=7010, seuils=[5100, 5800, 6600, 7300, 8100, 8800], v=[[J(-7 * (12 - i)), 6500 + i * 42] for i in range(13)]); D['age'] = 28
     D['seances'] = [[J(1), 'Home trainer, 4 x 8 min', [['w', 900, None, 130, 170, 'watts']] + sum([[['e', 480, None, 245, 260, 'watts'], ['r', 240, None, 110, 140, 'watts']] for _ in range(4)], []) + [['c', 600, None, 100, 130, 'watts']], 4380, 'cycling'], [J(3), 'Endurance 2 h', [['e', 7200, None, 120, 140, 'fc']], 7200, 'cycling'], [J(4), 'Sortie longue, 3 bosses au seuil', [['w', 2700, None, 118, 138, 'fc'], ['e', 1200, None, 235, 250, 'watts'], ['r', 900, None, 110, 140, 'watts'], ['e', 1200, None, 235, 250, 'watts'], ['r', 900, None, 110, 140, 'watts'], ['e', 1200, None, 235, 250, 'watts'], ['c', 2400, None, 115, 135, 'fc']], 10500, 'cycling']]
+    D['groupes'] = autres_sports(strength_training=(84, 52), hiking=(15, 38), running=(38, 27), mobility=(52, 13), lap_swimming=(12, 9))
     D['chaussures'] = [['Vélo de route', 6240.0, None], ['Gravel vert', 1870.0, None], ['Vélo de tous les jours', 940.0, None]]
     D['reglages'] = dict(courses=[dict(d=J(74), nom='Cyclo des Vignes', km=96, dplus=1180, note=''), dict(d=J(123), nom='Ascension du Grand Col', km=74, dplus=2350, note='Test avant le grand jour'), dict(d=J(172), nom='La Ronde des Cols', km=138, dplus=3650, note='Objectif : finir en moins de 7 h', but=1), dict(d=J(228), nom='Tour du Lac', km=148, dplus=1420, note='')]); return D
 

@@ -8,7 +8,7 @@ const SPORT = {
     chaque: 'Chaque sommet est une semaine de course', haut: 'Le plus haut', vise: 'Choisis ton prochain sommet.', or: 'En lignes d’or, les sommets qu’il te reste à grimper',
     dessine: 'Pas encore de course. Ajoute ton prochain objectif, la montagne le dessinera.', defi: ['Ce qu’il va falloir grimper', 'Ce qu’il va falloir courir'], exemple: 'Trail des Crêtes', des: 'de course'
   },
-  perf: ['vo2', 'chronos', 'endurance', 'seuil'], annee: ['total', 'hauteur', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
+  perf: ['vo2', 'chronos', 'endurance', 'seuil'], annee: ['total', 'sports', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
   cadre: (petit, cale) => petit ? { hy: .382 + cale, hs: .447 + cale, wl: .474 + cale, sb: .468 + cale, sa: .020, tree: .9 } : { hy: .365, hs: .428, wl: .455, sb: .449, sa: .033, tree: 1 },
   suivre: (petit, cale) => petit ? { sa: .046, sb: .464 + cale, shw: 7, fol: 1, tree: .5 } : { sa: .080, sb: .443, shw: 3.6, fol: 1, tree: .6 },
   pied: 0,

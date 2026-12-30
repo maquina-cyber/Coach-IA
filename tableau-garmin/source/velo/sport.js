@@ -8,7 +8,7 @@ const SPORT = {
     chaque: 'Chaque col est une semaine de vélo', haut: 'Le plus haut', vise: 'Choisis ton prochain col.', or: 'En lignes d’or, les cols qu’il te reste à grimper',
     dessine: 'Pas encore de rendez-vous. Ajoute ta prochaine cyclosportive, son col apparaîtra.', defi: ['Ce qu’il va falloir grimper', 'Ce qu’il va falloir rouler'], exemple: 'La Ronde des Cols', des: 'à rouler'
   },
-  perf: ['watts', 'vitesses', 'moteur', 'records'], annee: ['total', 'hauteur', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
+  perf: ['watts', 'vitesses', 'moteur', 'records'], annee: ['total', 'sports', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
   cadre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { hy: (petit ? .386 : .362) + cale, hs: (petit ? .452 : .426) + cale, wl, sb: wl - (petit ? 24 : 27) / H, sa: petit ? .014 : .020, tree: 1 } },
   suivre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { sa: petit ? .034 : .050, sb: wl - 33 / H, shw: petit ? 7 : 3.6, fol: 1, tree: 1 } },
   plancher: [900, 60], marge: 22, pied: 8, repere: 36, penche: 1, arbres: 1, taille: .98,
