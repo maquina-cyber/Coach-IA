@@ -11,7 +11,7 @@ const SPORT = {
   perf: ['watts', 'vitesses', 'moteur', 'records'], annee: ['total', 'hauteur', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
   cadre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { hy: (petit ? .386 : .362) + cale, hs: (petit ? .452 : .426) + cale, wl, sb: wl - (petit ? 24 : 27) / H, sa: petit ? .014 : .020, tree: 1 } },
   suivre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { sa: petit ? .034 : .050, sb: wl - 33 / H, shw: petit ? 7 : 3.6, fol: 1, tree: 1 } },
-  plancher: [900, 60], pied: 8, repere: 36, penche: 1, arbres: 1, taille: .98,
+  plancher: [900, 60], marge: 22, pied: 8, repere: 36, penche: 1, arbres: 1, taille: .98,
   icones: { sortie: '<circle cx="5.500" cy="16.500" r="3.700"/><circle cx="18.500" cy="16.500" r="3.700"/><path d="M5.500 16.500 9 9.500h6.500l3 7M9 9.500l3 7H5.500M12 16.500l3.500-7L14.700 7H17M7.600 7.500h2.600"/>', annee: '<path d="M2.500 20 9 8.500 13 14l2.500-3.500L21.500 20ZM9 20c0-2 3.500-2 3.500-4"/>' },
   perso: (p, k, ang, u) => cycliste(p, k, { roue: u * 900 }),
   peloton: { n: [14, 7], suivi: 5, cadence: [1.20, 1.45], couleurs: ['#e5484d', '#2f6bff', '#f3f5fa', '#17a589', '#ff8a34', '#8b5cf6', '#26c6da', '#ec6aa8', '#7d8597', '#b4d335'], image: p => cycliste(p, 1, { foule: 1, roue: p * 360 / 9 * 3 }) },

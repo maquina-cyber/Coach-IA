@@ -13,7 +13,7 @@ const SPORT = {
   detail: c => prevu(c) ? ` <small>${chrono(prevu(c))} annoncé</small>` : '',
   cadre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { hy: (petit ? .388 : .362) + cale, hs: (petit ? .452 : .424) + cale, wl, sb: wl - (petit ? 22 : 24) / H, sa: petit ? .006 : .009, tree: 1 } },
   suivre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { sa: petit ? .022 : .034, sb: wl - 34 / H, shw: petit ? 7 : 3.6, fol: 1, tree: 1 } },
-  plancher: [900, 30], pied: 10, repere: 30, arbres: 1, degage: 1,
+  plancher: [900, 30], marge: 10, pied: 10, repere: 30, arbres: 1, degage: 1,
   icones: { sortie: '<path d="M8.500 4 4 20M15.500 4 20 20M12 5v2.500M12 11v3M12 17.500V20"/>', annee: '<path d="M3 20h18M5 20V11h4.500v9M9.500 20V5h5v15M14.500 20v-7H19v7M12 5V2.500"/>' },
   perso: (p, k, ang) => silhouette(p, k, ang * .7, { dossard: 1, foulee: 1.12, peau: '#e9b98f', short: '#1c2b52', chaussure: '#ff5a3c' }),
   // peloton : 12 images d'une foulée, dessinées une fois, puis réutilisées

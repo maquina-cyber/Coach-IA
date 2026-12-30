@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZL8yR0WNtwCg+XzqNM+roAR4m/ThIAIFFIDSQpN4TMg=' 'sha256-6OC6PnX5dBmB1U5VWSO2O8iohUejzw/MXgGBJZfP0/U=' 'sha256-HDuq/ZJMyA5xvX6uwX3xulj+/fd6goZmalNCQ4jchoE=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-u/rKIHNRY3BbMsd7z/sLUe75HMACXTPuTs0UEnom/l4=' 'sha256-D5Ys1NS4Gk1kqpED9GoBFjqj1FFlqzj7JlvLwSU7pIQ=' 'sha256-6JVHpIIl5q6ZgPYBh8MB9OZAeVe7O6jNFdRdxLOq6VY='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZL8yR0WNtwCg+XzqNM+roAR4m/ThIAIFFIDSQpN4TMg=' 'sha256-6OC6PnX5dBmB1U5VWSO2O8iohUejzw/MXgGBJZfP0/U=' 'sha256-HDuq/ZJMyA5xvX6uwX3xulj+/fd6goZmalNCQ4jchoE=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-u/rKIHNRY3BbMsd7z/sLUe75HMACXTPuTs0UEnom/l4=' 'sha256-D5Ys1NS4Gk1kqpED9GoBFjqj1FFlqzj7JlvLwSU7pIQ=' 'sha256-0EMucDOlKEjokggwmBGDGVRp6Q5O7l9Hybk9c+exjgc='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Le Massif</title>
 <meta name="description" content="Tableau de bord Garmin pour le trail : chaque semaine de course devient une montagne.">
@@ -870,7 +870,7 @@ const compter = z => { if (calme) return; z.querySelectorAll('[data-n]').forEach
 function entete(anime) { const [d, h, s] = TITRE[vue](); $('#date').textContent = d; $('#titre').textContent = h; $('#sous').innerHTML = s.filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(''); if (anime) for (const e of ['#date', '#titre', '#sous']) { const n = $(e); n.classList.remove('anim'); void n.offsetWidth; n.classList.add('anim') } typo($('#tete')) }
 function aller(v, direct) {
   if (v === vue) return; vue = v; $$('.vue').forEach(e => e.classList.toggle('on', e.id === 'v-' + v)); $$('.dock [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  document.body.dataset.vue = v; entete(true); if (petit) VUES[v].cam.top = $('#sous').getBoundingClientRect().bottom + scrollY + 52 + (NOMS[v].length && (v !== 'saison' || hx > 6.4) ? 40 : 0); if (!S.dead) S.set(VUES[v], direct || calme); noms(); compter($('#v-' + v)); if (scrollY > 40) scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); jeu = v === 'sortie' && !calme && !!sortie; if (v === 'sortie' && u > .97) u = 0; bouton();
+  document.body.dataset.vue = v; entete(true); if (petit) VUES[v].cam.top = $('#sous').getBoundingClientRect().bottom + scrollY + 52 + (NOMS[v].length && (v !== 'saison' || hx > 6.4) ? 40 + (SPORT.marge || 0) : 0); if (!S.dead) S.set(VUES[v], direct || calme); noms(); compter($('#v-' + v)); if (scrollY > 40) scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); jeu = v === 'sortie' && !calme && !!sortie; if (v === 'sortie' && u > .97) u = 0; bouton();
   if (!film && location.hash !== '#' + v) try { location.hash = v } catch { }
 }
 

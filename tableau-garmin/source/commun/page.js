@@ -34,7 +34,7 @@ const compter = z => { if (calme) return; z.querySelectorAll('[data-n]').forEach
 function entete(anime) { const [d, h, s] = TITRE[vue](); $('#date').textContent = d; $('#titre').textContent = h; $('#sous').innerHTML = s.filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(''); if (anime) for (const e of ['#date', '#titre', '#sous']) { const n = $(e); n.classList.remove('anim'); void n.offsetWidth; n.classList.add('anim') } typo($('#tete')) }
 function aller(v, direct) {
   if (v === vue) return; vue = v; $$('.vue').forEach(e => e.classList.toggle('on', e.id === 'v-' + v)); $$('.dock [data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  document.body.dataset.vue = v; entete(true); if (petit) VUES[v].cam.top = $('#sous').getBoundingClientRect().bottom + scrollY + 52 + (NOMS[v].length && (v !== 'saison' || hx > 6.4) ? 40 : 0); if (!S.dead) S.set(VUES[v], direct || calme); noms(); compter($('#v-' + v)); if (scrollY > 40) scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); jeu = v === 'sortie' && !calme && !!sortie; if (v === 'sortie' && u > .97) u = 0; bouton();
+  document.body.dataset.vue = v; entete(true); if (petit) VUES[v].cam.top = $('#sous').getBoundingClientRect().bottom + scrollY + 52 + (NOMS[v].length && (v !== 'saison' || hx > 6.4) ? 40 + (SPORT.marge || 0) : 0); if (!S.dead) S.set(VUES[v], direct || calme); noms(); compter($('#v-' + v)); if (scrollY > 40) scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' }); jeu = v === 'sortie' && !calme && !!sortie; if (v === 'sortie' && u > .97) u = 0; bouton();
   if (!film && location.hash !== '#' + v) try { location.hash = v } catch { }
 }
 
