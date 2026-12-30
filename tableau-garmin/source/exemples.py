@@ -34,17 +34,18 @@ def saison(R, grosses, semaine, autres, repos=(20, 21, 28, 39), rythme=lambda w:
 
 def sortie(R, i, nom, d, km, dp, sec_km, seuil=None, vit=0, materiel=None, fcs=(132, 168), alt=210, zones=(120, 138, 152, 166)):
     """une sortie, kilomètre par kilomètre ; vit : pour le vélo, effet de la pente sur la vitesse"""
-    U = R.uniform; kms = []; flux = []; t = 0; ph = R.random() * 6; n = int(km); pas = 1 if n < 60 else 2; q = 8 if n < 30 else 4 if n < 60 else 2
-    pente = [math.sin(k / (2.1 if not vit else 7.5) + ph) + .5 * math.sin(k / (.9 if not vit else 3.1)) for k in range(n + 1)]; m = sum(max(0, x) for x in pente) or 1
+    U = R.uniform; kms = []; flux = []; t = 0; alt0 = alt; ph = R.random() * 6; n = int(km); pas = 1 if n < 60 else 2; q = 8 if n < 30 else 4 if n < 60 else 2
+    pente = [math.sin(k / (2.1 if not vit else 7.5) + ph) + .5 * math.sin(k / (.9 if not vit else 3.1)) for k in range(n + 1)]; m = sum(max(0, x) for x in pente[:n]) or 1; md = sum(max(0, -x) for x in pente[:n]) or 1  # autant de descente que de montée : on revient au départ
     for k in range(n):
-        up = max(0, pente[k]) / m * dp; dn = max(0, -pente[k]) / m * dp
+        up = max(0, pente[k]) / m * dp; dn = max(0, -pente[k]) / md * dp
         if vit: v = sec_km * (1 + up * vit - min(.42, dn * vit * .55)) * U(.96, 1.04)
         elif seuil: v = seuil[1] + U(-3, 3) if k in seuil[0] else sec_km + U(-8, 10)
         else: v = sec_km + up * 2.1 - dn * .35 + U(-3, 3)
         fc = round((fcs[1] if seuil and k in seuil[0] else fcs[0] + up * (.17 if not vit else .42)) + U(-3, 3)); kms.append([round(v), fc, round(up), round(dn)])
         for z in range(q): alt += (up - dn) / q; flux.append([round(k + (z + 1) / q, 2), fc + round(U(-2, 2)), round(1000 / v * U(.97, 1.03), 2), round(alt, 1)])
         t += v
-    t += (km - n) * sec_km; z = [0] * 5
+    t += (km - n) * sec_km; z = [0] * 5; bas = min(f[3] for f in flux)
+    for f in flux: f[3] = round(f[3] - bas + alt0, 1)
     for k in kms: z[sum(k[1] >= b for b in zones)] += k[0]
     return dict(id=i, nom=nom, d=d, km=km, s=round(t), fc=round(sum(k[1] for k in kms) / len(kms)), fcmax=max(k[1] for k in kms) + 7, dplus=dp, zones=z, kms=kms, flux=flux, chaussure=materiel)
 
