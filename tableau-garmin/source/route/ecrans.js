@@ -12,6 +12,6 @@ G.marathons = (w, h) => { const n = X.an.km / 42.195, N = Math.max(1, Math.ceil(
 Object.assign(CARTES, {
   allures: () => carte('Mes allures', puce('Par km'), D.estim?.some(Boolean) || D.seuil?.allure ? `${g('allures', 'min-height:176px')}<p class="pied">Plus le point est à droite, plus c'est rapide.${D.seuil?.fc ? ` Au seuil, mon cœur est à <b>${D.seuil.fc}</b>.` : ''}</p>` : vide('Pas encore de prédiction. Cours une fois à fond sur 5 ou 10 km, la montre comprendra.')),
   moteur() { const E = D.endurance, K = D.capacite; return carte('Endurance et marge', E ? puce(CLASSES[classe()]) : '', `${E ? `${gros(E.score, 'd’endurance')}${g('endu', 'flex:0 0 58px;min-height:58px;margin-top:8px')}` : ''}${blocMarge(K)}${E || K ? '' : vide('Ta montre n’envoie pas ces mesures.')}`) },
-  marathons: () => carte('En marathons', '', `${gros(X.an.km / 42.195, 'marathons', 1)}<p class="info">${nf(Math.floor(X.an.km))} km, coupés en morceaux de 42,195 km.</p>${g('marathons', 'margin-top:14px;min-height:130px')}`)
+  egal: () => [X.an.km / 42.195, 'marathons', 'Mis bout à bout, ça fait', 'marathons']
 });
 TITRE.perf = () => ['Performance', D.estim?.[1] ? `Le 10 km est annoncé en ${chrono(D.estim[1])}.` : D.vo2 ? `Ta VO2max est à ${nf(D.vo2.v.filter(v => v != null).at(-1), 1)}.` : 'Ce que tu as dans le moteur.', [D.estim?.[2] ? `Semi en ${chrono(D.estim[2])}` : '', D.estim?.[3] ? `Marathon en ${chrono(D.estim[3])}` : '', D.vo2 ? `VO2max ${nf(D.vo2.v.filter(v => v != null).at(-1), 1)}` : '']];

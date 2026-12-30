@@ -8,7 +8,7 @@ const Garmin = (() => {
     'get_activities_by_date', 'get_activity_splits', 'get_activity_hr_in_timezones', 'get_activity_resampled_stream', 'get_activity_gear', 'get_gear',
     'get_training_status', 'get_training_load_trend', 'get_training_load_balance', 'get_vo2max_trend', 'get_personal_record', 'get_endurance_score', 'get_fitnessage_data',
     'get_race_predictions', 'get_hill_score', 'get_lactate_threshold', 'get_running_tolerance', ...(VELO ? ['get_cycling_ftp', 'get_power_duration_curve'] : []),
-    'get_scheduled_workouts', 'get_workout_by_id', 'get_calendar_events', 'get_progress_summary_between_dates'].filter(o => !SANS.has(o));
+    'get_scheduled_workouts', 'get_workout_by_id', 'get_calendar_events'].filter(o => !SANS.has(o));
   const deux = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   const plus = (s, n) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return iso(new Date(a, m - 1, j + n)) };
   const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d) / 10 ** d;
@@ -35,8 +35,8 @@ const Garmin = (() => {
     endurance: R => R.current_score ? { score: R.current_score, seuils: ['intermediate', 'trained', 'well_trained', 'expert', 'superior', 'elite'].map(k => R.thresholds?.[k] ?? null), v: (R.weekly_breakdown || []).map(w => [w.week_start, w.avg_score]) } : null,
     cote: R => R.latest_overall_score ? { score: R.latest_overall_score, force: R.latest_strength_score, endurance: R.latest_endurance_score, v: (R.daily_scores || []).map(x => [x.date, x.overall]).sort((a, b) => a[0] < b[0] ? -1 : 1) } : null,
     seuil: R => R.lactate_threshold_speed_mps || R.lactate_threshold_heart_rate_bpm ? { allure: R.lactate_threshold_speed_mps ? ar(1000 / R.lactate_threshold_speed_mps) : null, fc: ar(R.lactate_threshold_heart_rate_bpm), watts: ar(R.functional_threshold_power_watts), date: (R.speed_hr_date || '').slice(0, 10) } : null,
-    // tous les sports sur 12 mois : [heures, séances]
-    total: P => { const L = Object.values(P?.stats_by_activity_type || {}), s = k => L.reduce((a, x) => a + (+x?.[k] || 0), 0), h = ar(s('sum') / 36e5, 1), n = s('count'); return h > 0 && n > 0 ? [h, n] : null },
+    // compte léger : un total par famille de sport sur 12 mois, { famille: [séances, secondes] }
+    groupes: P => { const o = {}; for (const [k, x] of Object.entries(P?.stats_by_activity_type || {})) if (+x?.count > 0) o[k] = [+x.count, Math.round((+x.sum || 0) / 1000)]; return Object.keys(o).length ? o : null },
     capacite: R => R.tolerance_km ? { max: ar(R.tolerance_km, 1), charge: ar(R.acute_load_km, 1), km: ar(R.distance_km, 1) } : null,
     charge: (T, S, E) => { const v = (T?.trend || []).map(x => [x.date, ar(x.atl), ar(x.ctl), ar(x.optimal_chronic_load_min), ar(x.optimal_chronic_load_max)]); const eq = ['aerobic_low', 'aerobic_high', 'anaerobic'].map(k => E?.[k] ? [ar(E[k].load), E[k].target_min, E[k].target_max] : null); return v.length ? { v, ratio: S?.load_ratio ?? T.trend.at(-1).acwr ?? null, zone: S?.acwr_status ?? T.trend.at(-1).acwr_status ?? '', statut: (S?.training_status_feedback || T.trend.at(-1).training_status || '').replace(/_\d+$/, ''), equilibre: eq.every(Boolean) ? eq : null } : null },
     // une séance : [date, nom, étapes] ; une étape : [genre, secondes, mètres, bas, haut, unité]
@@ -78,11 +78,17 @@ const Garmin = (() => {
     const si = (k, v) => { if (v != null) D[k] = v };
     // 1. la forme du jour, seule : c'est elle qui déclenche la demande d'autorisation
     let R = await q('get_training_readiness', { date: auj }); if (!Array.isArray(R)) R = await q('get_training_readiness', { date: plus(auj, -1) }); if (!Array.isArray(R)) R = null; if (R) { const f = M.forme(R); if (f) D.forme = { ...f, matins: D.forme?.matins || [] } }
-    // 2. les activités : 12 mois de course à la première lecture, puis seulement le mois en cours
-    const debut = neuf ? plus(auj, -35) : plus(base.maj, -8).slice(0, 8) + '01', pages = async (args) => { const L = []; for (let p = 0; p < 6; p++) { const x = await q('get_activities_by_date', { ...args, page: p, page_size: 200 }); if (!x) return p ? L : null; if (x.vide) break; L.push(...(x.activities || [])); if (!x.has_more) break } return L };
-    const lundi = plus(auj, -((now.getDay() + 6) % 7)), an = plus(lundi, -364);
-    const [tout, courses12] = await Promise.all([pages({ start_date: debut, end_date: auj }), neuf ? pages({ start_date: an, end_date: auj, activity_type: VELO ? 'cycling' : 'running' }) : null]);
-    if (tout) { const rec = tout.map(M.activite), vieux = neuf ? (courses12 || []).map(M.activite).filter(a => a[0] < debut) : D.activites.filter(a => a[0] < debut);
+    // 2. les activités : tous les sports sur 12 mois à la première lecture, puis seulement le mois en cours
+    const pages = async args => { // la première page dit combien il en reste : on les demande d'un coup
+      const une = p => q('get_activities_by_date', { ...args, page: p, page_size: 200 }), jours = (a, b) => (new Date(b.slice(0, 10)) - new Date(a.slice(0, 10))) / 864e5, L = [], x = await une(0); L.fin = false; if (!x) return null; L.push(...(x.activities || [])); let encore = !!x.has_more && L.length > 0, p = 1;
+      while (encore && p < 16) { const bout = L.at(-1).start_time, n = Math.min(6, Math.max(1, Math.ceil(jours(args.start_date, bout) / Math.max(1, jours(bout, args.end_date)) * L.length / 200))), R = await Promise.all(Array.from({ length: n }, (_, i) => une(p + i))); for (const y of R) { if (!y) return L; L.push(...(y.activities || [])); encore = !!y.has_more && !!y.activities?.length; if (!encore) break } p += n }
+      L.fin = !encore; return L };
+    const lundi = plus(auj, -((now.getDay() + 6) % 7)), an = plus(lundi, -364), m0 = iso(new Date(now.getFullYear(), now.getMonth() - 11, 1)), leger = sans.includes('annee'), annee = !leger && (neuf || !D.sports);
+    const debut = annee ? (m0 < an ? m0 : an) : neuf ? plus(auj, -35) : plus(base.maj, -8).slice(0, 8) + '01';
+    const [tout, courses12] = await Promise.all([pages({ start_date: debut, end_date: auj }), neuf && !annee ? pages({ start_date: an, end_date: auj, activity_type: VELO ? 'cycling' : 'running' }) : null]);
+    if (tout) { const rec = tout.map(M.activite), coupe = tout.fin || !tout.length ? debut : tout.at(-1).start_time.slice(0, 10), vieux = neuf ? (courses12 || []).map(M.activite).filter(a => a[0] < debut) : D.activites.filter(a => a[0] < coupe);
+      // chaque mois, chaque sport : [séances, secondes]. Seulement si toutes les pages sont là.
+      const S = annee ? {} : D.sports; if (tout.fin && S) { const m1 = debut.slice(0, 7), m2 = m0.slice(0, 7); for (const m in S) if (m >= m1 || m < m2) delete S[m]; for (const a of tout) { const m = String(a.start_time).slice(0, 7); if (m < m2) continue; const t = (S[m] = S[m] || {})[a.type] = S[m][a.type] || [0, 0]; t[0]++; t[1] += Math.round(a.duration_seconds || 0) } D.sports = S }
       const bord = plus(auj, -42); D.activites = [...rec, ...vieux].filter(a => a[0] >= an && (COURSE.test(a[1]) || a[0] >= bord)).sort((x, y) => x[0] < y[0] ? 1 : -1) }
     // 3. tout le reste, trois demandes à la fois
     const brut = new Map((tout || []).map(a => [a.id, a])); (courses12 || []).forEach(a => brut.set(a.id, a));
@@ -96,11 +102,11 @@ const Garmin = (() => {
       q('get_training_status', { date: auj }), q('get_training_load_trend', { start_date: plus(auj, -55), end_date: auj }), q('get_training_load_balance', { date: auj }),
       q('get_vo2max_trend', { start_date: plus(auj, -89), end_date: auj, ...(VELO ? { sport: 'cycling' } : {}) }), q('get_race_predictions'), q('get_personal_record'), q('get_endurance_score', { start_date: plus(auj, -89), end_date: auj }), q('get_hill_score', { start_date: plus(auj, -89), end_date: auj }),
       q('get_lactate_threshold'), q('get_running_tolerance', { date: auj }), q('get_fitnessage_data', { date: auj }), q('get_scheduled_workouts', { start_date: auj, end_date: plus(auj, 30) }), q('get_calendar_events', { start_date: auj, end_date: plus(auj, 300) }), VELO ? q('get_cycling_ftp') : non, VELO ? q('get_power_duration_curve', { num_activities: 12 }) : non,
-      q('get_progress_summary_between_dates', { start_date: iso(new Date(now.getFullYear(), now.getMonth() - 11, 1)), end_date: auj, metric: 'duration' })]);
+      leger && !D.sports ? q('get_progress_summary_between_dates', { start_date: m0, end_date: auj, metric: 'duration' }) : non]);
     if (N?.nights) si('nuits', M.nuits(N)); if (H?.trend) si('hrv', M.hrv(H, HB?.baseline_balanced_low_ms ? HB : { baseline_balanced_low_ms: D.hrv?.bas, baseline_balanced_upper_ms: D.hrv?.haut })); try { if (SD?.dailySleepDTO) si('hypno', M.hypno(SD)) } catch { } if (V) si('vo2', M.vo2(V)); if (E) si('estim', M.estim(E)); if (EN) si('endurance', M.endurance(EN)); if (CO) si('cote', M.cote(CO)); if (LT) si('seuil', M.seuil(LT)); if (CA) si('capacite', M.capacite(CA)); if (AG?.fitness_age_years) D.age = ar(AG.fitness_age_years); if (CT) si('charge', M.charge(CT, ST, EQ));
     if (FT) si('puissance', M.ftp(FT)); if (PC) si('courbe', M.courbe(PC)); if (VELO && Array.isArray(PR)) D.recordsV = M.recordsV(PR);
     if (!VELO && Array.isArray(PR)) { const n = M.records(PR), v = D.records || {}; for (const k in n) if (!v[k] || n[k][0] <= v[k][0]) v[k] = n[k]; D.records = v }
-    delete D.autres; if (TT) si('total', M.total(TT));
+    delete D.autres; delete D.total; if (D.sports) delete D.groupes; else if (TT) si('groupes', M.groupes(TT));
     if (EV) D.agenda = EV.events ? M.courses(EV) : [];
     if (SC) { const L = (SC.scheduled_workouts || []).filter(s => !s.completed && s.date >= auj).slice(0, 12); D.seances = await Promise.all(L.map(async (s, i) => M.seance(s, i < 4 && s.workout_id ? await q('get_workout_by_id', { workout_id: s.workout_id }) : null))) }
     await Promise.all([sorties, matins]);
