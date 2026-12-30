@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Ton tableau de bord Garmin, avec Claude</title>
+<meta name="description" content="Trail, route ou vélo : tes données Garmin deviennent un décor. Choisis ton style, ajoute tes courses, copie un message dans Claude. Gratuit, par @yo.maquina.">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url({{INTER}}) format('woff2')}
+:root{color-scheme:dark;--a:#2B303A;--f:#22262f;--j:#F6C61A;--b:#fff;--t:#cdd2dc;--g:40px}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:500 17px/1.5 Inter,"Helvetica Neue",Arial,sans-serif;background:var(--a);color:var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--j);outline-offset:3px}
+.tout{max-width:1440px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) var(--g) calc(48px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:30px 48px;align-items:start}
+.logo svg{width:178px;height:auto;display:block}
+h1{font-weight:900;font-size:clamp(38px,4.900vw,72px);line-height:.98;letter-spacing:-.05em;word-spacing:.05em;text-wrap:balance;margin-top:22px}
+.intro{color:var(--t);font-size:19px;margin:12px 0 26px;max-width:62ch}
+/* scène */
+.scene{position:relative}.droite{padding-top:6px}
+.ecran{position:relative;aspect-ratio:1280/762;border-radius:16px;overflow:hidden;background:var(--f);box-shadow:0 0 0 2px rgba(255,255,255,.14),0 34px 60px -24px rgba(0,0,0,.65)}
+.ecran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.ecran img.on{opacity:1}
+.tel{position:absolute;right:-14px;bottom:-34px;width:21.500%;aspect-ratio:420/909;border-radius:22px;overflow:hidden;background:var(--f);box-shadow:0 0 0 6px #14161b,0 0 0 7.500px rgba(255,255,255,.25),0 28px 44px -10px rgba(0,0,0,.7)}
+.tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.tel img.on{opacity:1}
+.leg{margin-top:14px;color:var(--t);font-size:15px;padding-right:26%}
+/* choix */
+fieldset{border:0;padding:0}legend,h2{font-weight:900;font-size:23px;letter-spacing:-.03em;padding:0;margin-bottom:12px;line-height:1.15}
+.styles{display:grid;gap:10px}
+.styles label{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;gap:16px;align-items:center;padding:9px 16px 9px 9px;border-radius:16px;background:var(--f);cursor:pointer;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s}
+.styles input{position:absolute;opacity:0;width:1px;height:1px}
+.styles img{width:112px;height:72px;object-fit:cover;border-radius:9px;display:block}
+.styles b{color:#fff;display:block;font-weight:800;font-size:19px;letter-spacing:-.025em;line-height:1.2}.styles span{color:var(--t);font-size:15px;line-height:1.35;display:block}
+.styles i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.500px rgba(255,255,255,.35);display:grid;place-items:center}.styles i svg{width:16px;height:16px;opacity:0}
+.styles label:has(:checked){box-shadow:inset 0 0 0 3px var(--j)}.styles label:has(:checked) i{background:var(--j);box-shadow:none}.styles label:has(:checked) i svg{opacity:1}
+.styles label:has(:focus-visible){outline:3px solid var(--j);outline-offset:3px}
+.vues{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-right:26%}.vues[hidden]{display:none}.vues button{border:0;border-radius:99px;min-height:40px;padding:0 16px;font-size:15px;font-weight:700;background:var(--f);color:var(--t)}.vues button[aria-pressed=true]{background:#fff;color:var(--a)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;border-radius:16px;background:var(--f)}.duo label{position:relative;display:grid;place-items:center;min-height:50px;border-radius:12px;font-weight:800;font-size:18px;letter-spacing:-.02em;cursor:pointer;color:var(--t);text-align:center}.duo input{position:absolute;opacity:0}.duo label:has(:checked){background:var(--j);color:var(--a)}.duo label:has(:focus-visible){outline:3px solid var(--j);outline-offset:3px}
+.conseil{color:var(--t);font-size:16px;margin-top:12px;line-height:1.45}.conseil b{color:#fff;font-weight:800}
+.bloc{margin-top:28px}.course{border:0;padding:14px 0 16px;border-top:2px solid rgba(255,255,255,.14);display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}.course:first-child{border-top:0;padding-top:0}.course label{font-size:14.5px;font-weight:600;color:var(--t);display:grid;gap:5px}.course .l{grid-column:1/-1}
+.course input:not([type=checkbox]){height:48px;border-radius:12px;border:0;background:var(--f);padding:0 14px;font-size:17px;font-weight:600;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);width:100%}.course input::placeholder{color:#9299a8;font-weight:500}
+.course .but{grid-column:1/3;display:flex;align-items:center;gap:10px;font-size:16px;color:#fff;min-height:44px;cursor:pointer}.course .but input{width:22px;height:22px;accent-color:var(--j)}.ote{border:0;background:none;justify-self:end;min-height:44px;color:var(--t);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}
+.plus{border:0;border-radius:14px;min-height:50px;width:100%;background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);font-weight:800;font-size:17px;letter-spacing:-.02em}.plus:hover{box-shadow:inset 0 0 0 2px var(--j)}
+.etapes{list-style:none;padding:0;margin-top:26px;display:grid;gap:22px;counter-reset:e}.etapes li{counter-increment:e;display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 14px}.etapes li::before{content:counter(e);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--a);font-weight:900;font-size:21px;display:grid;place-items:center;letter-spacing:-.03em}.etapes b{font-weight:800;font-size:19px;letter-spacing:-.025em;line-height:1.25;align-self:center}.etapes p,.etapes .copier{grid-column:2}.etapes p{color:var(--t);font-size:16px;margin-top:6px}.etapes .copier{margin-top:12px;min-height:58px;font-size:20px}
+.copier{width:100%;text-decoration:none;min-height:66px;border:0;border-radius:18px;background:var(--j);color:var(--a);font-weight:900;font-size:23px;letter-spacing:-.03em;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s}.copier:hover{background:#ffd84a}.copier.ok{background:#fff}
+.copier svg{width:24px;height:24px}
+.apres{color:var(--t);font-size:15px;margin-top:11px;text-align:center}
+details{margin-top:16px;background:var(--f);border-radius:16px;overflow:hidden}summary{cursor:pointer;padding:15px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary span{color:var(--t);font-weight:500;font-size:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14.500px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;color:#e6e9ef;padding:0 18px 20px;max-height:420px;overflow:auto;user-select:text}
+.avant{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 48px;border-top:3px solid var(--j);padding-top:26px;margin-top:22px}.avant h2{margin-bottom:6px;font-size:20px}.avant p{color:var(--t);font-size:16px;max-width:44ch}.avant code{font:600 15px/1.4 Inter,Arial,sans-serif;color:var(--j);overflow-wrap:anywhere}
+@media(min-width:1024px){.gauche{position:sticky;top:calc(24px + env(safe-area-inset-top))}}
+@media(max-width:1023px){:root{--g:18px}.tout{grid-template-columns:minmax(0,1fr);gap:24px}.intro{font-size:18px;margin:12px 0 20px}.tel{right:6px;bottom:-22px;border-radius:16px}.leg,.vues{padding-right:30%}.avant{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(40px,11.400vw,74px);margin-top:18px}.logo svg{width:158px}}
+@media(max-width:599px){.styles label{grid-template-columns:84px minmax(0,1fr) 26px;gap:12px;padding-right:12px}.styles img{width:84px;height:62px}.course{grid-template-columns:1fr 1fr}.course label:nth-of-type(2){grid-column:1/-1}.course .but{grid-column:1/-1}.ote{grid-column:1/-1;justify-self:start}.vues button{padding:0 13px;font-size:14px}.tel{width:25%;box-shadow:0 0 0 4px #14161b,0 0 0 5px rgba(255,255,255,.25),0 20px 34px -10px rgba(0,0,0,.7)}.ecran{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.demo{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:14px;background:#fff;color:var(--a);font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none}.demo:hover{background:var(--j)}
+.barre{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:18px;padding-right:26%}.barre .vues{margin:0;padding:0}
+.adresse{grid-column:2;display:flex;gap:8px;margin-top:10px}.adresse code{flex:1;background:var(--f);border-radius:12px;padding:12px 14px;font:600 15px/1.4 Inter,Arial,sans-serif;color:var(--j);overflow-wrap:anywhere}.adresse button{border:0;border-radius:12px;padding:0 16px;font-weight:800;font-size:15px;background:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}.adresse button:hover{box-shadow:inset 0 0 0 2px var(--j)}
+.fin{grid-column:1/-1;color:var(--t);font-size:14.5px;border-top:1.500px solid rgba(255,255,255,.14);padding-top:18px}.fin a{color:#fff}
+@media(max-width:1023px){.barre{padding-right:30%}}@media(max-width:599px){.styles label{grid-template-columns:92px minmax(0,1fr) 26px}.styles img{width:92px;height:66px}.barre{padding-right:30%}}
+
+</style>
+</head>
+<body>
+<div class="tout">
+<div class="gauche"><div class="logo">{{LOGO}}</div><h1>Ton tableau de bord Garmin, en un seul message.</h1><p class="intro">Choisis ton sport, ajoute tes courses, copie le message. Claude lit ta Garmin et te rend ta page.</p>
+<div class="scene"><div class="ecran" id="ecran"></div><div class="tel" id="tel"></div><div class="barre"><a class="demo" id="demo" target="_blank" rel="noopener">Ouvrir la démonstration</a><div class="vues" id="vues" role="group" aria-label="Écran affiché"></div></div><p class="leg" id="leg"></p></div></div>
+<div class="droite">
+<fieldset><legend>Ton sport</legend><div class="styles" id="styles"></div></fieldset>
+<fieldset class="bloc"><legend>Ton compte Claude</legend><div class="duo"><label for="c0">Gratuit<input type="radio" name="compte" id="c0" value="0"></label><label for="c1">Pro ou Max<input type="radio" name="compte" id="c1" value="1"></label></div><p class="conseil" id="conseil"></p></fieldset>
+<div class="bloc"><h2>Tes courses</h2><div id="courses"></div><button class="plus" id="plus" type="button">Ajouter une course</button></div>
+<ol class="etapes">
+<li><b>Branche MissingMCP à Claude</b><p>Une seule fois, sur ordinateur. Dans les réglages de Claude, partie Connecteurs, ajoute un connecteur personnalisé nommé MissingMCP, avec cette adresse, puis connecte ta Garmin.</p><div class="adresse"><code id="url">https://missingmcp.com/garmin/mcp</code><button type="button" data-copie="url">Copier</button></div></li>
+<li><b>Copie ton message</b><p>Il contient ton style et tes courses.</p><button class="copier" type="button" data-copie="message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.500v-9A1.5 1.5 0 0 1 4.500 3h9A1.5 1.5 0 0 1 15 4.500V5"/></svg><span>Copier le message</span></button></li>
+<li><b>Colle-le dans Claude</b><p id="fin"></p></li>
+</ol>
+<details id="voir"><summary><span style="color:#fff;font-weight:700;font-size:17px">Lire le message</span><span id="taille"></span></summary><pre id="texte" tabindex="0"></pre></details>
+</div>
+<div class="avant"><div><h2>Tes données</h2><p>Garmin est seulement lu, jamais modifié. Ta page est privée et n’envoie rien. MissingMCP est un service indépendant : lis ses explications avant de te connecter.</p></div><div><h2>Ordinateur et téléphone</h2><p>L’affichage s’adapte tout seul. Sept écrans, le ciel change à chaque fois.</p></div><div><h2>Demain</h2><p id="demain"></p></div></div>
+<p class="fin">Fait par <a href="https://www.instagram.com/yo.maquina/" rel="noopener">@yo.maquina</a>. Projet indépendant, sans lien avec Garmin, Anthropic ni MissingMCP. Le code est sur <a href="https://github.com/maquina-cyber/Coach-IA/tree/main/tableau-garmin" rel="noopener">GitHub</a>.</p>
+</div>
+<script>
+{
+{{MESSAGE}}
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const STYLES = [
+  { id: 'trail', nom: 'Le Massif', sport: 'Trail', quoi: 'trail', texte: 'Chaque semaine est une montagne, haute comme ta montée.', legende: 'En lignes d’or, les sommets qu’il te reste à grimper.', ex: ['Trail des Crêtes', '32', '1200'] },
+  { id: 'route', nom: 'La Ligne bleue', sport: 'Route', quoi: 'course sur route', texte: 'Du 5 km au marathon. Chaque semaine est une tour, haute comme tes kilomètres.', legende: 'En lignes d’or, les tours qu’il te reste à construire.', ex: ['Semi de Paris', '21,1', '90'] },
+  { id: 'velo', nom: 'Le Col', sport: 'Vélo', quoi: 'vélo', texte: 'Chaque semaine est un col, avec sa route en lacets.', legende: 'En lignes d’or, les cols qu’il te reste à grimper.', ex: ['La Ronde des Cols', '120', '2800'] }];
+const VUES = [['jour', 'Aujourd’hui'], ['sortie', 'Sortie'], ['saison', 'Saison']], DEMO = {{DEMO}};
+const vide = () => ({ nom: '', d: '', km: '', dplus: '', but: 0 });
+let e = { compte: 0, id: 'trail', vue: 'jour', courses: [{ ...vide(), but: 1 }] }; try { e = { ...e, ...JSON.parse(localStorage.getItem('tableau-garmin') || '{}') } } catch { }
+const lien = () => { const h = location.hash.slice(1); if (STYLES.some(s => s.id === h)) e.id = h }; lien(); if (!STYLES.some(s => s.id === e.id)) e.id = 'trail'; if (!Array.isArray(e.courses) || !e.courses.length) e.courses = [{ ...vide(), but: 1 }];
+const sauver = () => { try { localStorage.setItem('tableau-garmin', JSON.stringify(e)) } catch { } }, style = () => STYLES.find(s => s.id === e.id);
+$('#styles').innerHTML = STYLES.map(s => `<label for="s-${s.id}"><img src="apercus/${s.id}-jour.jpg" alt=""><span><b>${s.sport}, ${s.nom}</b>${s.texte}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 8.500 3.400 3.400L13 5" fill="none" stroke="#2B303A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><input type="radio" name="style" id="s-${s.id}" value="${s.id}"></label>`).join('');
+const IM = STYLES.flatMap(s => VUES.map(([v]) => `${s.id}-${v}`)); $('#ecran').innerHTML = IM.map(k => `<img data-k="${k}" data-src="apercus/${k}.jpg" alt="Aperçu sur ordinateur, avec un sportif inventé">`).join(''); $('#tel').innerHTML = IM.map(k => `<img data-k="${k}" data-src="apercus/${k}-tel.jpg" alt="Aperçu sur téléphone, avec un sportif inventé">`).join('');
+$('#vues').innerHTML = VUES.map(([k, t]) => `<button type="button" data-vue="${k}">${t}</button>`).join('');
+const lignes = () => { const x = style().ex; $('#courses').innerHTML = e.courses.map((c, i) => `<fieldset class="course" data-i="${i}"><legend style="position:absolute;clip-path:inset(50%)">Course ${i + 1}</legend><label class="l" for="n${i}">Nom<input id="n${i}" data-k="nom" type="text" value="${esc(c.nom)}" placeholder="${i ? 'Encore une course' : `${x[0]}, ou rien si tu n’en as pas`}" maxlength="60" autocomplete="off"></label><label for="d${i}">Date<input id="d${i}" data-k="d" type="date" value="${esc(c.d)}"></label><label for="k${i}">Distance (km)<input id="k${i}" data-k="km" type="number" inputmode="decimal" min="0" step="any" value="${esc(c.km)}" placeholder="${x[1]}"></label><label for="p${i}">Montée (m)<input id="p${i}" data-k="dplus" type="number" inputmode="numeric" min="0" step="any" value="${esc(c.dplus)}" placeholder="${x[2]}"></label><label class="but" for="b${i}"><input id="b${i}" data-k="but" type="checkbox"${c.but ? ' checked' : ''}>Objectif principal</label>${e.courses.length > 1 ? `<button class="ote" type="button" data-ote="${i}">Retirer</button>` : ''}</fieldset>`).join('') };
+const message = () => { const s = style(), t = messageClaude({ id: s.id, nom: s.nom, quoi: s.quoi, courses: e.courses.map(c => ({ ...c, nom: c.nom.trim() })), payant: !!e.compte }); $('#texte').textContent = t; $('#taille').textContent = `${t.length} caractères`; sauver(); return t };
+const image = () => { const k = `${e.id}-${e.vue}`; $$('#ecran img,#tel img').forEach(i => { const on = i.dataset.k === k; if (on && !i.src) i.src = i.dataset.src; i.classList.toggle('on', on) }); $$('#vues button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === e.vue)); $('#leg').textContent = style().legende; $('#demo').href = DEMO[e.id] };
+const tout = () => { $('#c' + e.compte).checked = true; $('#s-' + e.id).checked = true;
+  $('#conseil').innerHTML = e.compte ? 'Modèle conseillé : <b>Opus 5.6</b>. Sur ordinateur, ta page se met à jour <b>toute seule à l’ouverture</b>.' : 'Modèle conseillé : <b>Sonnet 5.6</b>, déjà choisi par défaut. Claude lit ta Garmin et remplit la page pour toi.';
+  $('#fin').textContent = e.compte ? 'Il crée ta page. Ouvre-la sur ordinateur, clique sur « Mettre mes données » et autorise MissingMCP.' : 'Dans une nouvelle discussion. Il lit ta Garmin, puis te donne ta page. Autorise les lectures quand il le demande.';
+  $('#demain').textContent = e.compte ? 'Ouvre ta page sur ordinateur, elle se met à jour. Sur téléphone, tu retrouves le dernier relevé.' : 'Retourne dans la même discussion et écris « mets à jour mon tableau ». Même page, chiffres du jour.'; image(); message() };
+lignes(); tout();
+document.addEventListener('change', x => { const t = x.target; if (t.name === 'compte') { e.compte = +t.value; tout() } else if (t.name === 'style') { e.id = t.value; try { history.replaceState(null, '', '#' + e.id) } catch { } lignes(); tout() } });
+addEventListener('hashchange', () => { lien(); lignes(); tout() });
+$('#courses').addEventListener('input', x => { const f = x.target.closest('[data-i]'); if (!f) return; const k = x.target.dataset.k; e.courses[+f.dataset.i][k] = k === 'but' ? (x.target.checked ? 1 : 0) : x.target.value; message() });
+document.addEventListener('click', async x => { const b = x.target.closest('[data-ote],[data-vue],[data-copie],#plus'); if (!b) return;
+  if (b.id === 'plus') { e.courses.push(vide()); lignes(); message(); $('#n' + (e.courses.length - 1)).focus() } else if (b.dataset.ote) { e.courses.splice(+b.dataset.ote, 1); lignes(); message() } else if (b.dataset.vue) { e.vue = b.dataset.vue; image(); sauver() }
+  else { const url = b.dataset.copie === 'url', t = url ? $('#url').textContent : message(), s = b.querySelector('span') || b, avant = b.dataset.nom ||= s.textContent, dit = m => { s.textContent = m; b.classList.add('ok'); clearTimeout(b._r); b._r = setTimeout(() => { s.textContent = avant; b.classList.remove('ok') }, 2600) };
+    try { await navigator.clipboard.writeText(t); dit('Copié') } catch { const n = url ? $('#url') : $('#texte'), w = getSelection(), g = document.createRange(); if (!url) $('#voir').open = true; g.selectNodeContents(n); w.removeAllRanges(); w.addRange(g); n.scrollIntoView({ block: 'center' }); dit('Sélectionné') } } });
+}
+</script>
+</body>
+</html>

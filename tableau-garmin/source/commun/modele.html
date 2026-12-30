@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="{{ID}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{NOM}}</title>
+<meta name="description" content="{{RESUME}}">
+<!--
+POUR CLAUDE. Cette page est assemblée par tableau-garmin/assembler.py (dépôt github.com/maquina-cyber/Coach-IA).
+Toutes les données sont dans la balise <script id="donnees">. Pour la mettre à jour, suis le fichier MODE-D-EMPLOI.md du dépôt : ne modifie rien d'autre à la main.
+-->
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<svg id="calque" aria-hidden="true"><defs><linearGradient id="fais" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe9a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient><radialGradient id="feu" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#ffb347"/><stop offset="1" stop-color="#b9541f"/></radialGradient></defs><g id="arche1"></g><g id="km"></g><g id="tente" opacity="0"></g><g id="foule1"></g><g id="coureur"></g><g id="foule2"></g><g id="arche2"></g></svg>
+<div id="noms" aria-hidden="true"></div>
+<header id="tete"><p id="date"></p><h1 id="titre"></h1><p class="sous" id="sous"></p></header>
+<div id="outils">
+<button id="mettre">Mettre mes données</button>
+<button id="maj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500A8 8 0 0 0 5.600 7.300L4 9M4 4.500V9h4.500M4 12.500a8 8 0 0 0 14.400 4.200L20 15M20 19.500V15h-4.500"/></svg><span></span></button>
+<button id="film" aria-label="Lancer le film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12.500-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500Z"/></svg></button>
+</div>
+<p id="dire" role="status"></p>
+<main>
+<section class="vue" id="v-jour" aria-label="Aujourd'hui"></section>
+<section class="vue" id="v-nuit" aria-label="Sommeil"></section>
+<section class="vue" id="v-sortie" aria-label="Sortie"></section>
+<section class="vue" id="v-perf" aria-label="Performance"></section>
+<section class="vue" id="v-entr" aria-label="Entraînement"></section>
+<section class="vue" id="v-saison" aria-label="Saison"></section>
+<section class="vue" id="v-annee" aria-label="Année"></section>
+<p id="releve"></p>
+</main>
+<div id="hud" aria-hidden="true"></div>
+<nav class="dock" aria-label="Écrans"></nav>
+<button id="stop" aria-label="Arrêter le film"></button>
+<dialog id="courses" aria-labelledby="tc"><form class="in" method="dialog"><h3 id="tc">Mes courses</h3><p>{{DOREE}} Coche ton objectif principal.</p><div id="liste"></div><p id="mot" role="alert"></p><div class="rang"><button type="button" id="plus">Ajouter une course</button><button class="oui" value="oui">Enregistrer</button><button value="non" formnovalidate>Fermer</button></div></form></dialog>
+<dialog id="phrase" aria-labelledby="tp"><div class="in"><h3 id="tp">Mets tes données</h3><p id="aide"></p><fieldset id="compte" class="choix2"><legend class="cachee">Ton compte Claude</legend><label><input type="radio" name="cpt" value="0" checked><span>Compte gratuit</span></label><label><input type="radio" name="cpt" value="1"><span>Pro ou Max</span></label></fieldset><textarea id="texte" readonly aria-label="Message pour Claude"></textarea><p id="ouf" role="status"></p><p id="avant" class="petit">Il te faut le connecteur gratuit MissingMCP dans Claude. S’il manque, Claude te guide pour l’ajouter.</p><div class="rang"><button class="oui" id="copier">Copier le message</button><button id="mescourses">Ajouter mes courses</button><button data-ferme>Fermer</button></div></div></dialog>
+<div id="bulle" role="status"></div>
+<script type="application/json" id="donnees">
+{{DONNEES}}
+</script>
+{{SCRIPTS}}
+</body>
+</html>

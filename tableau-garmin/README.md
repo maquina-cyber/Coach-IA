@@ -1,0 +1,38 @@
+# Ton tableau de bord Garmin, avec Claude
+
+Tes données Garmin deviennent un décor. Trois styles, un par sport.
+
+| Le Massif | La Ligne bleue | Le Col |
+|---|---|---|
+| ![Le Massif](apercus/trail-jour.jpg) | ![La Ligne bleue](apercus/route-jour.jpg) | ![Le Col](apercus/velo-jour.jpg) |
+| **Trail** : chaque semaine est une montagne | **Route**, du 5 km au marathon : chaque semaine est une tour | **Vélo** : chaque semaine est un col |
+
+En lignes d'or : tes prochaines courses.
+
+**Page d'accueil, avec les trois démonstrations : https://maquina-cyber.github.io/Coach-IA/tableau-garmin/**
+
+## Ce que tu vois
+
+Sept écrans : forme du jour, sommeil, ta sortie rejouée kilomètre par kilomètre, performance, entraînement, saison, année. Sur ordinateur et sur téléphone.
+
+## Comment faire
+
+1. Dans Claude, ajoute le connecteur gratuit **MissingMCP** : `https://missingmcp.com/garmin/mcp`. À faire une fois, sur ordinateur.
+2. Ouvre la page d'accueil, choisis ton style, ajoute tes courses et copie le message.
+3. Colle-le dans Claude. Il lit tes données et te donne ta page, privée.
+
+## Tes données
+
+- Le dépôt ne contient que des sportifs inventés.
+- Garmin est lu en lecture seule. Rien n'est modifié.
+- Ta page est privée. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur.
+- MissingMCP est un service indépendant : c'est lui qui garde ta connexion à Garmin. Lis ses explications avant de te connecter.
+
+## Pour les curieux
+
+- `styles/` : les trois pages, prêtes à l'emploi, un seul fichier chacune.
+- `tableau.js` : dit à Claude quoi lire, calcule et fabrique la page.
+- `MODE-D-EMPLOI.md` : les consignes suivies par Claude.
+- `source/` : le code d'origine. `python3 source/construire.py` refabrique `styles/`.
+
+Fait par [@yo.maquina](https://www.instagram.com/yo.maquina/). Licence : voir `LICENCE.md`.
