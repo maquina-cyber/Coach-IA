@@ -60,7 +60,7 @@ function verifier(d) {
 const NOMS = { forme: 'score de forme', nuits: 'sommeil', hrv: 'HRV', vo2: 'VO2max', charge: 'charge', sorties: 'détail des sorties', activites: 'activités' };
 
 function fabriquer(d) {
-  const f = path.join(__dirname, 'styles', style + '.html'), page = lireFichier(f), a = page.indexOf('<script type="application/json" id="donnees">'), b = page.indexOf('</script>', a); if (a < 0) stop('page du style abîmée : clone de nouveau le dépôt');
+  const f = path.join(__dirname, 'styles', style + '.html'), page = lireFichier(f).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, ''), a = page.indexOf('<script type="application/json" id="donnees">'), b = page.indexOf('</script>', a); if (a < 0) stop('page du style abîmée : clone de nouveau le dépôt');
   // « < » est neutralisé : un nom d'activité ne peut pas ajouter de code à la page
   const json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   ecrire('tableau.html', page.slice(0, a) + '<script type="application/json" id="donnees">\n' + json + '\n' + page.slice(b)); return fs.statSync('tableau.html').size;

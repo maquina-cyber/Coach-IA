@@ -26,6 +26,7 @@ Sept écrans : forme du jour, sommeil, ta sortie rejouée kilomètre par kilomè
 - Le dépôt ne contient que des sportifs inventés.
 - Garmin est lu en lecture seule. Rien n'est modifié.
 - Ta page est privée. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur.
+- Les pages publiques de ce dossier interdisent au navigateur toute connexion vers l'extérieur.
 - MissingMCP est un service indépendant : c'est lui qui garde ta connexion à Garmin. Lis ses explications avant de te connecter.
 
 ## Pour les curieux
