@@ -13,8 +13,9 @@ const SPORT = {
   suivre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { sa: petit ? .034 : .050, sb: wl - 33 / H, shw: petit ? 7 : 3.6, fol: 1, tree: 1 } },
   plancher: [900, 60], marge: 22, pied: 8, repere: 36, penche: 1, arbres: 1, taille: .98,
   icones: { sortie: '<circle cx="5.500" cy="16.500" r="3.700"/><circle cx="18.500" cy="16.500" r="3.700"/><path d="M5.500 16.500 9 9.500h6.500l3 7M9 9.500l3 7H5.500M12 16.500l3.500-7L14.700 7H17M7.600 7.500h2.600"/>', annee: '<path d="M2.500 20 9 8.500 13 14l2.500-3.500L21.500 20ZM9 20c0-2 3.500-2 3.500-4"/>' },
-  perso: (p, k, ang, u) => cycliste(p, k, { roue: u * 900 }),
-  peloton: { n: [14, 7], suivi: 5, cadence: [1.20, 1.45], couleurs: ['#e5484d', '#2f6bff', '#f3f5fa', '#17a589', '#ff8a34', '#8b5cf6', '#26c6da', '#ec6aa8', '#7d8597', '#b4d335'], image: p => cycliste(p, 1, { foule: 1, roue: p * 360 / 9 * 3 }) },
+  flane: 3.4, defile: v => 14 * v ** .8, tours: v => Math.min(1.5, Math.max(1.02, .95 + .045 * v)), // le vélo ralentit en montée et file en descente
+  perso: (p, k, ang, o) => cycliste(p, k, { roue: o.roule / (7.3 * k) * 57.3 % 360 }),
+  peloton: { n: [14, 7], suivi: 5, cadence: [1.20, 1.45], allures: [0], couleurs: ['#e5484d', '#2f6bff', '#f3f5fa', '#17a589', '#ff8a34', '#8b5cf6', '#26c6da', '#ec6aa8', '#7d8597', '#b4d335'], image: p => cycliste(p, 1, { foule: 1, roue: p * 360 / 9 * 3 }) },
   arches: suivi => suivi ? [[0, 'DÉPART'], [1, 'SOMMET']] : [[petit ? .80 : .845, 'SOMMET']],
   arche: (k, t) => { const w = 80, h = 62, d = 13, p = (x, y, c) => `<path d="M${x - 2.6},${y}v${-h}h5.2v${h}z" fill="${c}"/><path d="M${x - 5},${y}h10v-3.500h-10z" fill="#2a1420"/>`;
     return [`<g transform="scale(${k})">${p(0, -6, '#a81f2c')}<path d="M-2.6,${-h - 6}L${w + 2.6},${-h + d - 6}v17L-2.600,${-h + 11}z" fill="#e2333f"/><path d="M-2.6,${-h + 7.600}L${w + 2.6},${-h + d + 7.600}v3.400L-2.600,${-h + 11}z" fill="#fff"/><g transform="matrix(1 ${(d / w).toFixed(3)} 0 1 ${w / 2} ${-h + d / 2 - 6})"><text x="0" y="12" text-anchor="middle" style="fill:#fff;font-size:12.500px;font-weight:800;letter-spacing:.06em">${t}</text></g></g>`, `<g transform="scale(${k})">${p(w, d - 6, '#e2333f')}</g>`] },

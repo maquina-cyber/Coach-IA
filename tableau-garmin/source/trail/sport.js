@@ -11,8 +11,9 @@ const SPORT = {
   perf: ['vo2', 'chronos', 'endurance', 'seuil'], annee: ['total', 'hauteur', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
   cadre: (petit, cale) => petit ? { hy: .382 + cale, hs: .447 + cale, wl: .474 + cale, sb: .468 + cale, sa: .020, tree: .9 } : { hy: .365, hs: .428, wl: .455, sb: .449, sa: .033, tree: 1 },
   suivre: (petit, cale) => petit ? { sa: .046, sb: .464 + cale, shw: 7, fol: 1, tree: .5 } : { sa: .080, sb: .443, shw: 3.6, fol: 1, tree: .6 },
-  pied: 1,
-  perso: (p, k, ang) => silhouette(p, k, ang, { lampe: 1, sac: 1 }),
+  pied: 0,
+  flane: 1.75, defile: v => 16 * v, // allure hors rejeu (m/s) ; taille du pas à l'écran
+  perso: (p, k, ang, o) => silhouette(p, k, ang, { lampe: 1, sac: 1, v: o.v }),
   borne: (x, y, q, texte) => `<path d="M${x},${y}v-13" stroke="#fff" stroke-width="1.5" opacity=".8"/><circle cx="${x}" cy="${y - 13}" r="2.2" fill="#fff"/>` + (texte ? `<text x="${x}" y="${y - 20}" text-anchor="middle" style="fill:#fff;font-size:12px">${q}</text>` : ''),
   nuit: { ou: 'rive', x: [.515, .50], k: [.95, .72], svg: '<ellipse cx="0" cy="2" rx="46" ry="16" fill="url(#halo)" opacity=".55"/><path d="M-24 1C-20-15-9-23 0-23S20-15 24 1Z" fill="url(#feu)"/><path d="M0-23C-3-13-6-5-8 1H8C6-5 3-13 0-23Z" fill="#fff0b8" opacity=".75"/><path d="M-24 1C-20-15-9-23 0-23S20-15 24 1M0-23V1M-13-16Q-14-6-15 1M13-16Q14-6 15 1" fill="none" stroke="#5c2a14" stroke-width="1" opacity=".55"/>' },
   // la même forme partout : une montagne
