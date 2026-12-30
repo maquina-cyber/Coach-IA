@@ -84,7 +84,7 @@ rm -f appels.json reponses.json
 node "$OUTIL" route --base donnees.json
 ```
 
-Il demande moins d'appels. Les courses sont gardées. Remplace ensuite la page dans le **même** artefact. `donnees.json` n'existe plus ? Refais l'étape 3.
+Il demande moins d'appels. Les courses sont gardées. Le message donne une nouvelle liste de courses ? Écris-la dans `courses.json`, comme à l'étape 1, et ajoute `--courses courses.json` à la commande. Remplace ensuite la page dans le **même** artefact. `donnees.json` n'existe plus ? Refais l'étape 3.
 
 ## Si ça coince
 

@@ -1,8 +1,9 @@
 /* Le message à donner à Claude : le même sur la page d'accueil et dans chaque démonstration. */
 const DEPOT = 'https://github.com/maquina-cyber/Coach-IA';
 const jjmm = d => String(d || '').split('-').reverse().join('/'), nombre = n => String(n).replace('.', ',');
+const lignesCourses = C => C.filter(c => c.nom && c.d).map(c => `- ${c.nom}, ${jjmm(c.d)}${c.km ? `, ${nombre(c.km)} km` : ''}${c.dplus ? `, ${nombre(c.dplus)} m de montée` : ''}${c.but ? ' (objectif principal)' : ''}`);
 function messageClaude({ id, nom, quoi, courses = [], payant = false }) {
-  const L = courses.filter(c => c.nom && c.d).map(c => `- ${c.nom}, ${jjmm(c.d)}${c.km ? `, ${nombre(c.km)} km` : ''}${c.dplus ? `, ${nombre(c.dplus)} m de montée` : ''}${c.but ? ' (objectif principal)' : ''}`);
+  const L = lignesCourses(courses);
   return `Crée mon tableau de bord Garmin, style « ${nom} » (${quoi}).
 
 1. Dans ton espace de travail, lance : git clone --depth 1 ${DEPOT}

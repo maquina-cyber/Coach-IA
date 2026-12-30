@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uOxQsxYmAgyp1CBe2om80b7aJrrNFNsTPe0WF4XRBVY='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TI+afUVyHAg0cb8Eqj0QdIsp7nB+kGrqcQXnx3dDGhI='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Tuto : ton tableau de bord Garmin en 2 étapes">
 <meta property="og:description" content="1. Connecte MissingMCP. 2. Choisis ton style et copie le message dans Claude. Gratuit, par @yo.maquina.">
@@ -199,8 +199,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.5 Inter,Arial,sa
 /* Le message à donner à Claude : le même sur la page d'accueil et dans chaque démonstration. */
 const DEPOT = 'https://github.com/maquina-cyber/Coach-IA';
 const jjmm = d => String(d || '').split('-').reverse().join('/'), nombre = n => String(n).replace('.', ',');
+const lignesCourses = C => C.filter(c => c.nom && c.d).map(c => `- ${c.nom}, ${jjmm(c.d)}${c.km ? `, ${nombre(c.km)} km` : ''}${c.dplus ? `, ${nombre(c.dplus)} m de montée` : ''}${c.but ? ' (objectif principal)' : ''}`);
 function messageClaude({ id, nom, quoi, courses = [], payant = false }) {
-  const L = courses.filter(c => c.nom && c.d).map(c => `- ${c.nom}, ${jjmm(c.d)}${c.km ? `, ${nombre(c.km)} km` : ''}${c.dplus ? `, ${nombre(c.dplus)} m de montée` : ''}${c.but ? ' (objectif principal)' : ''}`);
+  const L = lignesCourses(courses);
   return `Crée mon tableau de bord Garmin, style « ${nom} » (${quoi}).
 
 1. Dans ton espace de travail, lance : git clone --depth 1 ${DEPOT}
