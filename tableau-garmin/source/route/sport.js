@@ -15,9 +15,10 @@ const SPORT = {
   suivre: (petit, cale, H) => { const wl = petit ? .487 + cale : .4665; return { sa: petit ? .022 : .034, sb: wl - 34 / H, shw: petit ? 7 : 3.6, fol: 1, tree: 1 } },
   plancher: [900, 30], marge: 10, pied: 10, repere: 30, arbres: 1, degage: 1,
   icones: { sortie: '<path d="M8.500 4 4 20M15.500 4 20 20M12 5v2.500M12 11v3M12 17.500V20"/>', annee: '<path d="M3 20h18M5 20V11h4.500v9M9.500 20V5h5v15M14.500 20v-7H19v7M12 5V2.500"/>' },
-  perso: (p, k, ang) => silhouette(p, k, ang * .7, { dossard: 1, foulee: 1.12, peau: '#e9b98f', short: '#1c2b52', chaussure: '#ff5a3c' }),
+  flane: 2.1, defile: v => 16 * v,
+  perso: (p, k, ang, o) => silhouette(p, k, ang, { dossard: 1, v: o.v, peau: '#e9b98f', short: '#1c2b52', chaussure: '#ff5a3c' }),
   // peloton : 12 images d'une foulée, dessinées une fois, puis réutilisées
-  peloton: { n: [18, 9], suivi: 7, cadence: [1.30, 1.52], couleurs: ['#e5484d', '#2f6bff', '#f3f5fa', '#17a589', '#ff8a34', '#8b5cf6', '#26c6da', '#f2c230', '#ec6aa8', '#7d8597'], image: p => silhouette(p, 1, 0, { foule: 1, foulee: 1.06 }) },
+  peloton: { n: [18, 9], suivi: 7, cadence: [1.12, 1.34], allures: [2.2, 3.6], couleurs: ['#e5484d', '#2f6bff', '#f3f5fa', '#17a589', '#ff8a34', '#8b5cf6', '#26c6da', '#f2c230', '#ec6aa8', '#7d8597'], image: (p, v) => silhouette(p, 1, 0, { foule: 1, v }) },
   arches: suivi => suivi ? [[0, 'DÉPART'], [1, 'ARRIVÉE']] : [[petit ? .80 : .845, 'ARRIVÉE']],
   // arche vue de trois quarts : [derrière les coureurs, devant]
   arche: (k, t) => { const w = 78, h = 66, d = 15, p = (x, y, c) => `<path d="M${x - 2.6},${y}v${-h}h5.2v${h}z" fill="${c}"/><path d="M${x - 5},${y}h10v-3.500h-10z" fill="#16203a"/>`;
