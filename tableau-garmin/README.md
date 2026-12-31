@@ -20,7 +20,7 @@ Glisse ton doigt sur une courbe : chaque valeur s'affiche. Touche une paire de c
 ## Comment faire
 
 1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur téléphone ou sur ordinateur.
-2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et t'envoie ta page dans un fichier : tu le touches, elle s'ouvre. Avec un compte gratuit, elle arrive d'abord avec tes trois derniers mois, puis avec toute ton année. Tout peut se faire dans l'appli Claude, sans ordinateur.
+2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et t'envoie ta page dans un fichier : tu le touches, elle s'ouvre. Avec un compte gratuit, elle arrive d'abord avec tes trois derniers mois, puis avec toute ton année. Avec un compte Pro ou Max, elle arrive en artefact privé, déjà remplie, et se met à jour toute seule quand tu l'ouvres sur ordinateur. Tout peut se faire dans l'appli Claude, sans ordinateur.
 
 Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
@@ -28,7 +28,7 @@ Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
 - Ce dépôt sert seulement de modèle : Claude le copie, il n'y écrit rien. Il ne contient que des sportifs inventés ; les courses et les marques sont citées pour l'exemple, sans partenariat.
 - Garmin est lu en lecture seule. L'étape 1D du tuto autorise la lecture. Les outils qui modifient ou suppriment restent bloqués, ou te demandent ton accord.
-- Ta page est pour toi seul : un fichier dans ta discussion, ou un artefact privé si tu le demandes. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur. En artefact, seule la police d'écriture vient de Google Fonts.
+- Ta page est pour toi seul : un fichier dans ta discussion, ou un artefact privé. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur. En artefact, seule la police d'écriture vient de Google Fonts.
 - Les pages publiques de ce dossier interdisent au navigateur toute connexion vers l'extérieur.
 - MissingMCP est un service indépendant : c'est lui qui garde ta connexion à Garmin, et Garmin ne l'autorise pas officiellement. Lis ses explications avant de te connecter.
 

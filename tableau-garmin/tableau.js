@@ -9,7 +9,8 @@
    node tableau.js STYLE --base donnees.json      → mise à jour : beaucoup moins d'appels
    node tableau.js STYLE --leger                  → compte gratuit : Claude recopie les réponses. La page sort d'abord avec trois mois, puis avec toute l'année
    node tableau.js STYLE --leger --payant         → la même chose en une seule fois, pour un compte payant
-   node tableau.js STYLE --connectee              → page qui lira Garmin toute seule (abonnement Claude payant)
+   node tableau.js STYLE --connectee              → compte payant : un artefact déjà rempli, qui se met ensuite à jour tout seul sur ordinateur
+   node tableau.js STYLE --fichier                → revient au fichier, sans rien relire
    node tableau.js STYLE --donnees donnees.json   → page à partir d'un donnees.json déjà prêt */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const STYLES = ['trail', 'route', 'velo'], A = process.argv.slice(2), style = A[0], opt = n => { const i = A.indexOf('--' + n); return i < 0 ? null : A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true };
@@ -119,31 +120,31 @@ function fabriquer(d, connectee, encore) {
   // « < » est neutralisé : un nom d'activité ne peut pas ajouter de code à la page
   const json = lignes(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const haut = net(page.slice(0, a)), bas = net(page.slice(b)), donnees = '<script type="application/json" id="donnees">\n' + json + '\n';
-  if (connectee) return ecrire('tableau.html', courte(haut) + donnees + courte(bas));
   // « Tableau de bord.html » : le fichier donné à la personne, complet ; c'est le nom qu'elle voit. artefact.html : la même page, plus courte à relire, si elle veut un artefact
   if (fs.existsSync('artefact.html') && !encore) fs.copyFileSync('artefact.html', 'artefact.precedent.html');
-  ecrire(FICHIER, haut + donnees + bas); ecrire('artefact.html', courte(haut) + donnees + courte(bas));
+  ecrire('artefact.html', courte(haut) + donnees + courte(bas)); if (connectee) return { ou: path.join(process.cwd(), 'artefact.html'), taille: fs.statSync('artefact.html').size };
+  ecrire(FICHIER, haut + donnees + bas);
   let ou = path.join(process.cwd(), FICHIER); try { if (DONNER && fs.statSync(DONNER).isDirectory()) { fs.copyFileSync(FICHIER, path.join(DONNER, FICHIER)); ou = path.join(DONNER, FICHIER) } } catch { } return { ou, pose: !ou.startsWith(process.cwd()), taille: fs.statSync(FICHIER).size };
 }
 
 (async () => {
-  const courses = opt('courses') ? lireCourses(opt('courses')) : null, dossier = process.cwd();
-  if (opt('connectee')) {
-    const d = lireJson(path.join(__dirname, 'source', style, 'exemple.json')); if (courses) d.reglages = { courses, perso: 1 }; fabriquer(d, true);
-    dire(`PAGE PRÊTE : ${dossier}/tableau.html\n\nSuite :\n1. Crée l'artefact privé à partir de ce fichier, titre « ${SPORT.nom} ».\n2. Déclare ce que la page a le droit d'utiliser. Mets le nom exact du connecteur chez la personne à la place de MissingMCP s'il est différent :\n${JSON.stringify({ ui: { claims: 'all' }, db: { rules: ['garmin', 'reglages'].map(p => ({ path: p, read: 'owner', write: 'owner' })) }, mcp: { servers: [{ server: 'MissingMCP', tools: [...Garmin.OUTILS] }] } })}\nSi tu n'as pas d'outil pour déclarer un connecteur, fais plutôt la page remplie : même commande sans --connectee.\n3. Dis à la personne d'ouvrir la page sur ordinateur, de cliquer sur « Mettre mes données » et d'autoriser MissingMCP.`); return;
-  }
+  const courses = opt('courses') ? lireCourses(opt('courses')) : null, dossier = process.cwd(), avant = fs.existsSync('appels.json') ? lireJson('appels.json') : null;
+  const connectee = !opt('fichier') && (opt('connectee') || avant?.connectee) ? 1 : 0; // un artefact qui lira Garmin tout seul. Retenu pour les mises à jour, même si l'option est oubliée
   let encore = false, pose = false; // encore : la page a déjà été donnée pendant ce relevé ; pose : elle est déjà dans le dossier des fichiers à donner
   const finir = d => { // contrôle, puis fabrique la page
     if (courses) d.reglages = { ...(d.reglages || {}), courses }; const { E, M } = verifier(d); if (E.length) stop(`${E.length} erreur(s) dans les données :\n- ${E.slice(0, 12).join('\n- ')}`);
-    ecrire('donnees.json', JSON.stringify(d)); const t = fabriquer(d, false, encore); pose = t.pose; const n = (d.activites || []).filter(a => SPORT.type.test(a[1])).length, absent = M.filter(k => !d.attend?.includes(k));
+    ecrire('donnees.json', JSON.stringify(d)); const t = fabriquer(d, connectee, encore); pose = t.pose; const n = (d.activites || []).filter(a => SPORT.type.test(a[1])).length, absent = M.filter(k => !d.attend?.includes(k));
     dire(`PAGE PRÊTE : "${t.ou}" (${Math.round(t.taille / 1024)} Ko)\n${[[n, 'sortie'], [(d.nuits || []).length, 'nuit'], [(d.reglages?.courses || []).length, 'course']].map(([k, m]) => `${k} ${m}${k > 1 ? 's' : ''}`).join(', ')} à venir.${absent.length ? `\nAbsent chez cette personne, la page l'explique toute seule : ${absent.map(k => NOMS[k] || k).join(', ')}.` : ''}\nStyle : ${style}, « ${SPORT.nom} ». Ce n'est pas celui du message ? Relance la même commande avec le bon : les réponses déjà notées resservent.\n`) };
   const ENVOI = () => `donne ce fichier à la personne, dans la discussion${pose ? '. Il est déjà au bon endroit, avec le bon nom : rien à copier' : ', sans changer son nom'}`, FIN = `C'est fini : ne relis pas la page, ne crée rien d'autre.${opt('base') && fs.existsSync('artefact.html') ? ' Elle a déjà un artefact ? Remplace aussi sa page, avec artefact.html : « diff artefact.precedent.html artefact.html » montre tout ce qui a changé.' : ''}`;
-  if (opt('donnees')) { const d = lireJson(opt('donnees')); delete d.exemple; finir(d); dire(`Suite : ${ENVOI()}. ${FIN}`); return }
+  const droits = JSON.stringify({ ui: { claims: 'all' }, db: { rules: ['garmin', 'reglages'].map(p => ({ path: p, read: 'owner', write: 'owner' })) }, mcp: { servers: [{ server: 'MissingMCP', tools: [...Garmin.OUTILS] }] } });
+  const artefact = () => dire(opt('base') || opt('donnees') ? `Suite : remplace la page de l'artefact de la personne par artefact.html. Le même artefact, pas un autre. « diff artefact.precedent.html artefact.html » montre tout ce qui a changé : relis seulement ça. Ses autorisations restent les mêmes. Termine par : « Ta page est à jour. »`
+    : `Suite, dans l'ordre :\n1. Relis ce fichier en entier, une seule fois : du code lisible et les données de la personne, rien de caché. Puis crée un artefact PRIVÉ à partir de lui, avec l'outil qui prend un chemin, servi comme index.html. Titre : « ${SPORT.nom} ». La personne en a déjà un ? Remplace plutôt sa page.\n2. Déclare ce que la page a le droit d'utiliser. Mets le nom exact du connecteur chez la personne à la place de MissingMCP s'il est différent :\n${droits}\n3. Termine par : « Voici ta page, avec tes chiffres. Tu la retrouves dans tes Artéfacts. Sur ordinateur, elle se met à jour toute seule quand tu l'ouvres : la première fois, autorise MissingMCP. »\nTu n'as pas d'outil pour créer un artefact, ou pour déclarer un connecteur ? Relance la même commande avec --fichier à la place de --connectee : rien à relire, la page sort en fichier.`);
+  if (opt('donnees')) { const d = lireJson(opt('donnees')); delete d.exemple; finir(d); if (connectee) artefact(); else dire(`Suite : ${ENVOI()}. ${FIN}`); return }
 
   // appels.json : où on en est (ce qu'il faut demander, ce qui est déjà lu) ; reponses.json : ce que Claude vient de noter. Un relevé commencé reste valable six heures
-  const REP = 'reponses.json', avant = fs.existsSync('appels.json') ? lireJson('appels.json') : null, frais = avant?.debut <= Date.now() && Date.now() - avant.debut < 216e5 && (avant.style === style || !VELO && avant.style !== 'velo'); // trail et route posent les mêmes questions : changer de style garde les réponses
+  const REP = 'reponses.json', frais = avant?.debut <= Date.now() && Date.now() - avant.debut < 216e5 && (avant.style === style || !VELO && avant.style !== 'velo'); // trail et route posent les mêmes questions : changer de style garde les réponses
   const suite = frais && !(avant.fini && opt('base') && avant.style === style), etat = suite ? avant : { debut: Date.now(), appels: {} }, { appels } = etat, rep = etat.recu ||= {}, neuves = fs.existsSync(REP) && suite ? lireJson(REP) : {}; if (!suite) fs.rmSync(REP, { force: true });
-  for (const n in neuves) if (appels[n]) rep[n] = neuves[n]; const leger = etat.leger = opt('complet') ? 0 : opt('leger') || (Object.keys(rep).length && etat.leger) ? 1 : 0;
+  for (const n in neuves) if (appels[n]) rep[n] = neuves[n]; etat.connectee = connectee; const leger = etat.leger = opt('complet') ? 0 : opt('leger') || (Object.keys(rep).length && etat.leger) ? 1 : 0;
   if (!suite) { // mise à jour, ou même commande un autre jour : on repart de ce que la page sait déjà. La base ne change pas pendant tout le relevé
     let b = typeof opt('base') === 'string' ? lireJson(opt('base')) : null; if (!b && leger && avant && (avant.style === 'velo') === VELO && fs.existsSync('donnees.json')) b = lireJson('donnees.json'); if (b) { ecrire('base.json', JSON.stringify(b)); etat.base = 1 } }
   const base = etat.base ? lireJson('base.json') : null, cle = (o, a) => o + ' ' + JSON.stringify(Object.fromEntries(Object.entries(a).sort())), par = new Map(Object.entries(appels).map(([n, x]) => [cle(x.outil, x.args), n])); let manque = [], faux = [];
@@ -164,7 +165,7 @@ function fabriquer(d, connectee, encore) {
     else { const longs = outils.filter(o => LONG.includes(o)); dire(`\nPuis écris les réponses dans ${dossier}/${REP}, une ligne par appel, seulement les nouvelles :\n- réponse enregistrée dans un fichier : "A1": "/chemin/du/fichier"\n- réponse courte affichée dans la conversation : "A2": { la réponse, telle quelle }\n- « No data », erreur ou outil absent : "A3": null`);
       if (longs.length) dire(`\nSi une de ces réponses s'affiche en entier dans la conversation au lieu d'aller dans un fichier, recopie-la en lignes courtes :\n${formes(longs)}`); dire('\nEt relance la même commande.') } };
 
-  encore = !!etat.page; const deuxFois = leger && !opt('payant'); let d = await passe(deuxFois ? 1 : 2);
+  encore = !!etat.page; const deuxFois = leger && !opt('payant') && !connectee; let d = await passe(deuxFois ? 1 : 2);
   const rappel = () => dire(`Style de la page : ${style}, « ${SPORT.nom} ». Ce n'est pas celui du message ? Relance avec le bon avant de lire Garmin.\n`);
   if (manque.length) { if (!Object.keys(rep).length) rappel(); demander(); return }
   if (!deuxFois) delete d.attend; // compte payant : tout est lu en une fois
@@ -176,5 +177,6 @@ function fabriquer(d, connectee, encore) {
       else { dire(`1. Tout de suite, ${ENVOI()}. Dis-lui : « Voici déjà ta page, avec tes trois derniers mois. J'y ajoute maintenant toute ton année. »\n2. Puis continue dans la même réponse, sans attendre la personne.\n`); demander() }
       return } }
   finir(d); etat.fini = 1; ranger();
-  dire(`Maintenant, ${ENVOI()}. Termine par : « ${etat.page ? 'Voici ta page complète, avec toute ton année' : 'Ouvre le fichier : c\'est ta page'}. Pour la mettre à jour demain, écris-moi ici : mets à jour mon tableau. » ${FIN}\nMise à jour, plus tard : node "${__filename}" ${style} --base donnees.json${leger ? ' --leger' : ''}`);
+  if (connectee) artefact(); else dire(`Maintenant, ${ENVOI()}. Termine par : « ${etat.page ? 'Voici ta page complète, avec toute ton année' : 'Ouvre le fichier : c\'est ta page'}. Pour la mettre à jour demain, écris-moi ici : mets à jour mon tableau. » ${FIN}`);
+  dire(`Mise à jour, plus tard : node "${__filename}" ${style} --base donnees.json${leger ? ' --leger' : ''}${connectee ? ' --connectee' : ''}`);
 })().catch(e => stop(e?.message || String(e)));
