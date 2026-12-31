@@ -15,6 +15,8 @@ En lignes d'or : tes prochaines courses.
 
 Sept écrans : forme du jour, sommeil, ta sortie rejouée kilomètre par kilomètre, performance, entraînement, saison, année. Sur ordinateur et sur téléphone.
 
+Glisse ton doigt sur une courbe : chaque valeur s'affiche. Touche une paire de chaussures : tu vois son compteur.
+
 ## Comment faire
 
 1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur téléphone ou sur ordinateur.
