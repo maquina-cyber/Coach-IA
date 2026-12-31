@@ -20,7 +20,7 @@ Glisse ton doigt sur une courbe : chaque valeur s'affiche. Touche une paire de c
 ## Comment faire
 
 1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur téléphone ou sur ordinateur.
-2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et t'envoie ta page dans un fichier : tu le touches, elle s'ouvre. Tout peut se faire dans l'appli Claude, sans ordinateur.
+2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et t'envoie ta page dans un fichier : tu le touches, elle s'ouvre. Avec un compte gratuit, elle arrive d'abord avec tes trois derniers mois, puis avec toute ton année. Tout peut se faire dans l'appli Claude, sans ordinateur.
 
 Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
