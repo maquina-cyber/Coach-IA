@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, petit = innerWidth < 700;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const nf = (n, d = 0) => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const nf = (n, d = 0) => (+n + (n > 0 ? 1e-9 : 0)).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 const dur = m => { m = Math.round(m); const h = Math.floor(m / 60); return h ? `${h}\u00a0h\u00a0${String(m % 60).padStart(2, '0')}` : `${m}\u00a0min` };
 const allure = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
 const chrono = s => { s = Math.round(s); const h = Math.floor(s / 3600); return h ? `${h}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : allure(s) };
@@ -23,7 +23,7 @@ const VITE = SPORT.rythme === 'vitesse', rythme = v => VITE ? nf(v * 3.6, 1) : a
 // ---------- 1. ce qu'on calcule à partir des données ----------
 let D, R, X, sortie;
 // compte gratuit : la page sort d'abord avec trois mois. D.attend : ce que Claude n'a pas encore lu ; D.depuis : le premier jour connu ; D.an : les totaux de l'année
-const attend = k => !!D?.attend?.includes(k), bientot = t => `<p class="info">${t} : écris « Complète mon tableau » à Claude.</p>`;
+const attend = k => !!D?.attend?.includes(k), bientot = t => `<p class="info">${t} : <button class="ajout" data-suite>ajoute ton année</button></p>`;
 // données d'exemple : toutes les dates avancent jusqu'à aujourd'hui, la démonstration a toujours l'air du jour
 const avancer = (o, n) => Array.isArray(o) ? o.map(v => avancer(v, n)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [/^\d{4}-\d\d(-\d\d)?$/.test(k) ? avancer(k, n) : k, avancer(v, n)])) : typeof o === 'string' && /^\d{4}-\d\d-\d\d/.test(o) ? Garmin.iso(plus(jour(o), n)) + o.slice(10) : o;
 // sauf l'année passée, qui reste au bon endroit du calendrier : l'UTMB est toujours fin août. Une fois passée, une date revient 52 semaines plus tard, le même jour de la semaine
@@ -199,7 +199,7 @@ const CARTES = {
     // le relevé léger de Garmin range l'escalade, le yoga ou le rameur avec la musculation : on le dit, le détail est dans les quatre semaines
     const melange = an && !D.sports && D.groupes?.fitness_equipment ? X.recents.filter(s => EN_SALLE.includes(s.nom)).map(s => min1(s.nom)) : [];
     return carte('Mes\u00a0sports', `<div class="seg" role="group" aria-label="Période affichée"><button data-p="an" aria-pressed="${an}">12 mois</button><button data-p="mois" aria-pressed="${!an}">4 semaines</button></div>`, L.length ? `${!an || X.complet ? `${gros(Math.round(som(L, s => s.h)), 'h')}<p class="info">${nf(n)} séance${n > 1 ? 's' : ''} en ${an ? '12 mois' : '4 semaines'}.</p>` : ''}<div class="sports">${L.map(s => `<div data-t="${esc(`${s.nom} : ${h(s.h)}, ${nf(s.n)} séance${s.n > 1 ? 's' : ''}`)}"><span>${esc(s.nom)}</span><i><u style="width:${Math.max(1.5, s.h / mx * 100)}%;--c:${s.moi ? 'var(--or)' : 'rgba(255,255,255,.66)'}"></u></i><b>${h(s.h)}</b></div>`).join('')}</div>${melange.length ? `<p class="pied">« Muscu et salle » comprend aussi : ${esc(melange.join(', '))}. Le détail est dans « 4 semaines ».</p>` : an && !X.complet ? '<p class="pied">Tes autres sports arrivent à la prochaine mise à jour.</p>' : ''}` : an && X.trois ? bientot('Pour voir tes sports sur 12 mois') : vide(an ? 'Aucune activité sur 12 mois.' : 'Aucune activité sur 4 semaines.')) },
-  mois() { if (attend('annee')) return carte('Mois par mois', '', bientot('Tes trois derniers mois sont là. Pour ajouter toute ton année')); const M = X.mois, k = mesure0(), mx = M.reduce((a, m) => m[k] > a[k] ? m : a);
+  mois() { if (attend('annee')) return carte('Mois par mois', '', '<p class="info">Tes trois derniers mois sont là.</p><p class="rang"><button class="oui" data-suite>Ajouter mon année</button></p>'); const M = X.mois, k = mesure0(), mx = M.reduce((a, m) => m[k] > a[k] ? m : a);
     return carte('Mois par mois', `<div class="seg" role="group" aria-label="Mesure affichée">${SPORT.mesures.map(([m, t]) => `<button data-m="${m}" aria-pressed="${(mode ?? k) === m}">${t}</button>`).join('')}</div>`, `${g('mois', 'min-height:150px')}<p class="pied">Mon plus gros mois : <b>${MO[mx.d.getMonth()]}</b>, ${nf(mx.km)} km et ${X.haut ? `${nf(mx.dp)} m` : `${nf(mx.h)} h`}.</p>`) },
   journees() { const gr = R.grandes || X.sommets.map(s => [(surnom(s.top[2]) || 'Sortie') + (banal(s.top[2]) ? `, ${brefJ(jour(s.top[0]))}` : ''), `${nf(s.top[4])} km, ${nf(s.top[5])} m, ${dur(s.top[3] / 60)}`]);
     return carte('Mes grandes journées', attend('annee') ? puce('3 derniers mois') : '', `<ul class="liste" style="margin-block:auto">${gr.map(([a, b]) => `<li style="grid-template-columns:minmax(0,1fr)"><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`) }
