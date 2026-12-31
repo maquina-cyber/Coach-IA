@@ -7,7 +7,7 @@
    node tableau.js STYLE                          → liste les appels à faire, ou fabrique la page quand tout est là
    node tableau.js STYLE --courses courses.json   → avec les prochaines courses
    node tableau.js STYLE --base donnees.json      → mise à jour : beaucoup moins d'appels
-   node tableau.js STYLE --leger                  → compte gratuit : Claude recopie les réponses. La page sort d'abord avec trois mois, puis avec toute l'année
+   node tableau.js STYLE --leger                  → compte gratuit : Claude recopie les réponses. La page sort d'abord avec trois mois ; la personne dit oui, et elle ressort avec toute l'année
    node tableau.js STYLE --leger --payant         → la même chose en une seule fois, pour un compte payant
    node tableau.js STYLE --connectee              → compte payant : un artefact déjà rempli, qui se met ensuite à jour tout seul sur ordinateur
    node tableau.js STYLE --fichier                → revient au fichier, sans rien relire
@@ -173,8 +173,9 @@ function fabriquer(d, connectee, encore) {
     else if (etat.page === style) { if (courses) d2.reglages = { ...(d2.reglages || {}), courses }; if (!verifier(d2).E.length) ecrire('donnees.json', JSON.stringify(d2)); demander(); return } // la première page est déjà donnée : on la complète
     else if (manque.length < 4) { rappel(); demander(); return } // presque tout est déjà lu (changement de style) : une seule page suffit
     else { const plus = pointe(); finir(d); etat.page = style; ranger();
-      if (plus) dire(`Maintenant, ${ENVOI()}. Puis arrête-toi là : en semaine, à cette heure-ci, la limite du compte gratuit peut tomber plus vite. Termine par : « Ouvre le fichier : c'est ta page, avec tes trois derniers mois. Pour y ajouter toute ton année, écris-moi ici après ${plus} : complète mon tableau. »`);
-      else { dire(`1. Tout de suite, ${ENVOI()}. Dis-lui : « Voici déjà ta page, avec tes trois derniers mois. J'y ajoute maintenant toute ton année. »\n2. Puis continue dans la même réponse, sans attendre la personne.\n`); demander() }
+      // la suite attend un « oui » : une question avec des boutons se voit mieux qu'une phrase, et la réponse suivante repart avec toute sa place
+      const [question, choix] = plus ? [`J'ajoute toute ton année maintenant ? En semaine, avant ${plus}, la limite du compte gratuit peut tomber plus vite.`, `« Plus tard, après ${plus} », « Oui, maintenant »`] : ['J\'ajoute toute ton année ? Compte 2 minutes.', '« Oui, complète mon tableau », « Plus tard »'];
+      dire(`1. Tout de suite, ${ENVOI()}. Dis-lui seulement : « Voici ta page, avec tes trois derniers mois. »\n2. Puis pose-lui cette question avec ton outil de questions à choix, pour qu'elle ait des boutons à toucher : « ${question} » Choix : ${choix}.\n   Tu n'as pas cet outil ? Termine par cette ligne, seule et en gras : « **Pour ajouter toute ton année${plus ? `, après ${plus}` : ''}, réponds : Complète mon tableau** »\n3. Elle dit oui, tout de suite ou plus tard ? Relance la même commande : le programme donne la suite. Sinon, arrête-toi là.`);
       return } }
   finir(d); etat.fini = 1; ranger();
   if (connectee) artefact(); else dire(`Maintenant, ${ENVOI()}. Termine par : « ${etat.page ? 'Voici ta page complète, avec toute ton année' : 'Ouvre le fichier : c\'est ta page'}. Pour la mettre à jour demain, écris-moi ici : mets à jour mon tableau. » ${FIN}`);

@@ -39,15 +39,15 @@ node "$OUTIL" STYLE --connectee --courses courses.json   # payant : un artefact 
 
 1. Le programme affiche les appels à faire, A1, A2… Fais-les **tous dans la même réponse**, avec exactement ces arguments.
 2. En **une seule commande** : écris les réponses dans `reponses.json`, sous la forme demandée, et relance le programme. Mets seulement les nouvelles.
-3. Il affiche `PAGE PRÊTE` ? Fais ce qu'il dit, dans l'ordre. Gratuit : envoie `Tableau de bord.html` à la personne, dans la discussion, avec ce nom exact, puis continue ou arrête-toi là. Payant : crée l'artefact privé et déclare ce qu'il a le droit d'utiliser.
+3. Il affiche `PAGE PRÊTE` ? Fais ce qu'il dit, dans l'ordre. Gratuit : envoie `Tableau de bord.html` à la personne, dans la discussion, avec ce nom exact, puis pose la question affichée, avec des boutons si tu le peux. Payant : crée l'artefact privé et déclare ce qu'il a le droit d'utiliser.
 
-Compte gratuit : la page sort en deux fois. D'abord avec trois mois, pour que la personne l'ait vite. Puis avec toute l'année. Compte payant : une seule fois, sur téléphone comme sur ordinateur.
+Compte gratuit : la page sort en deux fois. D'abord avec trois mois, pour que la personne l'ait vite. Puis, dès qu'elle dit oui, avec toute l'année. Compte payant : une seule fois, sur téléphone comme sur ordinateur.
 
 Les outils MissingMCP acceptent le paramètre `_save_result_to_file` ? Enlève `--leger` et mets ce paramètre à `true` à chaque appel : tu donnes le chemin du fichier, sans rien recopier. Compte payant, et ils ne l'acceptent pas ? Ajoute `--leger`.
 
 ## Compléter
 
-La personne écrit « Complète mon tableau », ou « Continue » après une limite ? Retourne dans `~/tableau` et relance **la même commande** qu'à l'étape 2, sans rien effacer. Le programme sait ce qui est déjà lu et demande le reste. Le dossier n'existe plus ? Refais tout depuis l'étape 1.
+La personne dit oui, écrit « Complète mon tableau », ou « Continue » après une limite ? Retourne dans `~/tableau` et relance **la même commande** qu'à l'étape 2, sans rien effacer. Le programme sait ce qui est déjà lu et demande le reste. Le dossier n'existe plus ? Refais tout depuis l'étape 1.
 
 ## Mise à jour
 
