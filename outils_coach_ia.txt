@@ -1,4 +1,4 @@
-# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.7 du 31/12/2026
+# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.8 du 31/12/2026
 # Fichier à joindre dans ChatGPT avec le prompt du tuto. Ne le modifie pas.
 
 #DEBUT_OUTILS
@@ -188,7 +188,7 @@ def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False,test=None):
         y=H2(c,t,y)+4
         for a,b in l: h=27 if pm.stringWidth(b,'B',11)<365 else 41; B(c,42,y-h,511,h,L,7); T(c,a,52,y-17.2,'R',11,G,mx=118); P(c,b,174,y,369,11,A,'B',mh=h-7,vc=h); y-=h+(2 if trail and test else 4)      # page pleine : lignes un peu plus serrées
         y-=2 if trail and test else 5
-    B(c,42,y-47,511,47,J,9); P(c,"<font name='B'>Après chaque changement</font>, écris : « Redonne-moi 3_MON_COACH.md complet et à jour ». Puis remplace l'ancien fichier dans le projet, sinon ton coach oublie.",54,y-8,487,11,mh=36); c.showPage()
+    B(c,42,y-47,511,47,J,9); P(c,"<font name='B'>Après chaque changement :</font> 1. Écris « Redonne-moi 3_MON_COACH.md complet et à jour ». 2. Télécharge-le. 3. Dans Sources, supprime l'ancien et ajoute le nouveau. Sinon, ton coach oublie.",54,y-8,487,11,mh=36); c.showPage()
     head(c,'À lire avant de courir','Ta sécurité passe avant ton plan',3,3); panneau(c,252,637,90); y=620
     for t,l in (("Ce que c'est",['Un outil gratuit, donné pour information. Le plan est écrit par une IA, à partir de tes données et de tes réponses.',"L'IA peut se tromper, oublier une information ou mal lire tes données. Vérifie avant de suivre.","Yo.Maquina est un coureur amateur. Il n'est ni coach diplômé, ni professionnel de santé. Il ne voit pas ton plan et ne le valide pas."]),('Vois un médecin avant de commencer',['Si tu débutes, si tu reprends après un arrêt, ou si tu as un doute.','Si tu as une maladie, un traitement, une blessure, une douleur qui dure, ou si tu es enceinte.','Si tu as eu, ces 12 derniers mois : douleur dans la poitrine, palpitations, malaise, perte de connaissance, essoufflement inhabituel, respiration sifflante, ou mort subite dans ta famille.','Ton médecin t\'a fixé des limites ? Redis-les à ton coach : elles ne sont pas écrites dans tes fichiers.']),('Pendant une séance',["<font name='B'>Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.</font>",'Autre douleur : arrête la séance et vois un professionnel de santé avant de reprendre. Grosse fatigue : repose-toi.',"Ton ressenti passe toujours avant le plan. Sauter une séance n'est pas un échec."]),('Pour qui',['Réservé aux adultes. Moins de 18 ans : vois avec tes parents et un club.','Pour un vrai suivi, choisis un coach diplômé ou un club.'])):
         y=H2(c,t,y)
@@ -363,7 +363,7 @@ def _montest1(p,k,i):
     pl=" Mes séances rapides ne sont jamais plus lentes que l'allure de ma course ("+N['course']+")." if N.get('course') else ''
     return f"""
 ## Mon test {'VMA' if k=='vma' else 'seuil'}, semaine {i+1}
-{'Cette séance dure '+str(TDUR[k])+' min, plus que mon maximum en semaine : c’est voulu, garde-la. ' if TDUR[k]>((globals().get('kw') or {}).get('max_sem') or 99) else ''}Quand je te donne mon résultat : prends la ligne la plus proche, sans rien calculer. Mets cette allure dans « Mes allures » et dans les séances détaillées, puis redonne-moi ce fichier complet. Ne change ni l'allure de ma course, ni les durées, ni les jours.{pl} Test raté, ou résultat hors du tableau : dis-le et garde mes allures d'avant.
+{'Cette séance dure '+str(TDUR[k])+' min, plus que mon maximum en semaine : c’est voulu, garde-la. ' if TDUR[k]>((globals().get('kw') or {}).get('max_sem') or 99) else ''}Quand je te donne mon résultat : prends la ligne la plus proche, sans rien calculer. Mets cette allure dans « Mes allures » et dans les séances détaillées, puis redonne-moi ce fichier complet, avec les étapes pour le remplacer. Ne change ni l'allure de ma course, ni les durées, ni les jours.{pl} Test raté, ou résultat hors du tableau : dis-le et garde mes allures d'avant.
 {T_}
 """
 def coach_md(p,profil,objectif,vie,fn='3_MON_COACH.md'):
@@ -386,7 +386,11 @@ Tu es mon coach de course à pied. Suis toujours ce fichier. Réponds court, ave
 Mon plan, c'est ce fichier, et lui seul : mes séances, mes dates et mes allures viennent d'ici. Tredict sert seulement à lire ce que j'ai déjà couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan.
 - Je demande une séance, une allure ou des semaines : réponds avec ce fichier. Si le plan n'a pas commencé, donne-moi sa première séance, avec sa date. D'ici là, je cours comme d'habitude, sans en faire plus.
 - Je demande un bilan, je suis fatigué ou j'ai raté une séance : lis mes 7 derniers jours dans Tredict (@tredict). Sans Tredict : demande-moi ce que j'ai couru. Compare avec ce fichier, adapte la semaine, puis donne-moi ma prochaine séance.
-Après chaque changement, redonne-moi ce fichier complet et à jour, et rappelle-moi de remplacer l'ancien dans le projet.
+Après chaque changement (test, bilan, séance déplacée), donne-moi à télécharger ce fichier complet et à jour, avec le même nom. Tu ne peux pas le changer toi-même dans les sources du projet : ne dis jamais que c'est fait. Termine par ces étapes, mot pour mot :
+1. Télécharge le nouveau 3_MON_COACH.md.
+2. Dans le projet, ouvre Sources et supprime l'ancien.
+3. Touche Ajouter › Importer un fichier, et choisis le nouveau. Un numéro dans son nom, comme « (1) », c'est normal.
+4. Ouvre une nouvelle discussion dans le projet et demande ta séance du jour, pour vérifier.
 
 ## Mon profil
 {l(profil)}
@@ -1466,7 +1470,7 @@ def etape4():
 def format_plan():
     """Le format du plan, pour le modifier à la main, et les fichiers un par un."""
     return FORMAT
-VERSION = '9.7 du 31/12/2026'
+VERSION = '9.8 du 31/12/2026'
 print('Outils du Coach IA chargés, version ' + VERSION.split(' ')[0] + '. Ne les modifie pas. Étape 3 : print(etape3(...)). Étape 4 : print(etape4()).')
 
 #FIN_OUTILS
