@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dTv4ioAU+UOZusQHsKPa9TdxHJOJ7ojI8WJ87yyPD9I='; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qSIE2Iqtgi83ee8kJ4FrOAIEOCSP0k4N8WZX52FNQaU='; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>Ton plan de course · Coach IA de Yo.Maquina</title><link rel="icon" href="robot.png">
 <style>
 @font-face{font-family:Inter;font-weight:400;src:url(polices/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(polices/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:900;src:url(polices/inter-latin-900-normal.woff2)}
@@ -99,7 +99,7 @@ const SUR = {
   terrain: v => { const s = sansAccent(v), L = [/plat/.test(s) && 'plat', /cote|vallon/.test(s) && 'cotes', /montagne/.test(s) && 'montagne', /tapis/.test(s) && 'tapis'].filter(Boolean); return L.length ? L.join(',') : null; },
   nom: v => nomPropre(v) || null,
   finir: v => /^(oui|1|true|a|3a)$/.test(sansAccent(v)) ? 'oui' : null,
-  test: v => ['vma', 'seuil'].includes(sansAccent(v)) ? sansAccent(v) : null,
+  test: v => ['vma', 'seuil'].filter(x => sansAccent(v).split(/[^a-z]+/).includes(x)).join(',') || null,
   seuil: v => { const m = String(v).match(/^(\d{1,2})\s*[-:'’.]\s*(\d{1,2})$/); return m && +m[2] < 60 && +m[1] * 60 + +m[2] >= 150 && +m[1] * 60 + +m[2] <= 720 ? m[1] + '-' + m[2].padStart(2, '0') : null; },
   km_semaines: v => { const l = v.split(/[,;]/).map(x => nu(x)); return l.length === 12 && l.every(x => x != null && x >= 0 && x <= 1000) ? l.join(',') : null; },
   allure: v => { const m = v.match(/^(\d{1,2})\s*(?:min|mn|m|[-:'’.])\s*(\d{2})\s*(?:s|"|'')?(?:\s*\/?\s*km)?$/i); return m && +m[1] < 30 && +m[2] < 60 ? m[1] + '-' + m[2] : null; }
@@ -292,7 +292,7 @@ function lignes() {
   if (c) { const S = lisRefs(R.refs || ''), k = o in KMO ? S.find(x => R.ref === x.km + ',' + x.d) : o === 'trail' ? null : S.find(x => R.plus_longue === x.km + ',' + x.dp); L.push(['Courses de référence', S.map(nomRef).join(' ; ') || 'aucune', 'refs']); if (S.length > 1 && k) L.push(['Celle qui sert à ton plan', (k.nm || String(k.km).replace('.', ',') + ' km') + (o in KMO ? S.some(x => x.d && x.dp <= 10 * x.km && Math.abs(Math.log(x.km / KMO[o])) < Math.abs(Math.log(k.km / KMO[o]))) ? ', ton meilleur niveau récent' : ', la plus proche de ton objectif' : ', la plus dure')]); }
   if (c) { const S = prens(R.prep); L.push([S.length > 1 ? 'Courses prévues avant' : 'Course prévue avant', S.map(ditPrep).join(' ; ') || 'aucune', 'prep']); }
   L.push(['Tes jours', P7 + ' ; ' + R.nb + ' séance' + (R.nb > 1 ? 's' : '') + ' par semaine', 'jours'], ['Ton temps maximum', joli(R.max_sem) + ' en semaine, ' + joli(R.max_long) + ' pour la sortie longue' + (R.jour_long ? ' du ' + CH.jour_long[2][R.jour_long].toLowerCase() : ''), 'temps'], ['Tes terrains', terrains(R.terrain), 'terrain'], ['Début de ton plan', 'lundi ' + jma(P ? P.debut : R.debut || lundis()[0]), lundis(c && R.course).length > 1 ? 'quand' : null]);
-  if (o !== 'debut') L.push(['VMA, seuil, test', [R.vma ? 'VMA ' + String(R.vma).replace('.', ',') + ' km/h' : '', R.seuil ? 'seuil ' + R.seuil.replace('-', ':') + ' par km' : '', R.test ? 'test ' + (R.test === 'vma' ? 'VMA' : 'seuil') + ' demandé' : ''].filter(Boolean).join(', ') || 'rien de donné', 'niveau']);
+  if (o !== 'debut') L.push(['VMA, seuil, test', [R.vma ? 'VMA ' + String(R.vma).replace('.', ',') + ' km/h' : '', R.seuil ? 'seuil ' + R.seuil.replace('-', ':') + ' par km' : '', R.test ? (R.test.includes(',') ? 'tests VMA et seuil demandés' : 'test ' + (R.test === 'vma' ? 'VMA' : 'seuil') + ' demandé') : ''].filter(Boolean).join(', ') || 'rien de donné', 'niveau']);
   if (R.longue != null) L.push(['En ce moment', R.longue ? joli(R.semaine) + ' par semaine, plus longue sortie ' + joli(R.longue) : 'tu ne cours pas', 'avant']);
   return L;
 }
@@ -384,6 +384,14 @@ async function montre(m) {
 }
 // ---------- le questionnaire : toutes les questions sont ici, une par écran. ChatGPT n'apporte que les chiffres de Tredict.
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = fr(x); return e; };
+const CONSEIL = {      // quel test conseiller, et pourquoi
+  forme: [['vma'], 'Pour garder la forme, le plus court suffit : le test VMA.'],
+  '5km': [['vma'], 'Un 5 km se court tout près de ta VMA.'],
+  '10km': [['vma'], 'Un 10 km se court entre ton seuil et ta VMA. Le test VMA donne aussi une idée de ton seuil.'],
+  semi: [['seuil'], 'Un semi se court près de ton seuil.'],
+  marathon: [['seuil'], 'Un marathon se court un peu en dessous de ton seuil, loin de ta VMA.'],
+  trail: [['seuil'], 'Sur une course longue, tu cours loin de ta VMA : le seuil compte plus.']
+};
 const QUOI = {
   vma: [['C\'est quoi', 'Ta vitesse maximale aérobie : la vitesse où ton corps utilise le plus d\'oxygène possible. Tu la tiens environ 6 minutes, pas plus.'], ['À quoi ça sert', 'À régler l\'allure de tes séances rapides : assez vite pour progresser, sans te cramer.'], ['Comment la trouver', 'Un test de 6 minutes à fond, sur du plat. Tes mètres divisés par 100 donnent ta VMA. Exemple : 1 400 m, c\'est 14 km/h.'], ['Attention', 'La VO2max de ta montre n\'est pas ta VMA. Ne la recopie pas ici.']],
   seuil: [['C\'est quoi', 'L\'allure la plus rapide que tu peux tenir environ 1 heure. En dessous, l\'effort reste stable. Au-dessus, la fatigue monte vite.'], ['À quoi ça sert', 'À tenir longtemps une bonne allure. C\'est très utile du 10 km à l\'ultra.'], ['Comment le trouver', 'Un test de 30 minutes à fond, sur du plat : ton allure moyenne, c\'est ton seuil. Exemple : 6 km en 30 min, c\'est 5:00 par km.'], ['Attention', 'Certaines montres l\'affichent, mais elles se trompent souvent. En cas de doute, laisse vide.']]
@@ -480,13 +488,17 @@ function ecran() {
       B.append(z, faute); bouton('Continuer', () => { if (!T.size) return non('Touche au moins un terrain.'); r.terrain = Object.keys(CH.terrain[2]).filter(v => T.has(v)).join(','); suite(); });
     },
     niveau() {
-      const court5 = ['5km', '10km'].includes(r.objectif); titre('Tu connais ta VMA ou ton seuil ?', 'C\'est facultatif. Ces chiffres règlent l\'allure de tes séances. Sans eux, ton plan marche quand même.');
+      const [CO, POURQUOI] = CONSEIL[r.objectif] || CONSEIL.trail; titre('Tu connais ta VMA ou ton seuil ?', 'Ces chiffres règlent l\'allure de tes séances. Tu ne les connais pas ? N\'invente rien : laisse les cases vides et ajoute un test à ton plan, juste en dessous.');
       const quoi = (k, nom) => { const d = el('div', 'panneau'), b = el('button', 'mod', nom); d.hidden = true; d.id = 'x' + k; b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', d.id); b.onclick = () => { d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden)); }; explique(d, k); B.append(b, d); };
       sous('Ta VMA'); const [v] = ligne(champ('number', 'km/h', r.vma, 25, 'VMA')); v.step = '0.1'; quoi('vma', 'C\'est quoi la VMA ?');
       const [sm, ss] = (r.seuil || '-').split('-'); sous('Ton allure au seuil'); const [m, s] = ligne(champ('number', 'min', sm, 12, 'Allure au seuil, minutes'), champ('number', 's par km', ss, 59, 'Allure au seuil, secondes')); quoi('seuil', 'C\'est quoi le seuil ?');
-      let te = Z.doux ? null : r.test || null; if (!Z.doux) { sous('Ajouter un test à ton plan ?'); const z = el('div', 'gros'), O = [[null, 'Non, pas de test'], ['vma', 'Test VMA', '6 min à fond' + (court5 ? '. Conseillé pour ton objectif' : '')], ['seuil', 'Test seuil', '30 min à fond' + (court5 ? '' : '. Conseillé pour ton objectif')]], L = O.map(([val, nom, pl]) => { const b = el('button', 'cx' + (te === val ? ' on' : ''), nom); b.type = 'button'; if (pl) b.append(el('small', '', pl)); b.setAttribute('aria-pressed', String(te === val)); b.onclick = () => { te = val; L.forEach((y, i) => { y.classList.toggle('on', O[i][0] === te); y.setAttribute('aria-pressed', String(O[i][0] === te)); }); }; return b; }); z.append(...L); B.append(z, el('p', 'aide', 'Il remplace une séance dure, en début de plan. Seulement si tu cours déjà régulièrement et que tu es en forme. Pas de test si un médecin t\'a donné des limites.')); }
-      B.append(faute); bouton('Continuer', () => { const x = nu(v.value), se = (+m.value || 0) * 60 + (+s.value || 0); if (v.value !== '' && !(x >= 6 && x <= 25)) return non('Une VMA est entre 6 et 25 km/h. Vérifie, ou laisse vide.'); if ((m.value !== '' || s.value !== '') && !(+s.value < 60 && se >= 150 && se <= 720)) return non('Vérifie ton allure au seuil, par exemple 5 min 10 s par km. Ou laisse vide.'); if (x && se && se < 3600 / x * 1.02) return non('Ton seuil doit être plus lent que ta VMA. Vérifie ces deux chiffres.'); if (x) r.vma = Math.round(10 * x) / 10; else delete r.vma; if (se) r.seuil = Math.floor(se / 60) + '-' + String(se % 60).padStart(2, '0'); else delete r.seuil; if (te) r.test = te; else delete r.test; suite(); });
-      bouton('Je ne sais pas, je passe', () => { for (const k of ['vma', 'seuil', 'test']) delete r[k]; suite(); }, true);
+      const te = new Set(Z.doux || !r.test ? [] : r.test.split(',')); if (!Z.doux) {
+        sous('Ajouter un test à ton plan ?'); const z = el('div', 'gros'), O = [['vma', 'Test VMA', '6 min à fond'], ['seuil', 'Test seuil', '30 min à fond'], [null, 'Non, pas de test', '']];
+        const L = O.map(([val, nom, pl]) => { const b = el('button', 'cx', nom); b.type = 'button'; if (pl) b.append(el('small', '', pl + (CO.includes(val) ? '. Conseillé pour ton objectif' : ''))); b.onclick = () => { if (!val) te.clear(); else if (!te.delete(val)) te.add(val); peint(); }; return b; }), peint = () => L.forEach((b, i) => { const on = O[i][0] ? te.has(O[i][0]) : !te.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        peint(); z.append(...L); z.style.marginTop = '12px'; B.append(el('p', 'aide', POURQUOI + ' Tu peux cocher les deux : si un seul a sa place dans ton plan, je te le dirai.'), z, el('p', 'aide', 'Un test remplace une séance dure, en début de plan. Jamais deux la même semaine. Seulement si tu cours déjà régulièrement et que tu es en forme. Pas de test si un médecin t\'a donné des limites.'));
+      }
+      B.append(faute); bouton('Continuer', () => { const x = nu(v.value), se = (+m.value || 0) * 60 + (+s.value || 0); if (v.value !== '' && !(x >= 6 && x <= 25)) return non('Une VMA est entre 6 et 25 km/h. Vérifie, ou laisse vide.'); if ((m.value !== '' || s.value !== '') && !(+s.value < 60 && se >= 150 && se <= 720)) return non('Vérifie ton allure au seuil, par exemple 5 min 10 s par km. Ou laisse vide.'); if (x && se && se < 3600 / x * 1.02) return non('Ton seuil doit être plus lent que ta VMA. Vérifie ces deux chiffres.'); if (x) r.vma = Math.round(10 * x) / 10; else delete r.vma; if (se) r.seuil = Math.floor(se / 60) + '-' + String(se % 60).padStart(2, '0'); else delete r.seuil; if (te.size) r.test = ['vma', 'seuil'].filter(x => te.has(x)).join(','); else delete r.test; suite(); });
+      bouton('Passer cette question', () => { for (const k of ['vma', 'seuil', 'test']) delete r[k]; suite(); }, true);
     },
     quand() {
       const c = !['forme', 'debut'].includes(r.objectif) && r.course, L = lundis(c), S = d => Math.floor((new Date(c) - new Date(d)) / 6048e5) + 1, a = AUJ(); titre('Tu commences quand ?', 'Ton plan commence un lundi.' + (c ? ' Plus tôt tu commences, plus tu as de semaines avant ta course.' : ''));
@@ -523,7 +535,7 @@ function va() {
   const m = Object.keys(CH).filter(k => k in D); if (m.length ? m.length === 1 && m[0] === 'refs' : Q.length) { reprends('refs'); const f = $('qz').querySelector('[role=alert]'); if (f && D.refs) f.textContent = fr(D.refs); return; }      // la vraie question, avec le nom et l'année
   if (m.length) return complete(m, D);
   dit('Je prépare le calcul… La première fois, compte quelques secondes de chargement.');
-  if (!w) { w = new Worker('calcul.js?v=4d353499', {type: 'module'}); w.onmessage = e => montre(e.data); w.onerror = () => montre({erreur: 'le calcul n\'a pas pu démarrer dans ce navigateur'}); }
+  if (!w) { w = new Worker('calcul.js?v=ae875fde', {type: 'module'}); w.onmessage = e => montre(e.data); w.onerror = () => montre({erreur: 'le calcul n\'a pas pu démarrer dans ce navigateur'}); }
   w.postMessage({reponses: {...r, refs_l: lisRefs(r.refs || '').map(x => [x.km, x.dp, x.d, x.an]), refs_txt: lisRefs(r.refs || '').map(x => nomRef({...x, nm: x.nm && '« ' + x.nm + ' »'})).join(' ; ').replace(/[\u00a0\u202f]/g, ' ')}, auj: jour()});
 }
 $('cons').onclick = async e => { try { await navigator.clipboard.writeText($('ct').textContent); e.target.textContent = 'Copié ✔ Colle-la dans ton projet'; } catch (x) { $('ct').parentElement.open = true; getSelection().selectAllChildren($('ct')); e.target.textContent = 'Texte sélectionné, copie-le'; } };

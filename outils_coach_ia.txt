@@ -1,4 +1,4 @@
-# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.4 du 31/12/2026
+# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.5 du 31/12/2026
 # Fichier à joindre dans ChatGPT avec le prompt du tuto. Ne le modifie pas.
 
 #DEBUT_OUTILS
@@ -183,7 +183,7 @@ def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False,test=None):
         y-=h+9
     P(c,"Le nom des menus peut changer un peu. <font name='B'>Page suivante : les phrases à copier.</font> Pas de montre ? Enlève « @tredict » des phrases.",42,y+1,511,9.5,G); avert(c); c.showPage()
     head(c,'Quoi écrire à ton coach','Copie la phrase, remplace ce qui est entre crochets',2,3); y=728
-    X=[('Chaque semaine',[('Ma séance','Quelle est ma séance du jour dans 3_MON_COACH.md ?'),('Mon bilan','@tredict Fais le bilan de ma semaine et adapte la suite.')]+([('Mon test',"J'ai fait mon test : ["+('1 450 m en 6 min' if test[0]=='vma' else '6,5 km en 30 min')+'].')] if test else [])),('Quand la vie change',[('Séance ratée',"@tredict J'ai raté [2 séances] cette semaine. On fait quoi ?"),('Fatigue',"@tredict Je suis fatigué(e), j'ai mal dormi. Adapte ma semaine."),('Autres jours','Cette semaine, je peux courir seulement [mardi et samedi].'),('Vacances','Je ne peux pas courir du [date] au [date]. Adapte mon plan.')]+([('Montagne','Week-end en montagne : combien de D+ au maximum ?')] if trail else [])),('Mes courses',[('Ajouter une course','Ajoute une course préparatoire : [nom], le [date], [distance], [D+]. Est-ce une bonne idée ? Adapte mon plan.'),("Changer d'objectif",'Mon nouvel objectif : [course, date, distance, but]. Feu vert, orange ou rouge ?')]+([("Où j'en suis",'@tredict Est-ce que je suis dans les temps pour mon objectif ?'),('Semaine de course',"C'est ma semaine de course. Donne-moi mon plan : allure, boire, manger, matériel."),('Après la course',"J'ai fini en [temps]. Comment je récupère, et on fait quoi après ?")] if course else [])),('Toutes les 4 semaines',[('La suite','@tredict Regarde ce que j\'ai couru, puis écris les 4 prochaines semaines de mon fichier, jour par jour.')])]
+    X=[('Chaque semaine',[('Ma séance','Quelle est ma séance du jour dans 3_MON_COACH.md ?'),('Mon bilan','@tredict Fais le bilan de ma semaine et adapte la suite.')]+([('Mon test',"J'ai fait mon test : ["+('1 450 m en 6 min' if test[0][0]=='vma' else '6,5 km en 30 min')+'].')] if test else [])),('Quand la vie change',[('Séance ratée',"@tredict J'ai raté [2 séances] cette semaine. On fait quoi ?"),('Fatigue',"@tredict Je suis fatigué(e), j'ai mal dormi. Adapte ma semaine."),('Autres jours','Cette semaine, je peux courir seulement [mardi et samedi].'),('Vacances','Je ne peux pas courir du [date] au [date]. Adapte mon plan.')]+([('Montagne','Week-end en montagne : combien de D+ au maximum ?')] if trail else [])),('Mes courses',[('Ajouter une course','Ajoute une course préparatoire : [nom], le [date], [distance], [D+]. Est-ce une bonne idée ? Adapte mon plan.'),("Changer d'objectif",'Mon nouvel objectif : [course, date, distance, but]. Feu vert, orange ou rouge ?')]+([("Où j'en suis",'@tredict Est-ce que je suis dans les temps pour mon objectif ?'),('Semaine de course',"C'est ma semaine de course. Donne-moi mon plan : allure, boire, manger, matériel."),('Après la course',"J'ai fini en [temps]. Comment je récupère, et on fait quoi après ?")] if course else [])),('Toutes les 4 semaines',[('La suite','@tredict Regarde ce que j\'ai couru, puis écris les 4 prochaines semaines de mon fichier, jour par jour.')])]
     for t,l in X:
         y=H2(c,t,y)+4
         for a,b in l: h=27 if pm.stringWidth(b,'B',11)<365 else 41; B(c,42,y-h,511,h,L,7); T(c,a,52,y-17.2,'R',11,G,mx=118); P(c,b,174,y,369,11,A,'B',mh=h-7,vc=h); y-=h+(2 if trail and test else 4)      # page pleine : lignes un peu plus serrées
@@ -339,8 +339,10 @@ def verifie(p,jours,nb,max_sem,max_long,jour_long,debutant=None,tres_long=None,c
     return E
 WARN='⚠️ **ATTENTION. Ce plan est créé par une IA, qui peut se tromper.** Il ne remplace ni un médecin, ni un coach diplômé. Demande un avis médical avant de commencer si tu débutes, si tu reprends ou au moindre doute. **Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.** Écoute toujours ton ressenti.'
 def _montest(p):
+    return ''.join(_montest1(p,k,i) for k,i in p['test'])
+def _montest1(p,k,i):
     """Mon test, et le tableau tout prêt : mon résultat → mes allures. ChatGPT n'a rien à calculer."""
-    k,i=p['test']; N=p.get('niveau') or {}; g=lambda x:f'{x:g}'.replace('.',','); f=lambda m:(lambda s:f'{s//60}:{s%60:02d}/km')(5*int(12*m+.5)); v0,s0=N.get('vite'),N.get('soutenu')
+    N=p.get('niveau') or {}; g=lambda x:f'{x:g}'.replace('.',','); f=lambda m:(lambda s:f'{s//60}:{s%60:02d}/km')(5*int(12*m+.5)); v0,s0=N.get('vite'),N.get('soutenu')
     if k=='vma':
         c=round(2*60/(PVMA*v0))/2 if v0 else 14; a=[x/2 for x in range(int(2*max(6,c-(3 if v0 else 6))),int(2*min(25,c+(3 if v0 else 6)))+1)]
         T_='| Mètres en 6 min | Ma VMA | Allure « VMA » (ou « Fractionné ») | Seuil, seulement si je n\'ai pas encore de chiffre |\n|---|---|---|---|\n'+'\n'.join(f"| {int(100*x)} m | {g(x)} km/h | {f(60/(PVMA*x))} | {f(60/(PSEUIL*x))} |" for x in a)
@@ -444,7 +446,7 @@ Des repères tirés d'études et de textes officiels, relus le 24/12/2026. Sers-
 - Séances en côte : elles font progresser des coureurs entraînés (partiel). Courir à l'allure de ma course à l'approche de l'objectif : une pratique de champions, pas une preuve (usage de coach). En montée très raide, marcher coûte moins d'énergie que courir (partiel).
 - Trail : les descentes s'entraînent. Une première descente rend les suivantes moins dures pour les muscles, pendant plusieurs semaines (partiel). Régler le D+ des sorties longues sur celui de la course : usage de coach.
 - Après un marathon : 1 à 2 semaines très calmes (faible). Après un ultra : au moins autant (usage).
-- VMA : la vitesse que je tiens environ 6 min à fond. Mes mètres en 6 min divisés par 100 donnent ma VMA, à 1 km/h près (usage de coach). Seuil : l'allure que je tiens environ 1 h en course. Un test de 30 min à fond l'estime bien (partiel : une étude, 27 coureurs). Un seul test suffit ; jamais si je débute, si je reprends ou si je suis fatigué.
+- VMA : la vitesse que je tiens environ 6 min à fond. Mes mètres en 6 min divisés par 100 donnent ma VMA, à 1 km/h près (usage de coach). Seuil : l'allure que je tiens environ 1 h en course. Un test de 30 min à fond l'estime bien (partiel : une étude, 27 coureurs). Deux tests : jamais la même semaine. Aucun test si je débute, si je reprends ou si je suis fatigué. Sans test ni mesure, je n'invente pas ces chiffres.
 - Les scores de ma montre (VO2max, récupération, calories) sont des indices, pas des mesures (solide).
 - Période chargée ou vacances : 2 séances par semaine gardent mon niveau plusieurs semaines, si je garde un peu d'intensité (partiel). Mieux vaut réduire qu'arrêter.
 - Après 4 semaines d'arrêt ou plus, ma forme a baissé (partiel) : repars plus bas que ma dernière semaine, puis remonte selon les règles. Après 30 jours d'arrêt pour raison de santé : rappelle-moi que le questionnaire de santé QS-SPORT demande l'accord d'un médecin avant de reprendre.
@@ -810,13 +812,25 @@ def _pstd(Q,volume=False):
         prev_tl=lf>tl
         S.append(dict(_t=t,_s=[tuple(x) for x in s],_i=i))
     if volume: return S
-    TS=None                                                     # le test : dans les 6 premières semaines, le plus tôt possible après la 1re, à la place d'une séance dure
-    for kd in {'vma':('vma',),'seuil':('seuil','vma')}.get(Q.get('test'),()):
-        TS=next(((kd,w['_i']) for w in S if 1<=w['_i']<=5 and w['_t']=='trav' and w['_i']<fin_fen and next((_r5(x[1],mxs) for x in w['_s'] if x[2]=='dur'),0)>=TDUR[kd]),None)
-        if TS and sum(w['_t']=='trav' and w['_i']!=TS[1] and any(x[2]=='dur' for x in w['_s']) for w in S)<2: TS=None      # plan trop court : les séances de la course passent avant le test
-        if TS: break
-    Q['_test']=TS; itest=TS[1] if TS else -1
-    Fh=[w['_i'] for w in S if w['_i'] in F_ and w['_i']!=itest and any(x[2]=='dur' for x in w['_s'])]
+    voulu=list(Q.get('test') or []); IT={}                       # les tests : à la place d'une séance dure, le plus tôt possible après la 1re semaine ; deux tests : la VMA d'abord, puis le seuil, au moins 2 semaines après
+    dure=[(w['_i'],next((_r5(x[1],mxs) for x in w['_s'] if x[2]=='dur'),0)) for w in S if w['_t']=='trav' and any(x[2]=='dur' for x in w['_s'])]
+    def place(kd,fin):
+        i=next((i for i,m in dure if 1<=i<=fin and i<fin_fen and m>=TDUR[kd] and i>=max(IT,default=-9)+2),None)
+        if i is not None and len(dure)-len(IT)-1>=2: IT[i]=kd     # plan trop court : les séances de la course passent avant le test
+        return i in IT
+    if 'vma' in voulu: place('vma',5)
+    if 'seuil' in voulu and not place('seuil',7 if IT else 5) and not IT: place('vma',5)
+    Q['_test']=[(k,i) for i,k in sorted(IT.items())]
+    def prefere(k):                                             # deux tests voulus, un seul tient : le plus utile pour l'objectif, s'il a sa place
+        u='vma' if o in ('5 km','10 km','forme') else 'seuil'
+        if len(voulu)<2 or k==u: return None
+        Q1=dict(Q,test=[u],_vain=None); r=_pstd(Q1)
+        if [x[0] for x in Q1.get('_test') or []]!=[u]: return None
+        Q.update(test=[u],_test=Q1['_test'],_vain=None,_seul=True); return r
+    if len(IT)==1:
+        r=prefere(*IT.values())
+        if r: return r
+    Fh=[w['_i'] for w in S if w['_i'] in F_ and w['_i'] not in IT and any(x[2]=='dur' for x in w['_s'])]
     for k,i in enumerate(Fh):
         if route and (i not in BL and (nb>3 or o in DOSL or k%3!=2) if chro else k%2==0): spe[i]='allure'
     if o in ('trail','ultra') and hill:                        # trail et ultra : une séance en montée chaque semaine de travail, courte puis longue, une fois sur deux
@@ -828,7 +842,7 @@ def _pstd(Q,volume=False):
     if chro:
         for w in S:
             if w['_t'] in ('aff','pre','course'): spe[w['_i']]='allure'
-    def ecrit(dec=0):
+    def ecrit(dec={}):
         out=[]; rang=0; ja=0; jb=0
         for w in S:
             i=w['_i']; t=w['_t']; ss=[]
@@ -839,7 +853,7 @@ def _pstd(Q,volume=False):
                 elif k=='prep': ss.append((d,0,f"Course : {PR[i]['nom']}"[:50],'Course','Course de préparation : comme une sortie longue, sans te mettre dans le rouge.'))
                 elif k=='dur':
                     prem=not any(z[3] in ('Dur','Soutenu') for z in ss)
-                    if i==itest and prem: ss.append((d,mx_,*_stest(TS[0],m))); rang+=1+dec; continue
+                    if i in IT and prem: ss.append((d,mx_,*_stest(IT[i],m))); rang+=1+dec.get(i,0); continue
                     tt,it,de=_sdure(Q,m,i,spe.get(i) if prem else None,rang,'course' if t=='course' else t in ('aff','pre'),ja); rang+=1; ja+=prem and spe.get(i)=='allure'; ss.append((d,mx_,tt,it,de))
                 elif k=='longue':
                     tt='Sortie longue'
@@ -858,11 +872,17 @@ def _pstd(Q,volume=False):
             out.append(dict(bloc=bloc,s=ss))
         return out
     out=ecrit()
-    if TS:                                                       # après le test, au moins une séance qui s'en sert ; sinon, pas de test
-        sert=lambda o_:sum(q[2].startswith(('VMA','Fractionné') if TS[0]=='vma' else 'Seuil') for w in o_[itest+1:] for q in w['s']); o1=ecrit(1)
-        if sert(o1)>sert(out): out=o1
-        if not sert(out):
-            Q.update(test=None,_test=None,_vain=True); return _pstd(Q)
+    if IT:                                                       # après chaque test, au moins une séance qui s'en sert ; sinon, pas de test
+        sert=lambda o_:[sum(q[2].startswith(('VMA','Fractionné') if k=='vma' else 'Seuil') for w in o_[i+1:] for q in w['s']) for i,k in IT.items()]
+        L_=[{}]
+        for i in IT: L_=[{**d,i:v} for d in L_ for v in (0,1)]
+        out=max((ecrit(d) for d in L_),key=lambda o_:(min(sert(o_)),sum(sert(o_))))
+        nul=[k for k,v in zip(IT.values(),sert(out)) if not v]
+        if nul:
+            r=prefere(next(k for k in IT.values() if k not in nul)) if len(nul)<len(IT)==2 else None
+            if r: return r
+            if len(nul)==2: nul=['vma' if o not in ('5 km','10 km','forme') else 'seuil']      # aucun des deux ne sert, ensemble : on garde d'abord le plus utile, seul
+            Q.update(test=[k for k in voulu if k not in nul and not (k=='seuil' and 'vma' in nul and 'vma' not in voulu)],_vain=(Q.get('_vain') or [])+nul); return _pstd(Q)
     return out,T_
 def _pdn(Q,S,T_):
     """Ajoute le D+ de chaque séance (course à 300 m de D+ ou plus)."""
@@ -936,7 +956,8 @@ def _construit(Q,debut,col,R,X):
         if L_: p['reperes']=L_; p['allures']=A_
         if Q2.get('_test'): p['test']=Q2['_test']; A_=_allures(Q2); p['niveau']=dict(vite=_all(A_.get('vite')),soutenu=_all(A_.get('soutenu')),course=A_.get('course') if (c or {}).get('but') else None)
         if Q.get('vma'): p['vma']=Q['vma']
-        if Q2.get('_vain'): p['vain']=True
+        if Q2.get('_vain'): p['vain']=Q2['_vain']
+        if Q2.get('_seul'): p['seul']=True
     k=dict(objectif=Q['obj'],jours=sorted(Q['jours']),nb=nb,max_sem=Q['max_sem'],max_long=Q['max_long'],jour_long=Q['jour_long'],
            course=debut+dt.timedelta(7*(n-1)+c.get('jour',Q['jour_long'])) if c else None,longue=Q.get('affilee',0) if Q['obj']=='debut' else Q['longue'],semaine=Q['normale'])
     if c and Q['obj']!='debut' and 'trav' not in _types(Q): k['longue12']=max(Q.get('longue12') or 0,Q['longue'])
@@ -1108,7 +1129,7 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
     tr=_sa(terrain); plat=bool(re.search('plat|tapis',tr) or re.fullmatch(r'[ad ,et]+',tr)) and not re.search(r'cote|montagne|vallon|\bb\b|\bc\b',tr)
     Q=dict(obj=o,n=n,nb=nb,jours=js,jour_long=jl,max_sem=max_sem,max_long=max_long,normale=semaine,longue=longue,longue12=longue12,kmsem=kmsem,affilee=min(affilee,45),dplus_sem=dplus_sem,plat=plat,finir_3A=finir)
     if cdict: Q['course']=dict(cdict,nom=_nomcourse(o if o!='debut' else '5 km',cdict,boucles))
-    vma=_num(vma); seuil=_all(seuil) if isinstance(seuil,str) and re.search(r'\d[:\'’m]\d',seuil) else _num(seuil); test={'vma':'vma','seuil':'seuil'}.get(_sa(test or ''))
+    vma=_num(vma); seuil=_all(seuil) if isinstance(seuil,str) and re.search(r'\d[:\'’m]\d',seuil) else _num(seuil); test=[k for k in ('vma','seuil') if k in _sa(str(test or ''))]
     if vma and not 6<=vma<=25: return M(f"vma : {vma:g} km/h n'est pas possible. Redemande-la-moi, en km/h.")
     if seuil and not 2.5<=seuil<=12: return M("seuil : cette allure n'est pas possible. Redemande-la-moi, en minutes et secondes par km.")
     Q['refs']=[tuple(_num(v) for v in list(z)[:4])+(0,)*(4-len(z)) for z in refs or []]
@@ -1229,10 +1250,14 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
         if mv<1.05*semaine<_volmax(Q): N_.append(f"Tes choix ({nb} séances, {hm(max_sem)} au plus en semaine) limitent ton plan à {hm(mv)} par semaine : à peu près comme aujourd'hui ({hm(semaine)}). Pour mieux préparer ton chrono, ajoute "+('une séance, ou ' if nb<5 else '')+"15 à 30 min à tes séances de semaine, dans « Tes réponses ».")
     if test and Q['obj']=='debut': N_.append("Pas de test à fond dans un plan pour débuter : d'abord, courir sans s'arrêter.")
     elif test:
-        z=p.get('test'); nt={'vma':'VMA','seuil':'seuil'}
-        if p.get('vain'): N_.append(f"Pas de test {nt[test]} dans ton plan : il ne contient aucune séance qui s'en servirait. En côte et à l'allure de ta course, pas besoin.")
-        elif not z: N_.append(f"Ton test {nt[test]} n'est pas dans le plan : "+('ta course est trop proche, garde tes jambes.' if 'trav' not in _types(Q) else f"ton plan ou tes séances sont trop courts. Il faut une séance dure d'au moins {TDUR['vma']} min en début de plan, et du temps pour s'en servir après."))
-        else: N_.append((f"Le test seuil demande une séance de {TDUR['seuil']} min : trop long au début de ton plan. J'ai mis le test VMA à la place. " if z[0]!=test else '')+f"Ton test {nt[z[0]]} est en semaine {z[1]+1}. Après, donne ton résultat à ton coach : il met tes allures à jour.")
+        z=dict(p.get('test') or []); nt={'vma':'VMA','seuil':'seuil'}; va=p.get('vain') or []
+        if 'seuil' in test and 'seuil' not in z and 'vma' in z and 'vma' not in test: N_.append(f"Le test seuil demande une séance de {TDUR['seuil']} min : trop long au début de ton plan. J'ai mis le test VMA à la place.")
+        elif not z and not va: N_.append(f"Pas de test dans ton plan : "+('ta course est trop proche, garde tes jambes.' if 'trav' not in _types(Q) else f"ton plan ou tes séances sont trop courts. Il faut une séance dure d'au moins {TDUR['vma']} min en début de plan, et du temps pour s'en servir après."))
+        else:
+            for x in test:
+                if x in z: continue
+                N_.append(f"Pas de test {nt[x]} dans ton plan : "+("il n'y a la place que pour un seul test, et le seuil est plus utile pour ta course." if p.get('seul') else "ensuite, aucune séance ne s'en servirait. En côte et à l'allure de ta course, pas besoin." if x in va else f"il demande une séance dure de {TDUR[x]} min, au moins 2 semaines après l'autre test." if x=='seuil' else f"il demande une séance dure de {TDUR[x]} min en début de plan."))
+        if z: N_.append(' et '.join(f"test {nt[a]} en semaine {b+1}" for a,b in z.items()).capitalize().replace('vma','VMA')+f". Après {'chaque' if len(z)>1 else 'le'} test, donne ton résultat à ton coach : il met tes allures à jour.")
     g=globals(); g['plan']=p; g['kw']=k
     g['infos']=dict(objectif=Q['obj'],choix=o,titre=p['titre'],course=k['course'],feu=col,raisons=R,chiffres=X,etape2=etape2,semaine=semaine,longue=longue,kmsem=kmsem,dplus_sem=dplus_sem,affilee=affilee,plus_longue=plus_longue,but=(Q.get('course') or {}).get('but'),ref=ref,km=km,dplus=dplus,boucles=boucles,jours=js,nb=k['nb'],max_sem=max_sem,max_long=max_long,jour_long=jl,terrain=terrain,plat=plat,debut=lun,erreurs=E,notes=N_,vma=Q.get('vma') or 0,seuil=Q.get('seuil') or 0)
     out=["À AFFICHER, mot pour mot :",tete]+([feu] if feu else [])+N_+[_resume(p,k),"À ajouter chaque semaine : 2 fois 10 à 15 min de renforcement (hanches, gainage) et un peu de mobilité.","Ça te va ? Sinon, dis-moi ce que tu veux changer.",""]
@@ -1418,7 +1443,7 @@ def etape4():
 def format_plan():
     """Le format du plan, pour le modifier à la main, et les fichiers un par un."""
     return FORMAT
-VERSION = '9.4 du 31/12/2026'
+VERSION = '9.5 du 31/12/2026'
 print('Outils du Coach IA chargés, version ' + VERSION.split(' ')[0] + '. Ne les modifie pas. Étape 3 : print(etape3(...)). Étape 4 : print(etape4()).')
 
 #FIN_OUTILS
