@@ -13,6 +13,6 @@ function messageClaude({ id, nom, quoi, courses = [], payant = false, pro = paya
 Mon compte Claude est ${payant ? 'payant (Pro ou Max) : fais la page connectée' : pro ? 'payant, mais je suis sur téléphone : fais la page remplie' : 'gratuit'}.
 ${L.length ? `Mes prochaines courses :\n${L.join('\n')}` : 'Je n\'ai pas encore de course prévue.'}
 
-${payant ? 'Donne-moi la page en artefact privé.' : 'Envoie-moi d\'abord la page en fichier, puis crée l\'artefact privé.'} Le dessin vient du dépôt : ne le change pas.
+${payant ? 'Donne-moi la page en artefact privé.' : 'Envoie-moi la page en fichier, dans la discussion.'} Le dessin vient du dépôt : ne le change pas.
 Si la copie du dépôt échoue, ne cherche pas sur le web : dis-moi d'ouvrir Paramètres, Capacités, d'activer « Utiliser Internet lors de la création de fichiers », puis d'écrire « C'est bon ».`;
 }

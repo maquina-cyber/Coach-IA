@@ -8,7 +8,7 @@ La personne veut son tableau de bord Garmin. Le dessin est déjà fait : tu ne d
 - Garmin en **lecture seule** : n'appelle aucun outil qui crée, modifie ou supprime.
 - N'écris pas de HTML et ne change aucun fichier de ce dossier. N'ouvre pas `styles/` : ces fichiers sont gros et tu n'en as pas besoin.
 - N'invente aucun chiffre. Ce que la montre ne donne pas, la page l'explique toute seule.
-- Les données de la personne restent dans ton espace de travail, dans la discussion et dans son artefact privé. Ne les envoie nulle part ailleurs.
+- Les données de la personne restent ici : ton espace de travail, la discussion, et son artefact privé si elle en veut un. Ne les envoie nulle part ailleurs.
 - Va droit au but : le compte gratuit a une limite courte. Pas de recherche sur le web, pas d'analyse, pas d'étape en plus.
 - Parle peu : une phrase au début, une à la fin.
 
@@ -64,31 +64,30 @@ Les outils MissingMCP acceptent le paramètre `_save_result_to_file` ? Enlève `
 Le programme affiche les appels à faire, numérotés A1, A2… Pour chacun, appelle l'outil MissingMCP avec **exactement** ces arguments, puis note la réponse dans `reponses.json` :
 
 ```json
-{"A1": {"la réponse courte": "telle quelle"}, "A3": "/chemin/du/fichier/enregistré", "A7": null}
+{"A1": [61, 82], "A3": "/chemin/du/fichier/enregistré", "A7": null}
 ```
 
 - Fais les appels par groupes, sans analyser ni commenter les réponses. Note chaque groupe dans `reponses.json` avant de passer au suivant.
-- Longue réponse affichée dans la discussion : recopie-la en lignes courtes. Le programme donne le format.
-- `null` : pas de donnée, erreur ou outil absent.
+- Avec `--leger`, le programme donne pour chaque outil la forme à écrire. Suis-la à la lettre : seulement ces valeurs, dans cet ordre, sans rien inventer. Une valeur absente s'écrit `null`.
+- `null` à la place de la réponse : pas de donnée, erreur ou outil absent.
 
-Relance la même commande. Il demande encore quelques appels (le détail des sorties), puis affiche `PAGE PRÊTE`. En général : deux ou trois passages, moins de trente appels.
+Relance la même commande. Il demande encore quelques appels (le détail des sorties et des séances), puis affiche `PAGE PRÊTE`. En général : deux ou trois passages, moins de trente appels.
 
 ## 4. Donner la page
 
-Page remplie : envoie d'abord le fichier `tableau.html` à la personne, dans la discussion. C'est déjà sa page complète, elle s'ouvre tout de suite dans n'importe quel navigateur.
+**Page remplie** : envoie le fichier `tableau.html` à la personne, dans la discussion. C'est sa page complète. Elle le touche, il s'ouvre, sur téléphone comme sur ordinateur. C'est fini : ne le relis pas, ne recopie pas son contenu, ne crée rien d'autre.
 
-Ensuite, crée un **artefact privé** à partir du même fichier, avec l'outil qui prend un chemin de fichier, servi comme `index.html`. Titre : le nom du style.
+Termine par : « Touche le fichier pour ouvrir ta page. Pour la mettre à jour, dis-moi : mets à jour mon tableau. »
 
-- Relis le fichier avant, une seule fois et d'une traite : du code lisible et les données de la personne, rien de caché. Pas d'autre contrôle, le programme a déjà vérifié les données.
-- Tu n'as pas d'outil qui prend un fichier ? Le fichier envoyé suffit. Ne recopie pas son contenu.
+**La personne demande un artefact ?** Prends `artefact.html` : la même page, plus courte. Relis-la d'abord en entier, une seule fois : du code lisible et ses données, rien de caché. Puis crée un artefact **privé** à partir de ce fichier, avec l'outil qui prend un chemin, servi comme `index.html`. Titre : le nom du style.
 
-Termine par une phrase. Page remplie : « Pour la mettre à jour, dis-moi : mets à jour mon tableau. » Page connectée : « Ouvre-la sur ordinateur, clique sur Mettre mes données et autorise MissingMCP. »
+**Page connectée** : crée l'artefact privé et déclare ses droits, comme le programme l'indique. Relis le fichier avant, une seule fois. Termine par : « Ouvre-la sur ordinateur, clique sur Mettre mes données et autorise MissingMCP. »
 
 ## Reprendre après une limite
 
 La personne revient et écrit « Continue ». Tout est resté dans `~/tableau`, et un relevé commencé reste valable six heures.
 
-- `tableau.html` est là ? Va à l'étape 4.
+- `tableau.html` est là ? Envoie-le, c'est fini.
 - Sinon, relance la même commande : elle redonne seulement les appels qui manquent.
 
 ## Mise à jour
@@ -102,7 +101,19 @@ node "$OUTIL" route --base donnees.json
 
 Il demande moins d'appels. Les courses sont gardées. Le message donne une nouvelle liste de courses ? Écris-la dans `courses.json`, comme à l'étape 1, et ajoute `--courses courses.json` à la commande.
 
-Envoie le nouveau fichier, puis remplace la page dans le **même** artefact. Tu as déjà relu l'ancienne page dans cette discussion ? `diff tableau.precedent.html tableau.html` montre tout ce qui a changé : relis seulement ça. `donnees.json` n'existe plus ? Refais l'étape 3.
+Envoie le nouveau fichier. C'est fini, sauf si la personne a déjà un artefact : remplace alors sa page par `artefact.html`, dans le **même** artefact. Tu as relu l'ancienne page dans cette discussion ? `diff artefact.precedent.html artefact.html` montre tout ce qui a changé : relis seulement ça.
+
+`donnees.json` n'existe plus ? Refais l'étape 3.
+
+## Changer les courses
+
+La personne ajoute, corrige ou retire une course ? Écris la **liste complète** dans `courses.json`, avec les anciennes (elles sont dans `donnees.json`, `reglages.courses`), puis :
+
+```bash
+node "$OUTIL" route --donnees donnees.json --courses courses.json
+```
+
+Aucun appel à Garmin. Envoie le nouveau fichier.
 
 ## Si ça coince
 
@@ -110,6 +121,6 @@ Envoie le nouveau fichier, puis remplace la page dans le **même** artefact. Tu 
 |---|---|
 | `git clone` échoue (« Could not resolve host ») | Ne cherche pas sur le web. Dis à la personne d'ouvrir les Paramètres de Claude, puis Capacités, d'activer « Utiliser Internet lors de la création de fichiers » (en anglais : « Use the internet while making files »), puis d'écrire « C'est bon » ici. Toujours bloqué ensuite ? Une nouvelle discussion avec le même message. |
 | Un outil demande une autorisation | Dis à la personne de répondre « Toujours autoriser » pour les lectures. L'étape 1D du tuto le règle en une fois. |
-| `ARRÊT : … JSON illisible` | Corrige la réponse citée dans `reponses.json`, puis relance. |
+| `ARRÊT : … à recopier de nouveau` ou `JSON illisible` | Corrige les réponses citées dans `reponses.json`, à partir de ce que Garmin a déjà répondu, puis relance. |
 | Trop d'appels d'un coup | Attends une minute, reprends là où tu en étais : ce qui est déjà noté reste. |
 | La personne n'est pas en France | Ajoute `--fuseau America/Montreal` (ou son fuseau). |
