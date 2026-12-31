@@ -2,7 +2,7 @@
 /* Fabrique le tableau de bord d'une personne, à partir de ses données Garmin lues par Claude avec le connecteur MissingMCP.
    Mode d'emploi complet : MODE-D-EMPLOI.md. Rien n'est envoyé nulle part : ce programme lit et écrit seulement dans le dossier courant.
 
-   node tableau.js route                          → liste les appels à faire, ou écrit tableau.html quand tout est là
+   node tableau.js route                          → liste les appels à faire, ou fabrique la page quand tout est là
    node tableau.js route --courses courses.json   → avec les prochaines courses
    node tableau.js route --base donnees.json      → mise à jour : beaucoup moins d'appels
    node tableau.js route --leger                  → si les longues réponses ne sont pas rangées dans des fichiers
@@ -91,6 +91,7 @@ function verifier(d) {
 }
 const NOMS = { forme: 'score de forme', nuits: 'sommeil', hrv: 'HRV', vo2: 'VO2max', charge: 'charge', sorties: 'détail des sorties', activites: 'activités' };
 
+const FICHIER = 'Tableau de bord.html';
 function fabriquer(d, connectee) {
   const f = path.join(__dirname, 'styles', style + '.html'), page = lireFichier(f).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, ''), a = page.indexOf('<script type="application/json" id="donnees">'), b = page.indexOf('</script>', a); if (a < 0) stop('page du style abîmée : clone de nouveau le dépôt');
   // une page remplie n'a pas besoin du lecteur Garmin, seulement de ses dates
@@ -103,9 +104,9 @@ function fabriquer(d, connectee) {
   const json = lignes(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const haut = net(page.slice(0, a)), bas = net(page.slice(b)), donnees = '<script type="application/json" id="donnees">\n' + json + '\n';
   if (connectee) return ecrire('tableau.html', courte(haut) + donnees + courte(bas));
-  // tableau.html : le fichier donné à la personne, complet. artefact.html : la même page, plus courte à relire, si elle veut un artefact
+  // « Tableau de bord.html » : le fichier donné à la personne, complet ; c'est le nom qu'elle voit. artefact.html : la même page, plus courte à relire, si elle veut un artefact
   if (fs.existsSync('artefact.html')) fs.copyFileSync('artefact.html', 'artefact.precedent.html');
-  ecrire('tableau.html', haut + donnees + bas); ecrire('artefact.html', courte(haut) + donnees + courte(bas)); return fs.statSync('tableau.html').size;
+  ecrire(FICHIER, haut + donnees + bas); ecrire('artefact.html', courte(haut) + donnees + courte(bas)); return fs.statSync(FICHIER).size;
 }
 
 (async () => {
@@ -141,5 +142,5 @@ function fabriquer(d, connectee) {
   if (courses) donnees.reglages = { ...(donnees.reglages || {}), courses };
   const { E, M } = verifier(donnees); if (E.length) stop(`${E.length} erreur(s) dans les données :\n- ${E.slice(0, 12).join('\n- ')}`);
   ecrire('donnees.json', JSON.stringify(donnees)); const t = fabriquer(donnees), n = (donnees.activites || []).filter(a => SPORT.type.test(a[1])).length;
-  dire(`PAGE PRÊTE : ${dossier}/tableau.html (${Math.round(t / 1024)} Ko)\n${[[n, 'sortie'], [(donnees.nuits || []).length, 'nuit'], [(donnees.reglages?.courses || []).length, 'course']].map(([k, m]) => `${k} ${m}${k > 1 ? 's' : ''}`).join(', ')} à venir.${M.length ? `\nAbsent chez cette personne, la page l'explique toute seule : ${M.map(k => NOMS[k] || k).join(', ')}.` : ''}\n\nSuite : envoie ce fichier à la personne, dans la discussion. C'est sa page complète, et c'est fini : ne la relis pas, ne crée rien d'autre.${opt('base') && fs.existsSync('artefact.precedent.html') ? '\nElle a déjà un artefact ? Remplace aussi sa page, avec artefact.html. Si tu as relu l\'ancienne dans cette discussion, « diff artefact.precedent.html artefact.html » montre tout ce qui a changé : relis seulement ça.' : ''}\nPour une mise à jour plus tard : node tableau.js ${style} --base donnees.json${opt('leger') ? ' --leger' : ''}`);
+  dire(`PAGE PRÊTE : "${dossier}/${FICHIER}" (${Math.round(t / 1024)} Ko)\n${[[n, 'sortie'], [(donnees.nuits || []).length, 'nuit'], [(donnees.reglages?.courses || []).length, 'course']].map(([k, m]) => `${k} ${m}${k > 1 ? 's' : ''}`).join(', ')} à venir.${M.length ? `\nAbsent chez cette personne, la page l'explique toute seule : ${M.map(k => NOMS[k] || k).join(', ')}.` : ''}\n\nSuite : envoie ce fichier à la personne, dans la discussion, sans changer son nom. C'est sa page complète, et c'est fini : ne la relis pas, ne crée rien d'autre.${opt('base') && fs.existsSync('artefact.precedent.html') ? '\nElle a déjà un artefact ? Remplace aussi sa page, avec artefact.html. Si tu as relu l\'ancienne dans cette discussion, « diff artefact.precedent.html artefact.html » montre tout ce qui a changé : relis seulement ça.' : ''}\nPour une mise à jour plus tard : node tableau.js ${style} --base donnees.json${opt('leger') ? ' --leger' : ''}`);
 })().catch(e => stop(e?.message || String(e)));

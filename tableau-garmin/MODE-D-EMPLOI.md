@@ -75,7 +75,7 @@ Relance la même commande. Il demande encore quelques appels (le détail des sor
 
 ## 4. Donner la page
 
-**Page remplie** : envoie le fichier `tableau.html` à la personne, dans la discussion. C'est sa page complète. Elle le touche, il s'ouvre, sur téléphone comme sur ordinateur. C'est fini : ne le relis pas, ne recopie pas son contenu, ne crée rien d'autre.
+**Page remplie** : envoie le fichier `Tableau de bord.html` à la personne, dans la discussion. Garde ce nom, avec ses espaces : c'est celui qu'elle voit. C'est sa page complète. Elle le touche, il s'ouvre, sur téléphone comme sur ordinateur. C'est fini : ne le relis pas, ne recopie pas son contenu, ne crée rien d'autre.
 
 Termine par : « Touche le fichier pour ouvrir ta page. Pour la mettre à jour, dis-moi : mets à jour mon tableau. »
 
@@ -87,7 +87,7 @@ Termine par : « Touche le fichier pour ouvrir ta page. Pour la mettre à jour, 
 
 La personne revient et écrit « Continue ». Tout est resté dans `~/tableau`, et un relevé commencé reste valable six heures.
 
-- `tableau.html` est là ? Envoie-le, c'est fini.
+- `Tableau de bord.html` est là ? Envoie-le, c'est fini.
 - Sinon, relance la même commande : elle redonne seulement les appels qui manquent.
 
 ## Mise à jour
