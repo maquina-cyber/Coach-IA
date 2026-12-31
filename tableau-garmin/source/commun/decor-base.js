@@ -113,8 +113,8 @@ ${MONDE.avant}${MONDE.scene}void main(){vec2 p=vec2(uv.x,1.-uv.y);vec3 c;
   }
   frame(now) {
     if (this.dead) return; const gl = this.gl; this.t = now / 1000;
-    if (this.tr) { let k = Math.min(1, (now - this.tr.t0) / this.tr.d); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, { from: a, to: b } = this.tr, c = {}, m = {}; for (const q in b.c) c[q] = Decor.mix(a.c[q] ?? b.c[q], b.c[q], e); for (const q in b.m) m[q] = Array.isArray(b.m[q]) ? b.m[q].map((v, i) => Decor.mix(a.m[q][i], v, e)) : Decor.mix(a.m[q], b.m[q], e); this.cur = { c, m }; if (k >= 1) this.tr = null }
-    if (this.ready) { const k = Math.min(1, (now - this.t0) / (this.growMs ?? 2200)); this.grow = 1 - Math.pow(1 - k, 3.2); this.growing = k < 1 }
+    if (this.tr) { let k = Math.min(1, Math.max(0, now - this.tr.t0) / this.tr.d); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, { from: a, to: b } = this.tr, c = {}, m = {}; for (const q in b.c) c[q] = Decor.mix(a.c[q] ?? b.c[q], b.c[q], e); for (const q in b.m) m[q] = Array.isArray(b.m[q]) ? b.m[q].map((v, i) => Decor.mix(a.m[q][i], v, e)) : Decor.mix(a.m[q], b.m[q], e); this.cur = { c, m }; if (k >= 1) this.tr = null }
+    if (this.ready) { const k = Math.min(1, Math.max(0, now - this.t0) / (this.growMs ?? 2200)); this.grow = 1 - Math.pow(1 - k, 3.2); this.growing = k < 1 }
     if (this.hook) this.hook(this.cur.m); this.dx = (this.dx || 0) + ((this.vise || 0) - (this.dx || 0)) * .06;
     this.targets(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); this.mat();
     this.uni(this.sky); gl.bindVertexArray(this.vao0); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
