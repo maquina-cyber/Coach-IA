@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2xi/Pq2evVPF6A25m54Jd1ymXjcCvvuMepwTTrjOL3g='; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ikhWFa/ABGty+pRoxmXUOWzz+5tIMYTetiNhGMmzaKk='; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; connect-src 'self' blob:; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>Ton plan de course · Coach IA de Yo.Maquina</title><link rel="icon" href="robot.png">
 <style>
 @font-face{font-family:Inter;font-weight:400;src:url(polices/inter-latin-400-normal.woff2)}@font-face{font-family:Inter;font-weight:700;src:url(polices/inter-latin-700-normal.woff2)}@font-face{font-family:Inter;font-weight:900;src:url(polices/inter-latin-900-normal.woff2)}
@@ -496,7 +496,7 @@ function va() {
   const m = Object.keys(CH).filter(k => k in D); if (m.length ? m.length === 1 && m[0] === 'refs' : Q.length) { reprends('refs'); const f = $('qz').querySelector('[role=alert]'); if (f && D.refs) f.textContent = fr(D.refs); return; }      // la vraie question, avec le nom et l'année
   if (m.length) return complete(m, D);
   dit('Je prépare le calcul… La première fois, compte quelques secondes de chargement.');
-  if (!w) { w = new Worker('calcul.js?v=ee746f1f', {type: 'module'}); w.onmessage = e => montre(e.data); w.onerror = () => montre({erreur: 'le calcul n\'a pas pu démarrer dans ce navigateur'}); }
+  if (!w) { w = new Worker('calcul.js?v=1a0062ba', {type: 'module'}); w.onmessage = e => montre(e.data); w.onerror = () => montre({erreur: 'le calcul n\'a pas pu démarrer dans ce navigateur'}); }
   w.postMessage({reponses: {...r, refs_l: lisRefs(r.refs || '').map(x => [x.km, x.dp, x.d, x.an]), refs_txt: lisRefs(r.refs || '').map(x => nomRef({...x, nm: x.nm && '« ' + x.nm + ' »'})).join(' ; ').replace(/[\u00a0\u202f]/g, ' ')}, auj: jour()});
 }
 $('cons').onclick = async e => { try { await navigator.clipboard.writeText($('ct').textContent); e.target.textContent = 'Copié ✔ Colle-la dans ton projet'; } catch (x) { $('ct').parentElement.open = true; getSelection().selectAllChildren($('ct')); e.target.textContent = 'Texte sélectionné, copie-le'; } };

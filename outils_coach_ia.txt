@@ -1,4 +1,4 @@
-# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.2 du 31/12/2026
+# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.3 du 31/12/2026
 # Fichier à joindre dans ChatGPT avec le prompt du tuto. Ne le modifie pas.
 
 #DEBUT_OUTILS
@@ -174,7 +174,7 @@ def plan_pdf(p,fn='2_Mon_Plan.pdf'):
             P(c,Q[i],X[5]+4,y+1,550-X[5]-4,f,mh=rh-3,vc=rh); y-=rh
         c.showPage()
     c.save()
-CONSIGNE="Tu es mon coach de course à pied.\n1. Avant chaque réponse, ouvre 3_MON_COACH.md dans les sources de ce projet (le nom peut finir par un numéro, comme « (1) »). Mes séances, mes dates et mes allures viennent de ce fichier, et de lui seul.\n2. Tu n'arrives pas à l'ouvrir ? Dis-le et arrête-toi. Ne réponds jamais de mémoire, ni avec une autre discussion.\n3. Tredict (@tredict) sert seulement à lire ce que j'ai DÉJÀ couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan. Sans Tredict : demande-moi ce que j'ai couru.\n4. Une séance ou des semaines : réponds avec le fichier. Plan pas commencé ? Donne la première séance, avec sa date.\n5. Bilan, fatigue, séance ratée : compare le fichier et mes 7 derniers jours, adapte la semaine, puis donne ma prochaine séance.\nRéponds court, avec des mots simples, sans me juger. S'il manque une donnée, dis-le.\nPas d'avis médical : si je parle d'une douleur, dis-moi d'arrêter la séance et de voir un professionnel de santé avant de reprendre. Douleur dans la poitrine, palpitations, malaise ou essoufflement inhabituel : arrête le plan et dis-moi de consulter. En urgence : 15 ou 112."
+CONSIGNE="Tu es mon coach de course à pied.\n1. RÈGLE PRIORITAIRE. Avant chaque réponse, ouvre et lis en entier 3_MON_COACH.md, dans les sources de ce projet (le nom peut finir par un numéro, comme « (1) »). Mes séances, mes dates et mes allures viennent de ce fichier, et de lui seul.\n2. La recherche ne le trouve pas ? Ne conclus jamais qu'il est absent et ne me demande pas de le joindre : regarde la liste des fichiers joints au projet, puis ouvre-le directement avec ton outil de code (dossier /mnt/data). Plusieurs versions ? Prends la plus récente. Toujours rien ? Dis-le et arrête-toi. Ne réponds jamais de mémoire, ni avec une autre discussion.\n3. Tredict (@tredict) sert seulement à lire ce que j'ai DÉJÀ couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan. Sans Tredict : demande-moi ce que j'ai couru.\n4. Une séance ou des semaines : réponds avec le fichier. Plan pas commencé ? Donne la première séance, avec sa date.\n5. Bilan, fatigue, séance ratée : compare le fichier et mes 7 derniers jours, adapte la semaine, puis donne ma prochaine séance.\nRéponds court, avec des mots simples, sans me juger. S'il manque une donnée, dis-le.\nPas d'avis médical : si je parle d'une douleur, dis-moi d'arrêter la séance et de voir un professionnel de santé avant de reprendre. Douleur dans la poitrine, palpitations, malaise ou essoufflement inhabituel : arrête le plan et dis-moi de consulter. En urgence : 15 ou 112."
 def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False):
     c=canvas.Canvas(fn,pagesize=(595,842)); c.setTitle('Crée ton coach en 5 étapes'); c.setAuthor('Coach IA de Yo.Maquina'); head(c,'Crée ton coach en 5 étapes','Pour que ChatGPT suive ton plan toute la saison',1,3); y=726
     for i,(t,d,q,h) in enumerate((('Crée le projet','Dans le menu de ChatGPT, à côté de « Projets », touche +. Nom : « Mon coach ».','',72),('Ajoute ton fichier',"Dans le projet : Sources › Ajouter › Importer un fichier, et choisis <font name='B'>3_MON_COACH.md</font>. Attends une minute, le temps que ChatGPT le lise.",'',88),('Colle la consigne',"Sur la page de ton plan, touche <font name='B'>« Copier la consigne »</font>. Puis, dans le projet : menu ⋮ › Modifier les instructions (sur ordinateur : ••• › Paramètres du projet). Colle, puis enregistre.",'',104),('Demande ta séance',"Ouvre une nouvelle discussion dans le projet et écris la phrase. ChatGPT n'arrive pas à lire ton fichier ? Attends une minute, puis repose la question dans une nouvelle discussion.",'Quelle est ma séance du jour dans 3_MON_COACH.md ?',124),('Fais le point le dimanche','Dans le projet :','@tredict Fais le bilan de ma semaine et adapte la suite.',98))):
@@ -1347,7 +1347,7 @@ def etape4():
 def format_plan():
     """Le format du plan, pour le modifier à la main, et les fichiers un par un."""
     return FORMAT
-VERSION = '9.2 du 31/12/2026'
+VERSION = '9.3 du 31/12/2026'
 print('Outils du Coach IA chargés, version ' + VERSION.split(' ')[0] + '. Ne les modifie pas. Étape 3 : print(etape3(...)). Étape 4 : print(etape4()).')
 
 #FIN_OUTILS
