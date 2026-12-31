@@ -34,7 +34,7 @@ OUTIL="<dossier du dépôt>/tableau-garmin/tableau.js"
 Écris `courses.json` avec les courses données dans le message (liste vide `[]` s'il n'y en a pas) :
 
 ```json
-[{"nom": "Semi des Ponts", "d": "2027-03-07", "km": 21.1, "dplus": 95, "but": 1}]
+[{"nom": "Marathon de Paris", "d": "2027-04-04", "km": 42.2, "dplus": 245, "but": 1}]
 ```
 
 `d` : AAAA-MM-JJ. `dplus` : montée en mètres. `but` : 1 pour l'objectif principal. Ne mets que ce que la personne a donné.

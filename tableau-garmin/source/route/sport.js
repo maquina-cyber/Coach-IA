@@ -6,7 +6,7 @@ const SPORT = {
   mots: {
     go: 'Je cours.', doux: 'Je cours tranquille.', peux: 'Tu peux courir, sans forcer.', sport: 'Course', total: 'Course à pied', temps: 'Temps de course', jours: "J'ai couru",
     chaque: 'Chaque tour est une semaine de course', haut: 'La plus haute', vise: 'Choisis ta prochaine course.', or: 'En lignes d’or, les tours qu’il te reste à construire',
-    dessine: 'Pas encore de course. Ajoute ton prochain dossard, sa tour sortira de terre.', defi: ['Ce qu’il va falloir courir', 'Ce qu’il va falloir courir'], exemple: 'Semi de Paris', des: 'de course'
+    dessine: 'Pas encore de course. Ajoute ton prochain dossard, sa tour sortira de terre.', defi: ['Ce qu’il va falloir courir', 'Ce qu’il va falloir courir'], exemple: 'Marathon de Paris', des: 'de course'
   },
   perf: ['chronos', 'allures', 'vo2', 'moteur'], annee: ['total', 'sports', 'mois', 'journees'], mesures: [['km', 'Km'], ['h', 'Heures']],
   annonce: c => prevu(c) ? `<p class="info">Garmin me voit en <b>${chrono(prevu(c))}</b>, soit ${allure(prevu(c) / c.km)} par km.</p>` : '',

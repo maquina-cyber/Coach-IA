@@ -4,4 +4,3 @@ Les outils gratuits du tuto « Crée ton plan de course avec ChatGPT » de @yo.m
 ## Les tutos
 
 - **Ton plan de course avec ChatGPT** : https://maquina-cyber.github.io/Coach-IA/
-- **Ton tableau de bord Garmin avec Claude, en 2 étapes** : https://maquina-cyber.github.io/Coach-IA/tableau-garmin/

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jUsIFeCMPaRvBoMORoE7eBuje85DZ5byIKOlQTxgFa8='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qN6goQONmksIrgKaUGd+aPj6wGsZg9v/TRYu7Spk66k='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Tuto : ton tableau de bord Garmin en 2 étapes">
 <meta property="og:description" content="1. Connecte MissingMCP. 2. Choisis ton style et copie le message dans Claude. Gratuit, par @yo.maquina.">
@@ -23,7 +23,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highli
 svg{display:block;flex:none}
 .cachee{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tout{max-width:1360px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) var(--g) calc(56px + env(safe-area-inset-bottom))}
-.haut{display:flex;align-items:center;justify-content:space-between;gap:14px}.logo svg{width:178px;height:auto}.autre{display:inline-flex;align-items:center;min-height:46px;padding:6px 20px;border-radius:24px;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.32);font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none;white-space:pre;transition:box-shadow .2s}.autre:hover{box-shadow:inset 0 0 0 2.5px var(--j)}.autre span{font-weight:500;color:var(--t)}
+.haut{display:flex;align-items:center;justify-content:space-between;gap:14px}.logo svg{width:178px;height:auto}
 /* boutons */
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:10px 26px;border:0;border-radius:16px;font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.025em;text-decoration:none;text-align:center;transition:background .2s,box-shadow .2s;background:none;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.32);color:#fff}
 .bouton:hover{box-shadow:inset 0 0 0 2.5px var(--j)}
@@ -140,7 +140,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.5 Inter,Arial,sa
 .styles{grid-template-columns:minmax(0,1fr);gap:12px}.styles label{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center}.styles img{height:100%;aspect-ratio:auto;min-height:104px}.styles .d{padding:12px 46px 12px 14px;font-size:15px}.styles b{font-size:18px}.styles i{width:28px;height:28px;right:10px;top:10px}.styles i svg{width:16px;height:16px}
 #plus,.duo{width:100%}.mobile{display:inline-flex;grid-column:1/-1;width:100%;margin-top:12px}
 .suite{grid-template-columns:minmax(0,1fr);margin-top:88px}.coince{margin-top:72px}.coince>div{columns:1}.pied .bouton{width:100%}}
-@media(max-width:559px){.logo svg{width:158px}.autre{padding:6px 16px;font-size:15px}.autre span{display:none}.course{grid-template-columns:1fr 1fr}.course .j{grid-column:1/-1}.course .but{grid-column:1/2}.ote{grid-column:2;grid-row:auto}.adresse{flex-direction:column}.adresse code{flex:none}.adresse .bouton{width:100%}.sports button{padding:0 12px;font-size:15px}.ou{padding:16px 18px;gap:14px}.ou svg{width:38px;height:38px}.ou b{font-size:19px}.ou span{font-size:16px}#copier{font-size:22px;padding:0 20px}}
+@media(max-width:559px){.logo svg{width:158px}.course{grid-template-columns:1fr 1fr}.course .j{grid-column:1/-1}.course .but{grid-column:1/2}.ote{grid-column:2;grid-row:auto}.adresse{flex-direction:column}.adresse code{flex:none}.adresse .bouton{width:100%}.sports button{padding:0 12px;font-size:15px}.ou{padding:16px 18px;gap:14px}.ou svg{width:38px;height:38px}.ou b{font-size:19px}.ou span{font-size:16px}#copier{font-size:22px;padding:0 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -150,7 +150,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.5 Inter,Arial,sa
 <defs><clipPath id="pc"><rect width="1000" height="300" rx="150"/></clipPath></defs><g clip-path="url(#pc)"><rect width="1000" height="300" fill="#F6C61A"/><svg x="30" y="20" width="260" height="260" viewBox="70 30 460 440">
   <defs><clipPath id="c"><rect x="130" y="150" width="340" height="300" rx="90"/></clipPath><clipPath id="circ"><circle cx="300" cy="300" r="300"/></clipPath></defs>
   <g clip-path="url(#circ)"><circle cx="300" cy="300" r="300" fill="#F6C61A"/><g id="head"><line id="antenna-mast" x1="300" y1="150" x2="300" y2="88" stroke="#2B303A" stroke-width="14" stroke-linecap="round"/><circle id="antenna-ball" cx="300" cy="72" r="26" fill="#2B303A"/><rect x="92" y="262" width="44" height="104" rx="20" fill="#2B303A"/><rect x="464" y="262" width="44" height="104" rx="20" fill="#2B303A"/><rect x="130" y="150" width="340" height="300" rx="90" fill="#2B303A"/><g clip-path="url(#c)"><rect x="130" y="172" width="340" height="40" fill="#F6C61A"/></g><circle cx="300" cy="192" r="26" fill="#FFFFFF"/><circle cx="300" cy="192" r="13" fill="#0F1218"/><rect x="168" y="235" width="264" height="170" rx="56" fill="#0F1218"/><path d="M190 258 L270 276 M410 258 L330 276" stroke="#F6C61A" stroke-width="12" stroke-linecap="round"/><g id="eyes"><circle cx="235" cy="305" r="36" fill="#F6C61A"/><circle cx="365" cy="305" r="36" fill="#F6C61A"/><circle cx="247" cy="293" r="11" fill="#FFFFFF"/><circle cx="377" cy="293" r="11" fill="#FFFFFF"/></g><path id="mouth" d="M255 365 Q300 395 345 365" stroke="#F6C61A" stroke-width="11" fill="none" stroke-linecap="round"/></g></g></svg></g>
-<text x="320" y="165" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="108" letter-spacing="3" fill="#2B303A">COACH IA</text><text x="324" y="225" font-family="Inter, Arial Black, sans-serif" font-weight="800" font-size="38" letter-spacing="12" fill="#2B303A">YO.MAQUINA</text></svg></div><a class="autre" href="../"><span>Mon autre tuto : </span>Plan de course</a></div>
+<text x="320" y="165" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="108" letter-spacing="3" fill="#2B303A">COACH IA</text><text x="324" y="225" font-family="Inter, Arial Black, sans-serif" font-weight="800" font-size="38" letter-spacing="12" fill="#2B303A">YO.MAQUINA</text></svg></div></div>
 <header class="une">
 <div class="mot"><h1>Ton tableau de bord Garmin <span>en 2 étapes</span></h1>
 <p class="intro">Claude lit ta Garmin et en fait un décor : une montagne, une ville ou un col. Tu branches une fois, tu copies un message, et tu as ta page.</p>
@@ -216,7 +216,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.5 Inter,Arial,sa
 </main>
 
 <footer class="pied"><p><b>Tu bloques ?</b>Écris-moi en message privé sur Instagram avec le numéro de l’étape, par exemple 1C, et une capture d’écran sans ton mot de passe.</p><a class="bouton" href="https://www.instagram.com/yo.maquina/" target="_blank" rel="noopener">Écrire à @yo.maquina</a>
-<small>Projet indépendant, sans lien avec Garmin, Anthropic ni MissingMCP. Les images montrent des sportifs inventés. Le code est sur <a href="https://github.com/maquina-cyber/Coach-IA/tree/main/tableau-garmin" target="_blank" rel="noopener">GitHub</a>.</small></footer>
+<small>Projet indépendant, sans lien avec Garmin, Anthropic ni MissingMCP. Les démos montrent des sportifs inventés. Les courses et les marques y sont citées pour l’exemple, sans partenariat. Le code est sur <a href="https://github.com/maquina-cyber/Coach-IA/tree/main/tableau-garmin" target="_blank" rel="noopener">GitHub</a>.</small></footer>
 </div>
 <script>
 {
@@ -240,9 +240,9 @@ Si la copie du dépôt échoue, ne cherche pas sur le web : dis-moi d'ouvrir Par
 }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const STYLES = [
-  { id: 'trail', nom: 'Le Massif', sport: 'Trail', quoi: 'trail', texte: 'Chaque semaine est une montagne, haute comme ta montée.', dore: 'Chaque objectif devient un sommet doré dans le décor.', ex: ['Trail des Crêtes', '32', '1200'] },
-  { id: 'route', nom: 'La Ligne bleue', sport: 'Route', quoi: 'course sur route', texte: 'Du 5 km au marathon. Chaque semaine est une tour, haute comme tes kilomètres.', dore: 'Chaque objectif devient une tour dorée dans la ville.', ex: ['Semi de Paris', '21,1', '90'] },
-  { id: 'velo', nom: 'Le Col', sport: 'Vélo', quoi: 'vélo', texte: 'Chaque semaine est un col, avec sa route en lacets.', dore: 'Chaque objectif devient un col doré dans le décor.', ex: ['La Ronde des Cols', '120', '2800'] }];
+  { id: 'trail', nom: 'Le Massif', sport: 'Trail', quoi: 'trail', texte: 'Chaque semaine est une montagne, haute comme ta montée.', dore: 'Chaque objectif devient un sommet doré dans le décor.', ex: ['Marathon du Mont-Blanc', '42', '2540'] },
+  { id: 'route', nom: 'La Ligne bleue', sport: 'Route', quoi: 'course sur route', texte: 'Du 5 km au marathon. Chaque semaine est une tour, haute comme tes kilomètres.', dore: 'Chaque objectif devient une tour dorée dans la ville.', ex: ['Marathon de Paris', '42,2', '245'] },
+  { id: 'velo', nom: 'Le Col', sport: 'Vélo', quoi: 'vélo', texte: 'Chaque semaine est un col, avec sa route en lacets.', dore: 'Chaque objectif devient un col doré dans le décor.', ex: ['L’Étape du Tour', '154', '4850'] }];
 const DEMO = {"trail": "styles/trail.html", "route": "styles/route.html", "velo": "styles/velo.html"}, vide = () => ({ nom: '', d: '', km: '', dplus: '', but: 0 });
 let e = { compte: 0, app: 'tel', id: 'trail', courses: [{ ...vide(), but: 1 }] }; try { e = { ...e, ...JSON.parse(localStorage.getItem('tableau-garmin') || '{}') } } catch { }
 const lien = () => { const h = location.hash.slice(1); if (STYLES.some(s => s.id === h)) e.id = h }; lien(); if (!STYLES.some(s => s.id === e.id)) e.id = 'trail'; if (e.app !== 'ordi') e.app = 'tel'; if (!Array.isArray(e.courses) || !e.courses.length) e.courses = [{ ...vide(), but: 1 }];
