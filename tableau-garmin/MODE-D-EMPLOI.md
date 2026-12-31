@@ -30,19 +30,20 @@ Partout, remplace `STYLE` par **le style du message** : `trail` (Le Massif), `ro
 
 ## 2. Lire Garmin et donner la page
 
+Le message dit si le compte Claude est **gratuit** ou **payant** (« fais la page connectée »).
+
 ```bash
-node "$OUTIL" STYLE --leger --courses courses.json
+node "$OUTIL" STYLE --leger --courses courses.json       # gratuit : un fichier
+node "$OUTIL" STYLE --connectee --courses courses.json   # payant : un artefact privé, déjà rempli
 ```
 
 1. Le programme affiche les appels à faire, A1, A2… Fais-les **tous dans la même réponse**, avec exactement ces arguments.
 2. En **une seule commande** : écris les réponses dans `reponses.json`, sous la forme demandée, et relance le programme. Mets seulement les nouvelles.
-3. Il affiche `PAGE PRÊTE` ? Envoie `Tableau de bord.html` à la personne, dans la discussion, avec ce nom exact. Puis fais ce qu'il dit : continuer tout de suite, ou s'arrêter là.
+3. Il affiche `PAGE PRÊTE` ? Fais ce qu'il dit, dans l'ordre. Gratuit : envoie `Tableau de bord.html` à la personne, dans la discussion, avec ce nom exact, puis continue ou arrête-toi là. Payant : crée l'artefact privé et déclare ce qu'il a le droit d'utiliser.
 
-Compte gratuit : la page sort en deux fois. D'abord avec trois mois, pour que la personne l'ait vite. Puis avec toute l'année. Le message dit que le compte est **payant** ? Ajoute `--payant` à chaque commande : tout sort en une fois.
+Compte gratuit : la page sort en deux fois. D'abord avec trois mois, pour que la personne l'ait vite. Puis avec toute l'année. Compte payant : une seule fois, sur téléphone comme sur ordinateur.
 
-Les outils MissingMCP acceptent le paramètre `_save_result_to_file` ? Enlève `--leger` et mets ce paramètre à `true` à chaque appel : tu donnes le chemin du fichier, sans rien recopier.
-
-**Page connectée**, seulement si le message dit « fais la page connectée » (compte payant, sur ordinateur) : lance `node "$OUTIL" STYLE --connectee --courses courses.json` et suis ce qu'il affiche. Relis le fichier une fois avant de créer l'artefact privé. Termine par : « Ouvre-la sur ordinateur, clique sur Mettre mes données et autorise MissingMCP. »
+Les outils MissingMCP acceptent le paramètre `_save_result_to_file` ? Enlève `--leger` et mets ce paramètre à `true` à chaque appel : tu donnes le chemin du fichier, sans rien recopier. Compte payant, et ils ne l'acceptent pas ? Ajoute `--leger`.
 
 ## Compléter
 
@@ -53,19 +54,21 @@ La personne écrit « Complète mon tableau », ou « Continue » après une lim
 Même discussion, dans `~/tableau` :
 
 ```bash
-node "$OUTIL" STYLE --leger --base donnees.json
+node "$OUTIL" STYLE --leger --base donnees.json       # gratuit
+node "$OUTIL" STYLE --connectee --base donnees.json   # payant
 ```
 
 Même marche à suivre qu'à l'étape 2 (sans `--leger` si tu ne l'avais pas). Les courses sont gardées. Le message donne une nouvelle liste ? Écris-la dans `courses.json` et ajoute `--courses courses.json`. `donnees.json` n'existe plus ? Refais tout depuis l'étape 1.
 
-La personne a déjà un artefact ? Remplace aussi sa page par `artefact.html`, dans le **même** artefact. `diff artefact.precedent.html artefact.html` montre ce qui a changé : relis seulement ça.
+La personne a déjà un artefact ? Remplace sa page par `artefact.html`, dans le **même** artefact. `diff artefact.precedent.html artefact.html` montre ce qui a changé : relis seulement ça.
 
 ## Changer quelque chose
 
 - **Le style** : relance la même commande avec l'autre style, sans rien effacer. Entre `trail` et `route`, les réponses déjà notées resservent. Pour `velo`, refais tout depuis l'étape 1.
-- **Les courses** : écris la **liste complète** dans `courses.json`, avec les anciennes (`donnees.json`, `reglages.courses`), puis `node "$OUTIL" STYLE --donnees donnees.json --courses courses.json`. Aucun appel à Garmin. Envoie le nouveau fichier.
+- **Les courses** : écris la **liste complète** dans `courses.json`, avec les anciennes (`donnees.json`, `reglages.courses`), puis `node "$OUTIL" STYLE --donnees donnees.json --courses courses.json`. Aucun appel à Garmin. Puis fais ce qu'il affiche.
 - **Le compte Garmin** : vide `~/tableau` et refais tout depuis l'étape 1, pour ne pas mélanger deux personnes.
-- **La personne veut un artefact** : prends `artefact.html`, la même page en plus court. Relis-la en entier, une seule fois : du code lisible et ses données, rien de caché. Puis crée un artefact **privé** à partir de ce fichier, avec l'outil qui prend un chemin, servi comme `index.html`. Titre : le nom du style.
+- **Compte payant, mais elle préfère un fichier** : relance la même commande avec `--fichier` à la place de `--connectee`.
+- **Compte gratuit, et elle veut un artefact** : prends `artefact.html`, la même page en plus court. Relis-la en entier, une seule fois : du code lisible et ses données, rien de caché. Puis crée un artefact **privé** à partir de ce fichier, avec l'outil qui prend un chemin, servi comme `index.html`. Titre : le nom du style.
 
 ## Brancher MissingMCP
 
