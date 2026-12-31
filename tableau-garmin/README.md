@@ -26,7 +26,7 @@ Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
 ## Tes données
 
-- Ce dépôt sert seulement de modèle : Claude le copie, il n'y écrit rien. Il ne contient que des sportifs inventés.
+- Ce dépôt sert seulement de modèle : Claude le copie, il n'y écrit rien. Il ne contient que des sportifs inventés ; les courses et les marques sont citées pour l'exemple, sans partenariat.
 - Garmin est lu en lecture seule. L'étape 1D du tuto autorise la lecture. Les outils qui modifient ou suppriment restent bloqués, ou te demandent ton accord.
 - Ta page est pour toi seul : un fichier dans ta discussion, ou un artefact privé si tu le demandes. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur. En artefact, seule la police d'écriture vient de Google Fonts.
 - Les pages publiques de ce dossier interdisent au navigateur toute connexion vers l'extérieur.

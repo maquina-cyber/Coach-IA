@@ -6,7 +6,7 @@ const SPORT = {
   mots: {
     go: 'Je cours.', doux: 'Je cours tranquille.', peux: 'Tu peux courir, sans forcer.', sport: 'Course', total: 'Course à pied', temps: 'Temps de course', jours: "J'ai couru",
     chaque: 'Chaque sommet est une semaine de course', haut: 'Le plus haut', vise: 'Choisis ton prochain sommet.', or: 'En lignes d’or, les sommets qu’il te reste à grimper',
-    dessine: 'Pas encore de course. Ajoute ton prochain objectif, la montagne le dessinera.', defi: ['Ce qu’il va falloir grimper', 'Ce qu’il va falloir courir'], exemple: 'Trail des Crêtes', des: 'de course'
+    dessine: 'Pas encore de course. Ajoute ton prochain objectif, la montagne le dessinera.', defi: ['Ce qu’il va falloir grimper', 'Ce qu’il va falloir courir'], exemple: 'Marathon du Mont-Blanc', des: 'de course'
   },
   perf: ['vo2', 'chronos', 'endurance', 'seuil'], annee: ['total', 'sports', 'mois', 'journees'], mesures: [['dp', 'Montée'], ['km', 'Km']],
   cadre: (petit, cale) => petit ? { hy: .382 + cale, hs: .447 + cale, wl: .474 + cale, sb: .468 + cale, sa: .020, tree: .9 } : { hy: .365, hs: .428, wl: .455, sb: .449, sa: .033, tree: 1 },
