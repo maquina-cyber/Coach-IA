@@ -59,32 +59,38 @@ function verifier(d) {
 }
 const NOMS = { forme: 'score de forme', nuits: 'sommeil', hrv: 'HRV', vo2: 'VO2max', charge: 'charge', sorties: 'détail des sorties', activites: 'activités' };
 
-function fabriquer(d) {
+function fabriquer(d, connectee) {
   const f = path.join(__dirname, 'styles', style + '.html'), page = lireFichier(f).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n/, ''), a = page.indexOf('<script type="application/json" id="donnees">'), b = page.indexOf('</script>', a); if (a < 0) stop('page du style abîmée : clone de nouveau le dépôt');
+  // plus légère à relire avant d'être créée : la police vient de Google Fonts, et une page remplie n'a pas besoin du lecteur Garmin
+  const alleger = t => { t = t.replace(/@font-face\{[^}]*data:font[^}]*\}\n?/, '').replace('<style>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&display=swap">\n<style>');
+    return connectee ? t : t.replace(/<script>\n\/\* Lecture de Garmin par le connecteur[\s\S]*?<\/script>/, '<script>\n// Page remplie : elle ne lit pas Garmin elle-même, il lui faut seulement ses dates.\nconst Garmin = { iso: d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}` };\n</script>') };
   // « < » est neutralisé : un nom d'activité ne peut pas ajouter de code à la page
-  const json = JSON.stringify(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  ecrire('tableau.html', page.slice(0, a) + '<script type="application/json" id="donnees">\n' + json + '\n' + page.slice(b)); return fs.statSync('tableau.html').size;
+  // une ligne par activité, par nuit, par sujet : à la mise à jour, on voit d'un coup d'œil ce qui a changé
+  const lignes = o => '{\n' + Object.entries(JSON.parse(JSON.stringify(o))).map(([k, v]) => `${JSON.stringify(k)}: ${Array.isArray(v) && v[0] && typeof v[0] === 'object' ? `[\n${v.map(x => JSON.stringify(x)).join(',\n')}\n]` : JSON.stringify(v)}`).join(',\n') + '\n}';
+  if (fs.existsSync('tableau.html')) fs.copyFileSync('tableau.html', 'tableau.precedent.html');
+  const json = lignes(d).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  ecrire('tableau.html', alleger(page.slice(0, a)) + '<script type="application/json" id="donnees">\n' + json + '\n' + alleger(page.slice(b))); return fs.statSync('tableau.html').size;
 }
 
 (async () => {
   const courses = opt('courses') ? lireCourses(opt('courses')) : null, dossier = process.cwd();
   if (opt('connectee')) {
-    const d = lireJson(path.join(__dirname, 'source', style, 'exemple.json')); if (courses) d.reglages = { courses, perso: 1 }; fabriquer(d);
+    const d = lireJson(path.join(__dirname, 'source', style, 'exemple.json')); if (courses) d.reglages = { courses, perso: 1 }; fabriquer(d, true);
     dire(`PAGE PRÊTE : ${dossier}/tableau.html\n\nSuite :\n1. Crée l'artefact privé à partir de ce fichier, titre « ${SPORT.nom} ».\n2. Déclare ce que la page a le droit d'utiliser. Mets le nom exact du connecteur chez la personne à la place de MissingMCP s'il est différent :\n${JSON.stringify({ ui: { claims: 'all' }, db: { rules: ['garmin', 'reglages'].map(p => ({ path: p, read: 'owner', write: 'owner' })) }, mcp: { servers: [{ server: 'MissingMCP', tools: [...Garmin.OUTILS] }] } })}\nSi tu n'as pas d'outil pour déclarer un connecteur, fais plutôt la page remplie : même commande sans --connectee.\n3. Dis à la personne d'ouvrir la page sur ordinateur, de cliquer sur « Mettre mes données » et d'autoriser MissingMCP.`); return;
   }
   let donnees;
   if (opt('donnees')) { donnees = lireJson(opt('donnees')); delete donnees.exemple }
   else {
     // appels.json : ce qu'il faut demander ; reponses.json : ce que Claude a reçu
-    const auj = Garmin.iso(new Date()), vieux = fs.existsSync('appels.json') ? lireJson('appels.json') : null, appels = vieux?.jour === auj && vieux.style === style ? vieux.appels : {}, rep = fs.existsSync('reponses.json') && Object.keys(appels).length ? lireJson('reponses.json') : {}, base = typeof opt('base') === 'string' ? lireJson(opt('base')) : null;
+    const vieux = fs.existsSync('appels.json') ? lireJson('appels.json') : null, suite = vieux?.debut <= Date.now() && Date.now() - vieux.debut < 216e5 && vieux.style === style, debut = suite ? vieux.debut : Date.now(), appels = suite ? vieux.appels : {}, rep = fs.existsSync('reponses.json') && Object.keys(appels).length ? lireJson('reponses.json') : {}, base = typeof opt('base') === 'string' ? lireJson(opt('base')) : null;
     const cle = (o, a) => o + ' ' + JSON.stringify(Object.fromEntries(Object.entries(a).sort())), par = new Map(Object.entries(appels).map(([n, x]) => [cle(x.outil, x.args), n])), manque = [];
     const valeur = (n, o) => { let v = rep[n]; if (typeof v === 'string' && v.length < 1000 && !/^\s*[[{]/.test(v) && !/^No\b/.test(v)) { if (!fs.existsSync(v)) stop(`reponses.json, ${n} : le fichier ${v} n'existe pas`); v = fs.readFileSync(v, 'utf8') }
       if (typeof v === 'string' && /^\s*[[{]/.test(v)) { try { v = JSON.parse(v) } catch (e) { stop(`reponses.json, ${n} (${o}) : JSON illisible (${e.message})`) } } if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 1 && 'result' in v) v = v.result;
       if (typeof v === 'number' && o === 'get_morning_training_readiness') v = { context: 'AFTER_WAKEUP_RESET', score: v };
       if (COURT[o] && Array.isArray(v)) { if (!v.every(Array.isArray)) stop(`reponses.json, ${n} (${o}) : la forme courte est une liste de lignes ${COURT[o][0]}`); v = COURT[o][1](v) } return v };
     const appel = async (o, a) => { let n = par.get(cle(o, a)); if (!n) { n = 'A' + (Object.keys(appels).length + 1); appels[n] = { outil: o, args: a }; par.set(cle(o, a), n) } if (!(n in rep)) { manque.push(n); throw { code: 'a_lire' } } return { payload: valeur(n, o) } };
-    const r = await Garmin.lire(appel, base, () => { }, new Date(), opt('complet') ? [] : opt('leger') ? LEGER : ['get_morning_training_readiness']);
-    ecrire('appels.json', JSON.stringify({ jour: auj, style, appels }, null, 1));
+    const r = await Garmin.lire(appel, base, () => { }, new Date(debut), opt('complet') ? [] : opt('leger') ? LEGER : ['get_morning_training_readiness']);
+    ecrire('appels.json', JSON.stringify({ debut, style, appels }, null, 1));
     if (manque.length) {
       dire(`${manque.length} APPELS À FAIRE avec le connecteur MissingMCP (lecture seule). Fais-les par groupes, sans rien analyser :\n`); for (const n of manque) dire(`${n}  ${appels[n].outil}  ${JSON.stringify(appels[n].args)}`);
       dire(`\nPuis complète ${dossier}/reponses.json (garde ce qui y est déjà), une ligne par appel :\n- réponse enregistrée dans un fichier : "A1": "/chemin/du/fichier"\n- réponse courte affichée dans la conversation : "A2": { la réponse, telle quelle }\n- « No data », erreur ou outil absent : "A3": null`); const longs = [...new Set(manque.map(n => appels[n].outil))].filter(o => COURT[o]);
@@ -95,5 +101,5 @@ function fabriquer(d) {
   if (courses) donnees.reglages = { ...(donnees.reglages || {}), courses };
   const { E, M } = verifier(donnees); if (E.length) stop(`${E.length} erreur(s) dans les données :\n- ${E.slice(0, 12).join('\n- ')}`);
   ecrire('donnees.json', JSON.stringify(donnees)); const t = fabriquer(donnees), n = (donnees.activites || []).filter(a => SPORT.type.test(a[1])).length;
-  dire(`PAGE PRÊTE : ${dossier}/tableau.html (${Math.round(t / 1024)} Ko)\n${n} sorties, ${(donnees.nuits || []).length} nuits, ${(donnees.reglages?.courses || []).length} courses à venir.${M.length ? `\nAbsent chez cette personne, la page l'explique toute seule : ${M.map(k => NOMS[k] || k).join(', ')}.` : ''}\n\nSuite : crée l'artefact privé à partir de ce fichier, titre « ${SPORT.nom} ». N'affiche pas et ne recopie pas son contenu.\nPour une mise à jour plus tard : node tableau.js ${style} --base donnees.json`);
+  dire(`PAGE PRÊTE : ${dossier}/tableau.html (${Math.round(t / 1024)} Ko)\n${[[n, 'sortie'], [(donnees.nuits || []).length, 'nuit'], [(donnees.reglages?.courses || []).length, 'course']].map(([k, m]) => `${k} ${m}${k > 1 ? 's' : ''}`).join(', ')} à venir.${M.length ? `\nAbsent chez cette personne, la page l'explique toute seule : ${M.map(k => NOMS[k] || k).join(', ')}.` : ''}\n\nSuite :\n1. Envoie ce fichier à la personne, dans la discussion : elle peut l'ouvrir tout de suite.\n2. ${opt('base') && fs.existsSync('tableau.precedent.html') ? `Remplace la page dans le même artefact. Tu as déjà relu l'ancienne dans cette discussion ? « diff tableau.precedent.html tableau.html » montre tout ce qui a changé : relis seulement ça.` : `Crée l'artefact privé à partir du même fichier, titre « ${SPORT.nom} ». Relis le fichier avant, une seule fois et d'une traite.`}\nPour une mise à jour plus tard : node tableau.js ${style} --base donnees.json${opt('leger') ? ' --leger' : ''}`);
 })().catch(e => stop(e?.message || String(e)));

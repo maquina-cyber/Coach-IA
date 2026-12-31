@@ -17,16 +17,16 @@ Sept écrans : forme du jour, sommeil, ta sortie rejouée kilomètre par kilomè
 
 ## Comment faire
 
-1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur ordinateur.
-2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et te donne ta page, privée.
+1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur téléphone ou sur ordinateur.
+2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et te donne ta page, privée. Tout peut se faire dans l'appli Claude, sans ordinateur.
 
 Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
 ## Tes données
 
 - Ce dépôt sert seulement de modèle : Claude le copie, il n'y écrit rien. Il ne contient que des sportifs inventés.
-- Garmin est lu en lecture seule. L'étape 1D du tuto bloque tous les outils qui modifient ou suppriment.
-- Ta page est privée. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur.
+- Garmin est lu en lecture seule. L'étape 1D du tuto autorise la lecture. Les outils qui modifient ou suppriment restent bloqués, ou te demandent ton accord.
+- Ta page est privée. Elle n'envoie rien : aucune mesure d'audience, aucun script extérieur. Seule la police d'écriture vient de Google Fonts.
 - Les pages publiques de ce dossier interdisent au navigateur toute connexion vers l'extérieur.
 - MissingMCP est un service indépendant : c'est lui qui garde ta connexion à Garmin, et Garmin ne l'autorise pas officiellement. Lis ses explications avant de te connecter.
 

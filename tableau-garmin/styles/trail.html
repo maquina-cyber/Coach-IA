@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdRdAIEenJzqZTFAPNuo0RKs8ffkcFA5ou/Q9fKhMoM=' 'sha256-viVTB64BL2Movio60kfG9fzyrS7vlbAZklFzfa3wMuA=' 'sha256-dV0MzVW0Nim4a7aDuBnQxrx3h2YkvXqQ84Y/ZaTPBrg=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-u/rKIHNRY3BbMsd7z/sLUe75HMACXTPuTs0UEnom/l4=' 'sha256-99N7ASBGLHQKdt3N3/TAP7/L+DIQfVRwA9rpwqv2E4c=' 'sha256-hiV0HnKPkKZYY8QQVHvucyqWZI+wYJjL1oRRISA0ymU='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdRdAIEenJzqZTFAPNuo0RKs8ffkcFA5ou/Q9fKhMoM=' 'sha256-XTYtbeAXRHftyrgSl4sHCkbC28woaWklec3ICqeoPeM=' 'sha256-pdm5zq5rdTzVTQPN8f14BGOGUdg+7mexes5XQ8wZT9Y=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-u/rKIHNRY3BbMsd7z/sLUe75HMACXTPuTs0UEnom/l4=' 'sha256-UW88+F2VMfn3vMV/so9OP6iulJX9JvDLpGDXi2iqwZc=' 'sha256-hiV0HnKPkKZYY8QQVHvucyqWZI+wYJjL1oRRISA0ymU='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Le Massif</title>
 <meta name="description" content="Tableau de bord Garmin pour le trail : chaque semaine de course devient une montagne.">
 <!--
-POUR CLAUDE. Cette page est assemblée par tableau-garmin/assembler.py (dépôt github.com/maquina-cyber/Coach-IA).
+POUR CLAUDE. Cette page est assemblée par tableau-garmin/source/construire.py (dépôt github.com/maquina-cyber/Coach-IA).
 Toutes les données sont dans la balise <script id="donnees">. Pour la mettre à jour, suis le fichier MODE-D-EMPLOI.md du dépôt : ne modifie rien d'autre à la main.
 -->
 <style>
@@ -198,7 +198,7 @@ const SPORT = {
 const DEPOT = 'https://github.com/maquina-cyber/Coach-IA';
 const jjmm = d => String(d || '').split('-').reverse().join('/'), nombre = n => String(n).replace('.', ',');
 const lignesCourses = C => C.filter(c => c.nom && c.d).map(c => `- ${c.nom}, ${jjmm(c.d)}${c.km ? `, ${nombre(c.km)} km` : ''}${c.dplus ? `, ${nombre(c.dplus)} m de montée` : ''}${c.but ? ' (objectif principal)' : ''}`);
-function messageClaude({ id, nom, quoi, courses = [], payant = false }) {
+function messageClaude({ id, nom, quoi, courses = [], payant = false, pro = payant }) {
   const L = lignesCourses(courses);
   return `Crée mon tableau de bord Garmin, style « ${nom} » (${quoi}).
 
@@ -206,11 +206,11 @@ function messageClaude({ id, nom, quoi, courses = [], payant = false }) {
 2. Lis Coach-IA/tableau-garmin/MODE-D-EMPLOI.md et suis-le à la lettre, avec le style « ${id} ».
 3. Mes données viennent de mon connecteur MissingMCP, en lecture seule. N'invente aucun chiffre.
 
-Mon compte Claude est ${payant ? 'payant (Pro ou Max) : fais la page connectée' : 'gratuit'}.
+Mon compte Claude est ${payant ? 'payant (Pro ou Max) : fais la page connectée' : pro ? 'payant, mais je suis sur téléphone : fais la page remplie' : 'gratuit'}.
 ${L.length ? `Mes prochaines courses :\n${L.join('\n')}` : 'Je n\'ai pas encore de course prévue.'}
 
-Donne-moi la page en artefact privé. Le dessin vient du dépôt : ne le change pas.
-Si la copie du dépôt échoue, dis-moi d'activer l'accès à internet pour les fichiers dans les réglages de Claude.`;
+${payant ? 'Donne-moi la page en artefact privé.' : 'Envoie-moi d\'abord la page en fichier, puis crée l\'artefact privé.'} Le dessin vient du dépôt : ne le change pas.
+Si la copie du dépôt échoue, ne cherche pas sur le web : dis-moi d'ouvrir Paramètres, Capacités, d'activer « Utiliser Internet lors de la création de fichiers », puis d'écrire « C'est bon ».`;
 }
 </script>
 <script>
@@ -300,8 +300,8 @@ const Garmin = (() => {
       while (encore && p < 16) { const bout = L.at(-1).start_time, n = Math.min(6, Math.max(1, Math.ceil(jours(args.start_date, bout) / Math.max(1, jours(bout, args.end_date)) * L.length / 200))), R = await Promise.all(Array.from({ length: n }, (_, i) => une(p + i))); for (const y of R) { if (!y) return L; L.push(...(y.activities || [])); encore = !!y.has_more && !!y.activities?.length; if (!encore) break } p += n }
       L.fin = !encore; return L };
     const lundi = plus(auj, -((now.getDay() + 6) % 7)), an = plus(lundi, -364), m0 = iso(new Date(now.getFullYear(), now.getMonth() - 11, 1)), leger = sans.includes('annee'), annee = !leger && (neuf || !D.sports);
-    const debut = annee ? (m0 < an ? m0 : an) : neuf ? plus(auj, -35) : plus(base.maj, -8).slice(0, 8) + '01';
-    const [tout, courses12] = await Promise.all([pages({ start_date: debut, end_date: auj }), neuf && !annee ? pages({ start_date: an, end_date: auj, activity_type: VELO ? 'cycling' : 'running' }) : null]);
+    const debut = annee ? (m0 < an ? m0 : an) : neuf ? (leger ? plus(lundi, -21) : plus(auj, -35)) : plus(base.maj, -8).slice(0, 8) + '01';
+    const [tout, courses12] = await Promise.all([pages({ start_date: debut, end_date: auj }), neuf && !annee ? pages({ start_date: an, end_date: plus(debut, -1), activity_type: VELO ? 'cycling' : 'running' }) : null]);
     if (tout) { const rec = tout.map(M.activite), coupe = tout.fin || !tout.length ? debut : tout.at(-1).start_time.slice(0, 10), vieux = neuf ? (courses12 || []).map(M.activite).filter(a => a[0] < debut) : D.activites.filter(a => a[0] < coupe);
       // chaque mois, chaque sport : [séances, secondes]. Seulement si toutes les pages sont là.
       const S = annee ? {} : D.sports; if (tout.fin && S) { const m1 = debut.slice(0, 7), m2 = m0.slice(0, 7); for (const m in S) if (m >= m1 || m < m2) delete S[m]; for (const a of tout) { const m = String(a.start_time).slice(0, 7); if (m < m2) continue; const t = (S[m] = S[m] || {})[a.type] = S[m][a.type] || [0, 0]; t[0]++; t[1] += Math.round(a.duration_seconds || 0) } D.sports = S }
@@ -311,12 +311,12 @@ const Garmin = (() => {
     const runs = [...brut.values()].filter(a => COURSE.test(a.type) && a.distance_meters > (VELO ? 5000 : 1500)).sort((a, b) => a.start_time < b.start_time ? 1 : -1), der = runs[0], ancienne = (D.sorties || []).filter(s => s.d.slice(0, 10) >= plus(auj, -35)).sort((a, b) => b.s - a.s)[0]; let longue = runs.filter(a => a.start_time.slice(0, 10) >= plus(auj, -35)).sort((a, b) => b.duration_seconds - a.duration_seconds)[0]; if (ancienne && ancienne.s > (longue?.duration_seconds || 0)) longue = { id: ancienne.id };
     const G = q('get_gear').then(x => { const c = x?.gear && M.chaussures(x); if (c) D.chaussures = c; return c });
     const detail = async a => { const deja = (D.sorties || []).find(s => s.id === a.id); if (deja) { const c = await G, k = deja.chaussure && c?.find(p => p[0] === deja.chaussure[0]); if (k) deja.chaussure = k; return deja } const [S, F, Z, P, c] = await Promise.all([q('get_activity_splits', { activity_id: a.id }), (async () => { const res = a.duration_seconds > 15000 ? '60s' : '30s', L = []; for (let o = 0; o < 2000; o += 500) { const f = await q('get_activity_resampled_stream', { activity_id: a.id, fields: ['hr', 'speed', 'altitude', 'distance'], resolution: res, offset: o, page_size: 500 }); if (!f || f.vide) return L; L.push(...(f.data || [])); if (!f.pagination?.has_more) break } return L })(), q('get_activity_hr_in_timezones', { activity_id: a.id }), q('get_activity_gear', { activity_id: a.id }), G]); return M.sortie(a, S, F, Z, P, c) };
-    const sorties = (async () => { const L = [der, longue].filter(Boolean).filter((a, i, T) => T.findIndex(b => b.id === a.id) === i), S = []; for (const a of L) { const s = await detail(a); if (s.kms.length) S.push(s) } if (S.length) D.sorties = S })();
+    const sorties = (async () => { const L = [der, longue].filter(Boolean).filter((a, i, T) => T.findIndex(b => b.id === a.id) === i && !(leger && i && a.distance_meters > (VELO ? 90000 : 45000))), S = []; for (const a of L) { const s = await detail(a); if (s.kms.length) S.push(s) } if (S.length) D.sorties = S })();
     const matins = (async () => { const m = new Map((D.forme?.matins || []).map(x => [x[0], x])), J = []; for (let i = 13; i >= 0; i--) J.push(plus(auj, -i)); await Promise.all(J.map(async d => { if (m.has(d)) return; const x = d === auj && R ? R : await q('get_morning_training_readiness', { date: d }), s = x && !x.vide ? M.matin(x) : null; if (s != null) m.set(d, [d, s]) })); if (D.forme) D.forme.matins = J.map(d => m.get(d)).filter(Boolean) })();
     const non = Promise.resolve(null), [N, H, HB, SD, ST, CT, EQ, V, E, PR, EN, CO, LT, CA, AG, SC, EV, FT, PC, TT] = await Promise.all([
       q('get_sleep_summary_range', { start_date: plus(auj, -13), end_date: auj }), q('get_hrv_trend', { start_date: plus(auj, -28), end_date: auj }), q('get_hrv_data', { date: auj }), q('get_sleep_data', { date: auj }),
-      q('get_training_status', { date: auj }), q('get_training_load_trend', { start_date: plus(auj, -55), end_date: auj }), q('get_training_load_balance', { date: auj }),
-      q('get_vo2max_trend', { start_date: plus(auj, -89), end_date: auj, ...(VELO ? { sport: 'cycling' } : {}) }), q('get_race_predictions'), q('get_personal_record'), q('get_endurance_score', { start_date: plus(auj, -89), end_date: auj }), q('get_hill_score', { start_date: plus(auj, -89), end_date: auj }),
+      q('get_training_status', { date: auj }), q('get_training_load_trend', { start_date: plus(auj, leger ? -27 : -55), end_date: auj }), q('get_training_load_balance', { date: auj }),
+      q('get_vo2max_trend', { start_date: plus(auj, leger ? -55 : -89), end_date: auj, ...(VELO ? { sport: 'cycling' } : {}) }), q('get_race_predictions'), q('get_personal_record'), q('get_endurance_score', { start_date: plus(auj, -6), end_date: auj }), q('get_hill_score', { start_date: plus(auj, -89), end_date: auj }),
       q('get_lactate_threshold'), q('get_running_tolerance', { date: auj }), q('get_fitnessage_data', { date: auj }), q('get_scheduled_workouts', { start_date: auj, end_date: plus(auj, 30) }), q('get_calendar_events', { start_date: auj, end_date: plus(auj, 300) }), VELO ? q('get_cycling_ftp') : non, VELO ? q('get_power_duration_curve', { num_activities: 12 }) : non,
       leger && !D.sports ? q('get_progress_summary_between_dates', { start_date: m0, end_date: auj, metric: 'duration' }) : non]);
     if (N?.nights) si('nuits', M.nuits(N)); if (H?.trend) si('hrv', M.hrv(H, HB?.baseline_balanced_low_ms ? HB : { baseline_balanced_low_ms: D.hrv?.bas, baseline_balanced_upper_ms: D.hrv?.haut })); try { if (SD?.dailySleepDTO) si('hypno', M.hypno(SD)) } catch { } if (V) si('vo2', M.vo2(V)); if (E) si('estim', M.estim(E)); if (EN) si('endurance', M.endurance(EN)); if (CO) si('cote', M.cote(CO)); if (LT) si('seuil', M.seuil(LT)); if (CA) si('capacite', M.capacite(CA)); if (AG?.fitness_age_years) D.age = ar(AG.fitness_age_years); if (CT) si('charge', M.charge(CT, ST, EQ));
@@ -752,7 +752,7 @@ const courbe = (w, h, P, d, lib) => { const L = P.map(p => p[1]), n = P.length, 
   let s = `<path d="${chemin(pts)}L${w - 4},${h - 20}L4,${h - 20}Z" fill="#fff" opacity=".07"/><path d="${chemin(pts)}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(n - 1)}" cy="${y(L[n - 1])}" r="5" fill="var(--or)" stroke="#1b1638" stroke-width="2"/>` + txt(4, y(Math.max(...L.slice(0, Math.ceil(n * .15)))) - 9, nf(L[0], d), 'start', V);
   const lo = L.indexOf(Math.min(...L)), f = lo / (n - 1), yl = y(L[n - 1]); if (f > .15 && f < .82 && L[n - 1] - L[lo] > mg * 1.5) s += txt(x(lo), y(L[lo]) + 17, nf(L[lo], d), 'middle', V); s += txt(w - 4, yl < 40 ? yl + 22 : Math.min(yl - 12, y(Math.max(...L.slice(Math.floor(n * .88)))) - 10), nf(L[n - 1], d), 'end', V);
   for (let m = 0; m < 5; m++) { const e = new Date(jour(P[0][0]).getFullYear(), jour(P[0][0]).getMonth() + m, 1), q = 4 + (e - a) / (z - a) * (w - 8); if (q >= 12 && q < w - 12) s += txt(q, h - 3, MC[e.getMonth()]) } P.forEach((p, i) => { const xa = i ? (x(i - 1) + x(i)) / 2 : 0, xb = i < n - 1 ? (x(i) + x(i + 1)) / 2 : w; s += zone(xa, 0, xb - xa, h - 18, `${maj1(long(jour(p[0])))} : ${nf(p[1], d)}`) }); return svg(w, h, s, `${lib}, de ${nf(L[0], d)} à ${nf(L[n - 1], d)}`) };
-G.vo2 = (w, h) => courbe(w, h, D.vo2.v.map((v, i) => [Garmin.iso(plus(jour(D.vo2.debut), i)), v]).filter(p => p[1] != null), 1, 'VO2max sur trois mois');
+G.vo2 = (w, h) => courbe(w, h, D.vo2.v.map((v, i) => [Garmin.iso(plus(jour(D.vo2.debut), i)), v]).filter(p => p[1] != null), 1, 'Évolution de la VO2max');
 G.cote = (w, h) => courbe(w, h, D.cote.v, 0, 'Score de côte sur trois mois');
 
 // score d'endurance sur son échelle
@@ -798,7 +798,7 @@ const blocMarge = K => K ? `<div class="marge"><p class="mini ligne"><span>Ce qu
 
 // ---------- 3. les cartes que chaque style choisit ----------
 const CARTES = {
-  vo2: () => carte('VO2max', puce('3 derniers mois'), D.vo2 ? `${gros(D.vo2.v.filter(v => v != null).at(-1), '', 1)}${g('vo2', 'margin-top:10px')}<p class="pied">${D.age ? `Âge physique selon Garmin : <b>${nf(Math.floor(D.age))} ans</b>.` : ''}</p>` : vide('Ta montre n’envoie pas de VO2max.')),
+  vo2: () => carte('VO2max', puce(D.vo2?.v.length < 75 ? `${Math.round(D.vo2.v.length / 7)} dernières semaines` : '3 derniers mois'), D.vo2 ? `${gros(D.vo2.v.filter(v => v != null).at(-1), '', 1)}${g('vo2', 'margin-top:10px')}<p class="pied">${D.age ? `Âge physique selon Garmin : <b>${nf(Math.floor(D.age))} ans</b>.` : ''}</p>` : vide('Ta montre n’envoie pas de VO2max.')),
   chronos() { const r = D.records || {}, lignes = [['5 km', 0, 5], ['10 km', 1, 10], ['Semi', 2, 21], ['Marathon', 3, 42]].map(([n, i, k]) => [n, D.estim?.[i], r[k], { 5: 5, 10: 10, 21: 21.0975, 42: 42.195 }[k]]).filter(l => l[1] || l[2]);
     return carte('Mes chronos', puce('Prédiction Garmin'), lignes.length ? `<table class="chronos"><thead><tr><th scope="col">Distance</th><th scope="col">Garmin prédit</th><th scope="col">Mon record</th><th scope="col">Écart</th></tr></thead><tbody>${lignes.map(([n, p, q, km]) => `<tr><th scope="row">${n}${p ? `<small>${allure(p / km)} par km</small>` : ''}</th><td><b>${p ? chrono(p) : '–'}</b></td><td>${q ? `${chrono(q[0])}<small>${brefJ(jour(q[1]))} ${q[1].slice(0, 4)}</small>` : '–'}</td><td class="${p && q ? p < q[0] ? 'mieux' : 'moins' : ''}">${p && q ? `${p < q[0] ? '−' : '+'}${chrono(Math.abs(q[0] - p))}` : ''}</td></tr>`).join('')}</tbody></table><p class="pied">${R.notes?.chronos ? riche(R.notes.chronos) : 'Écart en vert : la montre te voit plus rapide que ton record.'}</p>` : vide('Pas encore de prédiction.')) },
   endurance() { const E = D.endurance, C = D.cote;
