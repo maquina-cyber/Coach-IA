@@ -1,4 +1,4 @@
-# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.3 du 31/12/2026
+# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.4 du 31/12/2026
 # Fichier à joindre dans ChatGPT avec le prompt du tuto. Ne le modifie pas.
 
 #DEBUT_OUTILS
@@ -121,7 +121,7 @@ def plan_pdf(p,fn='2_Mon_Plan.pdf'):
     S=p['semaines']; n=len(S); R=max(0,n-4); vol=[sum(q[1] for q in w['s']) for w in S]; jd=lambda i,d:p['debut']+dt.timedelta(7*i+d); DD=dv(p); dw=[dps(w) for w in S if w['bloc'] not in ('Allégée','Affûtage','Course')] or [0]
     def cle(i):
         w=S[i]; lo=max(w['s'] or [(0,0,'Repos','Facile','')],key=lambda q:(q[3]=='Course',q[1],q[3] not in ('Dur','Soutenu'),'longue' in str(q[2]).lower())); dur=[q[2] for q in w['s'] if q[3] in ('Dur','Soutenu') and q is not lo]
-        sp=lambda m:next((t for t in dur if re.search(m,str(t).lower())),None); k=(sp('allure') or sp('mont[ée]e|c[ôo]te') or dur[0]) if dur else '' if lo[3] in ('Dur','Soutenu') else 'Que du facile'
+        sp=lambda m:next((t for t in dur if re.search(m,str(t).lower())),None); k=(sp('^test') or sp('allure') or sp('mont[ée]e|c[ôo]te') or dur[0]) if dur else '' if lo[3] in ('Dur','Soutenu') else 'Que du facile'
         return (k+' · ' if k else '')+(f'COURSE le {jd(i,lo[0]):%d/%m}' if w['bloc']=='Course' else f"{lo[2]}, le {jd(i,lo[0]):%d/%m}"+(f' (D+ {ms(lo[5])} m)' if DD and len(lo)>5 and lo[5] else '') if lo[3]=='Course' else f'{lo[2]} ({hm(lo[1])}'+(f', D+ {ms(lo[5])} m' if DD and len(lo)>5 and lo[5] else '')+')')
     Q={i:cle(i) for i in range(4,n)}; kp=-(-R//24); wq=546-(298 if DD else 278)
     def sz(q,rh): P(None,q,0,0,wq,min(10,rh*.4),mh=rh-3,dry=1); return TL[0]
@@ -136,7 +136,7 @@ def plan_pdf(p,fn='2_Mon_Plan.pdf'):
         if n<19 or i%2==(n-1)%2: T(c,f'S{i+1}',x+bw/2,y-150,'R',8.5,G,'c',bw-2 if n<19 else 2*bw-2)
     T(c,'Gris = semaine légère. Jaune = semaine de la course (course non comptée).' if S[-1]['bloc']=='Course' else 'Gris = semaine légère.',42,y-164,'R',9,G)
     yl=P(c,f"<font name='B'>D+ par semaine :</font> de {ms(min(dw))} à {ms(max(dw))} m, et autant de D-. <font name='B'>Ta course :</font> {ms(DD[0])} m de D+, soit {round(60*DD[0]/DD[1])} m par heure.",42,y-168,511,9,A) if DD else 0
-    y0=yl-14 if DD else y-182; bl=[str(t) for t in (p.get('blocs') or [])[:3]]; rl=[str(t) for t in (p.get('regles') or [])[:3]+(p.get('reperes') or [])[:3]]
+    y0=yl-14 if DD else y-182; bl=[str(t) for t in (p.get('blocs') or [])[:3]]; rl=[str(t) for t in (p.get('regles') or [])[:3]+(p.get('reperes') or [])[:4]]
     def bas(s,dry):
         y=y0-28
         for t in bl: y=P(c,'• '+t,55,y,498,s,mh=32,dry=dry)-4
@@ -154,7 +154,7 @@ def plan_pdf(p,fn='2_Mon_Plan.pdf'):
             for j,m,t,it,de,*dp in w['s']:
                 B(c,42,y-ce+8,5,ce-12,J if it in ('Dur','Soutenu','Course') else '#DADDE4',0); T(c,f'{JR[j]}. {jd(g+k,j):%d/%m}',56,y-17,'B',11,A); T(c,hm(m) if m else 'Jour J',56,y-32,'R',11,G)
                 if DD and dp and dp[0]: T(c,f'D+ {ms(dp[0])} m',56,y-46,'R',10,G,mx=80)
-                h=min(34,ce*.45); z=P(c,t,142,y-4,411,12.5,A,'B',mh=h); P(c,f"<font name='B'>{it}</font>. {de}",142,z-1,411,11,G,mh=ce-(y-z)-5); y-=ce
+                h=min(34,ce*.45); z=P(c,t,142,y-4,411,12.5,A,'B',mh=h); P(c,f"<font name='B'>{'Assez dur' if it=='Soutenu' else it}</font>. {de}",142,z-1,411,11,G,mh=ce-(y-z)-5); y-=ce
             y-=8
         c.showPage()
     for g in range(kp):
@@ -175,7 +175,7 @@ def plan_pdf(p,fn='2_Mon_Plan.pdf'):
         c.showPage()
     c.save()
 CONSIGNE="Tu es mon coach de course à pied.\n1. RÈGLE PRIORITAIRE. Avant chaque réponse, ouvre et lis en entier 3_MON_COACH.md, dans les sources de ce projet (le nom peut finir par un numéro, comme « (1) »). Mes séances, mes dates et mes allures viennent de ce fichier, et de lui seul.\n2. La recherche ne le trouve pas ? Ne conclus jamais qu'il est absent et ne me demande pas de le joindre : regarde la liste des fichiers joints au projet, puis ouvre-le directement avec ton outil de code (dossier /mnt/data). Plusieurs versions ? Prends la plus récente. Toujours rien ? Dis-le et arrête-toi. Ne réponds jamais de mémoire, ni avec une autre discussion.\n3. Tredict (@tredict) sert seulement à lire ce que j'ai DÉJÀ couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan. Sans Tredict : demande-moi ce que j'ai couru.\n4. Une séance ou des semaines : réponds avec le fichier. Plan pas commencé ? Donne la première séance, avec sa date.\n5. Bilan, fatigue, séance ratée : compare le fichier et mes 7 derniers jours, adapte la semaine, puis donne ma prochaine séance.\nRéponds court, avec des mots simples, sans me juger. S'il manque une donnée, dis-le.\nPas d'avis médical : si je parle d'une douleur, dis-moi d'arrêter la séance et de voir un professionnel de santé avant de reprendre. Douleur dans la poitrine, palpitations, malaise ou essoufflement inhabituel : arrête le plan et dis-moi de consulter. En urgence : 15 ou 112."
-def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False):
+def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False,test=None):
     c=canvas.Canvas(fn,pagesize=(595,842)); c.setTitle('Crée ton coach en 5 étapes'); c.setAuthor('Coach IA de Yo.Maquina'); head(c,'Crée ton coach en 5 étapes','Pour que ChatGPT suive ton plan toute la saison',1,3); y=726
     for i,(t,d,q,h) in enumerate((('Crée le projet','Dans le menu de ChatGPT, à côté de « Projets », touche +. Nom : « Mon coach ».','',72),('Ajoute ton fichier',"Dans le projet : Sources › Ajouter › Importer un fichier, et choisis <font name='B'>3_MON_COACH.md</font>. Attends une minute, le temps que ChatGPT le lise.",'',88),('Colle la consigne',"Sur la page de ton plan, touche <font name='B'>« Copier la consigne »</font>. Puis, dans le projet : menu ⋮ › Modifier les instructions (sur ordinateur : ••• › Paramètres du projet). Colle, puis enregistre.",'',104),('Demande ta séance',"Ouvre une nouvelle discussion dans le projet et écris la phrase. ChatGPT n'arrive pas à lire ton fichier ? Attends une minute, puis repose la question dans une nouvelle discussion.",'Quelle est ma séance du jour dans 3_MON_COACH.md ?',124),('Fais le point le dimanche','Dans le projet :','@tredict Fais le bilan de ma semaine et adapte la suite.',98))):
         B(c,42,y-h,511,h,L); c.setFillColor(J); c.circle(70,y-30,17,0,1); T(c,str(i+1),70,y-36,'B',16,A,'c'); T(c,t,98,y-24,'B',14,A); P(c,d,98,y-31,444,11.5,A)
@@ -183,11 +183,11 @@ def tuto(course=True,fn='4_Tuto_Projet.pdf',trail=False):
         y-=h+9
     P(c,"Le nom des menus peut changer un peu. <font name='B'>Page suivante : les phrases à copier.</font> Pas de montre ? Enlève « @tredict » des phrases.",42,y+1,511,9.5,G); avert(c); c.showPage()
     head(c,'Quoi écrire à ton coach','Copie la phrase, remplace ce qui est entre crochets',2,3); y=728
-    X=[('Chaque semaine',[('Ma séance','Quelle est ma séance du jour dans 3_MON_COACH.md ?'),('Mon bilan','@tredict Fais le bilan de ma semaine et adapte la suite.')]),('Quand la vie change',[('Séance ratée',"@tredict J'ai raté [2 séances] cette semaine. On fait quoi ?"),('Fatigue',"@tredict Je suis fatigué(e), j'ai mal dormi. Adapte ma semaine."),('Autres jours','Cette semaine, je peux courir seulement [mardi et samedi].'),('Vacances','Je ne peux pas courir du [date] au [date]. Adapte mon plan.')]+([('Montagne','Week-end en montagne : combien de D+ au maximum ?')] if trail else [])),('Mes courses',[('Ajouter une course','Ajoute une course préparatoire : [nom], le [date], [distance], [D+]. Est-ce une bonne idée ? Adapte mon plan.'),("Changer d'objectif",'Mon nouvel objectif : [course, date, distance, but]. Feu vert, orange ou rouge ?')]+([("Où j'en suis",'@tredict Est-ce que je suis dans les temps pour mon objectif ?'),('Semaine de course',"C'est ma semaine de course. Donne-moi mon plan : allure, boire, manger, matériel."),('Après la course',"J'ai fini en [temps]. Comment je récupère, et on fait quoi après ?")] if course else [])),('Toutes les 4 semaines',[('La suite','@tredict Regarde ce que j\'ai couru, puis écris les 4 prochaines semaines de mon fichier, jour par jour.')])]
+    X=[('Chaque semaine',[('Ma séance','Quelle est ma séance du jour dans 3_MON_COACH.md ?'),('Mon bilan','@tredict Fais le bilan de ma semaine et adapte la suite.')]+([('Mon test',"J'ai fait mon test : ["+('1 450 m en 6 min' if test[0]=='vma' else '6,5 km en 30 min')+'].')] if test else [])),('Quand la vie change',[('Séance ratée',"@tredict J'ai raté [2 séances] cette semaine. On fait quoi ?"),('Fatigue',"@tredict Je suis fatigué(e), j'ai mal dormi. Adapte ma semaine."),('Autres jours','Cette semaine, je peux courir seulement [mardi et samedi].'),('Vacances','Je ne peux pas courir du [date] au [date]. Adapte mon plan.')]+([('Montagne','Week-end en montagne : combien de D+ au maximum ?')] if trail else [])),('Mes courses',[('Ajouter une course','Ajoute une course préparatoire : [nom], le [date], [distance], [D+]. Est-ce une bonne idée ? Adapte mon plan.'),("Changer d'objectif",'Mon nouvel objectif : [course, date, distance, but]. Feu vert, orange ou rouge ?')]+([("Où j'en suis",'@tredict Est-ce que je suis dans les temps pour mon objectif ?'),('Semaine de course',"C'est ma semaine de course. Donne-moi mon plan : allure, boire, manger, matériel."),('Après la course',"J'ai fini en [temps]. Comment je récupère, et on fait quoi après ?")] if course else [])),('Toutes les 4 semaines',[('La suite','@tredict Regarde ce que j\'ai couru, puis écris les 4 prochaines semaines de mon fichier, jour par jour.')])]
     for t,l in X:
         y=H2(c,t,y)+4
-        for a,b in l: h=27 if pm.stringWidth(b,'B',11)<365 else 41; B(c,42,y-h,511,h,L,7); T(c,a,52,y-17.2,'R',11,G,mx=118); P(c,b,174,y,369,11,A,'B',mh=h-7,vc=h); y-=h+4
-        y-=5
+        for a,b in l: h=27 if pm.stringWidth(b,'B',11)<365 else 41; B(c,42,y-h,511,h,L,7); T(c,a,52,y-17.2,'R',11,G,mx=118); P(c,b,174,y,369,11,A,'B',mh=h-7,vc=h); y-=h+(2 if trail and test else 4)      # page pleine : lignes un peu plus serrées
+        y-=2 if trail and test else 5
     B(c,42,y-47,511,47,J,9); P(c,"<font name='B'>Après chaque changement</font>, écris : « Redonne-moi 3_MON_COACH.md complet et à jour ». Puis remplace l'ancien fichier dans le projet, sinon ton coach oublie.",54,y-8,487,11,mh=36); c.showPage()
     head(c,'À lire avant de courir','Ta sécurité passe avant ton plan',3,3); panneau(c,252,637,90); y=620
     for t,l in (("Ce que c'est",['Un outil gratuit, donné pour information. Le plan est écrit par une IA, à partir de tes données et de tes réponses.',"L'IA peut se tromper, oublier une information ou mal lire tes données. Vérifie avant de suivre.","Yo.Maquina est un coureur amateur. Il n'est ni coach diplômé, ni professionnel de santé. Il ne voit pas ton plan et ne le valide pas."]),('Vois un médecin avant de commencer',['Si tu débutes, si tu reprends après un arrêt, ou si tu as un doute.','Si tu as une maladie, un traitement, une blessure, une douleur qui dure, ou si tu es enceinte.','Si tu as eu, ces 12 derniers mois : douleur dans la poitrine, palpitations, malaise, perte de connaissance, essoufflement inhabituel, respiration sifflante, ou mort subite dans ta famille.','Ton médecin t\'a fixé des limites ? Redis-les à ton coach : elles ne sont pas écrites dans tes fichiers.']),('Pendant une séance',["<font name='B'>Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.</font>",'Autre douleur : arrête la séance et vois un professionnel de santé avant de reprendre. Grosse fatigue : repose-toi.',"Ton ressenti passe toujours avant le plan. Sauter une séance n'est pas un échec."]),('Pour qui',['Réservé aux adultes. Moins de 18 ans : vois avec tes parents et un club.','Pour un vrai suivi, choisis un coach diplômé ou un club.'])):
@@ -232,7 +232,7 @@ OBJ=('forme','debut','5 km','10 km','semi','marathon','trail','ultra','backyard'
 def specif(p,obj,jl=None):
     S=p['semaines']; E=[]; fin=next((i for i,w in enumerate(S) if w['bloc'] in ('Affûtage','Course')),len(S)); F=[i for i in range(max(0,fin-8),fin) if S[i]['bloc']!='Allégée' and any(q[1] for q in S[i]['s'])]
     if len(F)<2 or fin==len(S): return E
-    tx=lambda q:re.sub('[\u00a0\u202f]',' ',str(q[2]).lower()); dur=lambda q:q[3] in ('Dur','Soutenu'); lg=lambda i:max(S[i]['s'],key=lambda q:(q[1],q[0]==jl)); Fh=[i for i in F if any(dur(q) for q in S[i]['s'])]; D=dv(p)
+    tx=lambda q:re.sub('[\u00a0\u202f]',' ',str(q[2]).lower()); dur=lambda q:q[3] in ('Dur','Soutenu'); lg=lambda i:max(S[i]['s'],key=lambda q:(q[1],q[0]==jl)); Fh=[i for i in F if any(dur(q) for q in S[i]['s']) and not any(tx(q).startswith('test') for q in S[i]['s'])]; D=dv(p)
     def faut(n,k,quoi):
         if n<k: E.append(f"séances spécifiques : il faut au moins {k} {quoi}, entre S{F[0]+1} et S{F[-1]+1}. Le plan en a {n}")
     route=obj in ('5 km','10 km','semi','marathon')
@@ -338,12 +338,28 @@ def verifie(p,jours,nb,max_sem,max_long,jour_long,debutant=None,tres_long=None,c
     print('Plan vérifié : 0 erreur' if not E else f'{len(E)} erreur(s) : corrige le plan et relance')
     return E
 WARN='⚠️ **ATTENTION. Ce plan est créé par une IA, qui peut se tromper.** Il ne remplace ni un médecin, ni un coach diplômé. Demande un avis médical avant de commencer si tu débutes, si tu reprends ou au moindre doute. **Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.** Écoute toujours ton ressenti.'
+def _montest(p):
+    """Mon test, et le tableau tout prêt : mon résultat → mes allures. ChatGPT n'a rien à calculer."""
+    k,i=p['test']; N=p.get('niveau') or {}; g=lambda x:f'{x:g}'.replace('.',','); f=lambda m:(lambda s:f'{s//60}:{s%60:02d}/km')(5*int(12*m+.5)); v0,s0=N.get('vite'),N.get('soutenu')
+    if k=='vma':
+        c=round(2*60/(PVMA*v0))/2 if v0 else 14; a=[x/2 for x in range(int(2*max(6,c-(3 if v0 else 6))),int(2*min(25,c+(3 if v0 else 6)))+1)]
+        T_='| Mètres en 6 min | Ma VMA | Allure « VMA » (ou « Fractionné ») | Seuil, seulement si je n\'ai pas encore de chiffre |\n|---|---|---|---|\n'+'\n'.join(f"| {int(100*x)} m | {g(x)} km/h | {f(60/(PVMA*x))} | {f(60/(PSEUIL*x))} |" for x in a)
+    else:
+        c=round(60*s0/5)*5 if s0 else 330; a=range(max(170,c-(60 if s0 else 120)),c+(60 if s0 else 150)+1,5)
+        T_='| Km en 30 min | Allure « Seuil » | « Fractionné », seulement si je n\'ai pas encore de chiffre |\n|---|---|---|\n'+'\n'.join(f"| {g(round(1800/x,2))} km | {f(x/60)} | {f(min(_riegel(3600/x,60,5)/5,x/60-1/12))} |" for x in a)
+    pl=" Mes séances rapides ne sont jamais plus lentes que l'allure de ma course ("+N['course']+")." if N.get('course') else ''
+    return f"""
+## Mon test {'VMA' if k=='vma' else 'seuil'}, semaine {i+1}
+Quand je te donne mon résultat : prends la ligne la plus proche, sans rien calculer. Mets cette allure dans « Mes allures » et dans les séances détaillées, puis redonne-moi ce fichier complet. Ne change ni l'allure de ma course, ni les durées, ni les jours.{pl} Test raté, ou résultat hors du tableau : dis-le et garde mes allures d'avant.
+{T_}
+"""
 def coach_md(p,profil,objectif,vie,fn='3_MON_COACH.md'):
     pret(p)
     S=p['semaines']; l=lambda q:'\n'.join('- '+str(x) for x in ([q] if isinstance(q,str) else q)); jd=lambda i,d:p['debut']+dt.timedelta(7*i+d); v=lambda w:hm(sum(q[1] for q in w['s'])); DD=dv(p); n=lambda x:ms(x,' ')
     den=f"\n## Mon dénivelé\n- Ma course : {n(DD[0])} m de D+ en {hm(DD[1])} prévues, soit {round(60*DD[0]/DD[1])} m de D+ par heure.\n- Mon D+ au départ du plan : {n(DD[2])} m par semaine.\n- Sorties longues au profil de ma course : au moins {round(48*DD[0]/DD[1])} m de D+ par heure.\n- Le D- est le même que le D+ : je reviens à mon point de départ. L'important : courir une descente chaque semaine, d'abord courte et souple, puis plus longue.\n" if DD else ''
-    rp=p.get('reperes') or []; al=p.get('allures') or {}; moi=lambda x:x.replace('ton objectif','mon objectif').replace('de ton plan','de mon plan').replace('ton chrono','mon chrono').replace('tu peux','je peux').replace('tu ne peux','je ne peux').replace('tu ne sprintes','je ne sprinte').replace('tu penses','je pense')
-    den+='\n## Mes allures\n'+l([moi(x) for x in rp]+(['Ces allures valent sur le plat. En côte, au chaud ou fatigué : au ressenti.'] if al else [])+(["L'allure de ma course vient de mon objectif. « Soutenu » (l'allure que je tiens environ 1 h en course) et « vite » (mon allure sur 5 km) viennent de mon niveau du moment. Nouveau chrono sur route : recalcule ces deux-là avec la formule du feu, et ne les monte pas pour coller à mon objectif. Seule exception : jamais plus lentes que l'allure de ma course, si elle dure 1 h ou moins (« soutenu » : si elle dure plus d'1 h)."] if al.get('vite') else ['Sans chrono récent sur route : pas de chiffre pour « soutenu » et « vite », je cours au ressenti.'] if any(x.startswith(('Vite','Soutenu')) for x in rp) else []))+'\n' if rp else ''
+    rp=p.get('reperes') or []; al=p.get('allures') or {}; moi=lambda x:x.replace('ton objectif','mon objectif').replace('de ton plan','de mon plan').replace('ton chrono','mon chrono').replace('tu peux','je peux').replace('tu ne peux','je ne peux').replace('Tu ne peux','Je ne peux').replace('tu ne sprintes','je ne sprinte').replace('tu penses','je pense').replace('ta VMA','ma VMA')
+    den+='\n## Mes allures\n'+l([moi(x) for x in rp]+(['Ces allures valent sur le plat. En côte, au chaud ou fatigué : au ressenti.'] if al else [])+(["L'allure de ma course vient de mon objectif. « Seuil » (l'allure que je tiens environ 1 h en course) et « "+('VMA » (95 % de ma VMA)' if p.get('vma') else 'Fractionné » (mon allure sur 5 km)')+" viennent de mon niveau du moment. Nouveau chrono sur route : recalcule ces deux-là avec la formule du feu, et ne les monte pas pour coller à mon objectif. Seule exception : jamais plus lentes que l'allure de ma course, si elle dure 1 h ou moins (« Seuil » : si elle dure plus d'1 h)."] if al.get('vite') else ['Sans chrono récent sur route, ni VMA, ni seuil : pas de chiffre pour « Seuil » et « Fractionné », je cours au ressenti.'] if any(x.startswith(('Fractionné','Seuil')) for x in rp) else []))+'\n' if rp else ''
+    if p.get('test'): den+=_montest(p)
     o=f"""# MON COACH
 
 > {WARN}
@@ -355,7 +371,7 @@ Tu es mon coach de course à pied. Suis toujours ce fichier. Réponds court, ave
 
 ## Au début de chaque discussion
 Mon plan, c'est ce fichier, et lui seul : mes séances, mes dates et mes allures viennent d'ici. Tredict sert seulement à lire ce que j'ai déjà couru. N'ouvre jamais les séances prévues dans Tredict : ce n'est pas mon plan.
-- Je demande une séance, une allure ou des semaines : réponds avec ce fichier. Si le plan n'a pas commencé, donne-moi sa première séance, avec sa date.
+- Je demande une séance, une allure ou des semaines : réponds avec ce fichier. Si le plan n'a pas commencé, donne-moi sa première séance, avec sa date. D'ici là, je cours comme d'habitude, sans en faire plus.
 - Je demande un bilan, je suis fatigué ou j'ai raté une séance : lis mes 7 derniers jours dans Tredict (@tredict). Sans Tredict : demande-moi ce que j'ai couru. Compare avec ce fichier, adapte la semaine, puis donne-moi ma prochaine séance.
 Après chaque changement, redonne-moi ce fichier complet et à jour, et rappelle-moi de remplacer l'ancien dans le projet.
 
@@ -428,6 +444,7 @@ Des repères tirés d'études et de textes officiels, relus le 24/12/2026. Sers-
 - Séances en côte : elles font progresser des coureurs entraînés (partiel). Courir à l'allure de ma course à l'approche de l'objectif : une pratique de champions, pas une preuve (usage de coach). En montée très raide, marcher coûte moins d'énergie que courir (partiel).
 - Trail : les descentes s'entraînent. Une première descente rend les suivantes moins dures pour les muscles, pendant plusieurs semaines (partiel). Régler le D+ des sorties longues sur celui de la course : usage de coach.
 - Après un marathon : 1 à 2 semaines très calmes (faible). Après un ultra : au moins autant (usage).
+- VMA : la vitesse que je tiens environ 6 min à fond. Mes mètres en 6 min divisés par 100 donnent ma VMA, à 1 km/h près (usage de coach). Seuil : l'allure que je tiens environ 1 h en course. Un test de 30 min à fond l'estime bien (partiel : une étude, 27 coureurs). Un seul test suffit ; jamais si je débute, si je reprends ou si je suis fatigué.
 - Les scores de ma montre (VO2max, récupération, calories) sont des indices, pas des mesures (solide).
 - Période chargée ou vacances : 2 séances par semaine gardent mon niveau plusieurs semaines, si je garde un peu d'intensité (partiel). Mieux vaut réduire qu'arrêter.
 - Après 4 semaines d'arrêt ou plus, ma forme a baissé (partiel) : repars plus bas que ma dernière semaine, puis remonte selon les règles. Après 30 jours d'arrêt pour raison de santé : rappelle-moi que le questionnaire de santé QS-SPORT demande l'accord d'un médecin avant de reprendre.
@@ -443,7 +460,7 @@ Des repères tirés d'études et de textes officiels, relus le 24/12/2026. Sers-
     o+='\n## Les 4 premières semaines, jour par jour\n'
     for i,w in enumerate(S[:4]):
         o+=f"\n### Semaine {i+1} · {w['bloc']} · {v(w)}\n"
-        for j,m,t,it,de,*dp in w['s']: o+=f"- {JR[j]}. {jd(i,j):%d/%m} · {hm(m) if m else 'Jour J'}"+(f' · D+ {n(dp[0])} m' if DD and dp and dp[0] else '')+f" · **{t}** · {it}. {de}\n"
+        for j,m,t,it,de,*dp in w['s']: o+=f"- {JR[j]}. {jd(i,j):%d/%m} · {hm(m) if m else 'Jour J'}"+(f' · D+ {n(dp[0])} m' if DD and dp and dp[0] else '')+f" · **{t}** · {'Assez dur' if it=='Soutenu' else it}. {de}\n"
     open(fn,'w',encoding='utf-8').write(o+'\n## Suivi\nToutes les 4 semaines, note ici ce qui était prévu, fait et changé.\n')
 
 # ---- ÉTAPE 3 (version 7.0) : le feu, la date réaliste, les 3 choix et le plan sont calculés ici, plus jamais de tête
@@ -644,17 +661,21 @@ def _depart(Q,capl,r5):
     """Chrono visé : la sortie longue ne démarre pas à mon maximum, elle y remonte. Seulement si le plan a le temps d'y revenir."""
     l=min(Q['longue'],capl); x=max(int(.6*capl),int(.42*Q['normale']))
     return x if _chrono(Q) and x<l and _att(dict(Q,longue=x))>=max(l,r5) else l
+PVMA=.95; PSEUIL=.85; TDUR={'vma':35,'seuil':50}
 def _allures(Q):
-    """Les allures chiffrées, sur le plat. course : celle de mon objectif (chrono visé, sinon chrono estimé). soutenu : celle que je tiens environ 1 h en course. vite : mon allure sur 5 km. Ces deux-là suivent mon niveau du moment, sans jamais être plus lentes que ma course."""
+    """Les allures chiffrées, sur le plat. course : celle de mon objectif (chrono visé, sinon chrono estimé). soutenu : le seuil, celle que je tiens environ 1 h en course. vite : le fractionné, mon allure sur 5 km, ou 95 % de ma VMA si je la connais. Ces deux-là suivent mon niveau du moment, sans jamais être plus lentes que ma course."""
     o=Q['obj']; c=Q.get('course') or {}; DD=_dniv(Q) if c else None; A={}; km=c.get('km') or 0
     f=lambda mn_,pas:(lambda s:f'{s//60}:{s%60:02d}/km' if 150<=s<=900 else None)(pas*int(60*mn_/pas+.5))
     if o=='trail' and not (DD and DD[0]>=300) and c.get('duree') and km: A['course']=f(c['duree']/km,5)
-    if o not in KMR or not km: return {k:v for k,v in A.items() if v}
-    ref=c.get('ref'); T_=c.get('but') or (_riegel(*ref,km,Q.get('kmsem') or Q['normale']/6.5) if ref else None)
-    if T_: A['course']=f(T_/km,1 if c.get('but') else 5)
-    if ref:
-        v5=_riegel(*ref,5)/5; d1=ref[0]*(60/ref[1])**(1/1.06); so=max(60/d1,v5+1/12)
-        if T_:                                                   # chrono visé plus rapide que mon niveau : jamais une séance « vite » plus lente que ma course
+    ref=c.get('ref') if o in KMR and km else None; T_=None; v5=so=0; vma=Q.get('vma') or 0; se=Q.get('seuil') or 0
+    if o in KMR and km:
+        T_=c.get('but') or (_riegel(*ref,km,Q.get('kmsem') or Q['normale']/6.5) if ref else None)
+        if T_: A['course']=f(T_/km,1 if c.get('but') else 5)
+    if ref: v5=_riegel(*ref,5)/5; d1=ref[0]*(60/ref[1])**(1/1.06); so=max(60/d1,v5+1/12)
+    if se: so=se; v5=min(v5 or _riegel(60/se,60,5)/5,se-1/12)
+    if vma: v5=60/(PVMA*vma); so=max(so or 60/(PSEUIL*vma),v5+1/12)      # fractions de 1 à 3 min : 95 % de la VMA. Seuil inconnu : 85 % de la VMA (usage de coach)
+    if v5:
+        if T_:                                                   # chrono visé plus rapide que mon niveau : jamais une séance de fractionné plus lente que ma course
             va=int(12*T_/km+1e-6)/12                             # aux 5 s, vers le plus rapide
             if T_>60 and so>T_/km: so=va
             if v5>T_/km: v5=va
@@ -665,12 +686,14 @@ def _nomallure(Q):
     o=Q['obj']; c=Q.get('course') or {}
     return f'allure {o}' if o in KMR and c.get('ref') and abs(c.get('km',KMR[o])-KMR[o])<.6 else 'allure de course'
 def _reperes(Q,S):
-    """Ce que veulent dire « soutenu », « vite » et « allure », avec les chiffres quand on les a. Seulement les mots présents dans le plan."""
-    X=' '.join(q[2]+' '+q[4] for w in S for q in w['s'] if q[3] in ('Dur','Soutenu')); A=_allures(Q); L=[]; c=Q.get('course') or {}
-    if 'allure' in X:
+    """Ce que veulent dire les noms des séances, avec les chiffres quand on les a. Seulement les mots présents dans le plan."""
+    X=' '.join(q[2]+' '+q[4] for w in S for q in w['s'] if (q[3] in ('Dur','Soutenu') or ' min allure' in q[2]) and not q[2].startswith('Test')); A=_allures(Q); L=[]; c=Q.get('course') or {}; g=lambda x:f'{x:g}'.replace('.',',')
+    if 'allure' in X or 'Allure' in X:
         n_=_nomallure(Q); L.append(n_[0].upper()+n_[1:]+(f" : {A['course']}, "+('ton objectif.' if c.get('but') or Q['obj']=='trail' else "d'après ton chrono de référence.") if A.get('course') else " : celle que tu penses tenir jusqu'au bout."))
-    if 'soutenu' in X: L.append('Soutenu : '+(f"environ {A['soutenu']}, " if A.get('soutenu') else '')+'tu peux dire quelques mots, pas plus.')
-    if ' vite' in X: L.append('Vite : '+(f"environ {A['vite']}, " if A.get('vite') else '')+'tu ne peux plus parler, mais tu ne sprintes pas.')
+    if 'Seuil' in X: L.append('Seuil : '+(f"environ {A['soutenu']}, " if A.get('soutenu') else '')+'tu peux dire quelques mots, pas plus.')
+    if 'VMA' in X: L.append(f"VMA : environ {A['vite']}, d'après ta VMA de {g(Q['vma'])} km/h. Tu ne peux plus parler." if A.get('vite') else 'VMA : tu ne peux plus parler.')
+    if 'Fractionné' in X: L.append('Fractionné : '+(f"environ {A['vite']}, " if A.get('vite') else '')+'tu ne peux plus parler, mais tu ne sprintes pas.')
+    if 'Côtes' in X: L.append('Côtes : au ressenti. Courtes, tu ne peux plus parler. Longues, tu peux dire quelques mots.')
     return L,A
 def _r5(m,mx=10**9):
     """Une durée affichée, arrondie aux 5 min, sans dépasser mon maximum. Le contrôle garde la durée exacte."""
@@ -681,25 +704,29 @@ def _sdure(Q,m,i,spe,rang,leger=False,j=0):
     o=Q['obj']; c=Q.get('course') or {}; ech=15 if m>=45 else 10; fin=10 if m>=45 else 5; bloc=m-ech-fin; pg=rang//3
     if spe=='cotel' and bloc<16: spe='cote'                     # séance courte : 2 x 5 min ne laissent pas 10 min d'échauffement, donc des côtes courtes
     if spe=='allure':
-        mot=_nomallure(Q); r,k0,k1={'5 km':(3,4,6),'10 km':(4,3,6),'semi':(6,2,5),'marathon':(8,2,5)}.get(o,(5,3,6)); rc=2; quoi=f'à {mot}'; lent='2 min lent'; it='Soutenu'
-    elif spe=='cote': r,k0,k1,rc=2,4,8,2; quoi='en montée'; lent='2 min de descente souple, à petits pas'; it='Dur'
-    elif spe=='cotel': r,k0,k1,rc=5,2,5,3; quoi='en montée, effort soutenu'; lent='3 min de descente souple, à petits pas'; it='Soutenu'
-    elif rang%2: r,k0,k1,rc=8,2,3,2; quoi='soutenu'; lent='2 min lent'; it='Soutenu'
-    else: r,k0,k1,rc=2,4,8,1; quoi='vite'; lent='1 min lent'; it='Dur'
+        mot=_nomallure(Q); r,k0,k1={'5 km':(3,4,6),'10 km':(4,3,6),'semi':(6,2,5),'marathon':(8,2,5)}.get(o,(5,3,6)); rc=2; quoi=f'à {mot}'; nom_=mot[0].upper()+mot[1:]; lent='2 min lent'; it='Soutenu'
+    elif spe=='cote': r,k0,k1,rc=2,4,8,2; quoi='en montée'; nom_='Côtes courtes'; lent='2 min de descente souple, à petits pas'; it='Dur'
+    elif spe=='cotel': r,k0,k1,rc=5,2,5,3; quoi='en montée, effort soutenu'; nom_='Côtes longues'; lent='3 min de descente souple, à petits pas'; it='Soutenu'
+    elif rang%2: r,k0,k1,rc=8,2,3,2; quoi='au seuil'; nom_='Seuil'; lent='2 min lent'; it='Soutenu'
+    else: r,k0,k1,rc=2,4,8,1; quoi='vite'; nom_='VMA' if Q.get('vma') else 'Fractionné'; lent='1 min lent'; it='Dur'
     if bloc//(r+rc)<2 and r>5: r=5                              # séance courte : des fractions plus courtes
     k=max(2,min(k1,k0+pg,bloc//(r+rc)))
     if spe=='allure' and _chrono(Q):
         z=_dose([RAPP[o]] if leger=='course' else [DOSA[o]] if leger else DOSE[o],j,m-17 if o in DOSL and m>=45 else bloc)      # allure semi ou marathon : 12 min d'échauffement et 5 min de retour au calme suffisent, si le temps manque
         if z: k,r=z; rc=2 if r<12 else 3; lent=f'{rc} min lent'; leger=False
     if spe not in ('allure','cote','cotel') and rang>=12 and not leger:      # la dose maximale est atteinte : même travail, sous une autre forme
-        kk,rr,cc=(((3,8,2),(2,12,3),(4,6,2)) if quoi=='soutenu' else ((8,2,1),(5,3,2),(12,1,1)))[(rang//2)%3]
+        kk,rr,cc=(((3,8,2),(2,12,3),(4,6,2)) if quoi=='au seuil' else ((8,2,1),(5,3,2),(12,1,1)))[(rang//2)%3]
         if kk*(rr+cc)<=bloc: k,r,rc=kk,rr,cc; lent=f'{rc} min lent'
     if leger: k=max(2,(k+1)//2)                                 # avant la course : même allure, moitié moins de fractions
     reste=m-k*(r+rc); ech=25 if reste>=50 else 20 if reste>=35 else 15 if reste>=22 else 10 if reste>=15 else max(5,reste-5)      # le reste de la séance se court en footing, après
-    titre=f'{k} x {r} min en montée, retour en descente souple' if spe in ('cote','cotel') else f'{k} x {r} min {quoi}, {lent}'
-    al=_allures(Q).get('course' if spe=='allure' else None if spe in ('cote','cotel') else 'soutenu' if quoi=='soutenu' else 'vite'); ch=f' ({al})' if al and spe=='allure' else f' (environ {al})' if al else ''
+    titre=f'{nom_} : {k} x {r} min, '+('descente souple' if spe in ('cote','cotel') else lent)
+    al=_allures(Q).get('course' if spe=='allure' else None if spe in ('cote','cotel') else 'soutenu' if quoi=='au seuil' else 'vite'); ch=f' ({al})' if al and spe=='allure' else f' (environ {al})' if al else ''
     return titre,it,f"Échauffement : {ech} min facile. Puis {k} fois : {r} min {quoi}{ch} et {lent}. Finis en footing facile, jusqu'à {hm(m)} au total."+(' Pas de longue côte près de chez toi : tapis incliné, ou la même côte plusieurs fois.' if spe=='cotel' else ' En plaine : pont, escaliers ou tapis incliné.' if spe=='cote' and Q.get('plat') else '')
 BIG_=10**9
+def _stest(k,m):
+    """La séance de test, de m minutes : un effort à fond, à la place d'une séance dure."""
+    if k=='vma': return 'Test VMA : 6 min à fond','Dur',f"Sur du plat. Échauffement : 20 min facile. Puis le plus loin possible en 6 min, régulier. Tes mètres divisés par 100 = ta VMA. Finis en footing, jusqu'à {hm(m)} au total. Fatigué ? Décale."
+    return 'Test seuil : 30 min à fond','Dur',f"Sur du plat. Échauffement : {20 if m>=60 else 15} min facile. Puis le plus loin possible en 30 min, régulier. Ton allure moyenne = ton seuil. Finis en footing, jusqu'à {hm(m)} au total. Fatigué ? Décale."
 def _pstd(Q,volume=False):
     o=Q['obj']; n=Q['n']; c=Q.get('course'); nb=Q['nb']; jl=Q['jour_long']; T_=_types(Q); kt=_kt(Q)
     capl=min(Q['max_long'],PLAF.get(o,10**9)); tl=240 if o in ('ultra','backyard') else 150; mxs=Q['max_sem']
@@ -783,7 +810,13 @@ def _pstd(Q,volume=False):
         prev_tl=lf>tl
         S.append(dict(_t=t,_s=[tuple(x) for x in s],_i=i))
     if volume: return S
-    Fh=[w['_i'] for w in S if w['_i'] in F_ and any(x[2]=='dur' for x in w['_s'])]
+    TS=None                                                     # le test : dans les 6 premières semaines, le plus tôt possible après la 1re, à la place d'une séance dure
+    for kd in {'vma':('vma',),'seuil':('seuil','vma')}.get(Q.get('test'),()):
+        TS=next(((kd,w['_i']) for w in S if 1<=w['_i']<=5 and w['_t']=='trav' and w['_i']<fin_fen and next((_r5(x[1],mxs) for x in w['_s'] if x[2]=='dur'),0)>=TDUR[kd]),None)
+        if TS and sum(w['_t']=='trav' and w['_i']!=TS[1] and any(x[2]=='dur' for x in w['_s']) for w in S)<2: TS=None      # plan trop court : les séances de la course passent avant le test
+        if TS: break
+    Q['_test']=TS; itest=TS[1] if TS else -1
+    Fh=[w['_i'] for w in S if w['_i'] in F_ and w['_i']!=itest and any(x[2]=='dur' for x in w['_s'])]
     for k,i in enumerate(Fh):
         if route and (i not in BL and (nb>3 or o in DOSL or k%3!=2) if chro else k%2==0): spe[i]='allure'
     if o in ('trail','ultra') and hill:                        # trail et ultra : une séance en montée chaque semaine de travail, courte puis longue, une fois sur deux
@@ -795,32 +828,41 @@ def _pstd(Q,volume=False):
     if chro:
         for w in S:
             if w['_t'] in ('aff','pre','course'): spe[w['_i']]='allure'
-    out=[]; rang=0; ja=0; jb=0
-    for w in S:
-        i=w['_i']; t=w['_t']; ss=[]
-        bloc='Course' if t=='course' else 'Affûtage' if t=='aff' else 'Allégée' if t in ('all','pre') else ('Travail' if not c else 'Base' if i<max(1,(n-kt)*.45) else 'Spécifique')
-        for d,mx_,k in w['_s']:
-            m=_r5(mx_,capl if d==jl else mxs)
-            if k=='course': ss.append((d,0,f"Course : {c['nom']}"[:50],'Course','Jour J. Pars prudemment, allure régulière.'))
-            elif k=='prep': ss.append((d,0,f"Course : {PR[i]['nom']}"[:50],'Course','Course de préparation : comme une sortie longue, sans te mettre dans le rouge.'))
-            elif k=='dur':
-                prem=not any(z[3] in ('Dur','Soutenu') for z in ss)
-                tt,it,de=_sdure(Q,m,i,spe.get(i) if prem else None,rang,'course' if t=='course' else t in ('aff','pre'),ja); rang+=1; ja+=prem and spe.get(i)=='allure'; ss.append((d,mx_,tt,it,de))
-            elif k=='longue':
-                tt='Sortie longue'
-                if i in F_ or t=='trav':
-                    if o=='backyard': tt='Sortie en boucles de 6,7 km' if m<180 else f'Mini-backyard : {m//60} boucles'
-                    if o=='ultra' and hill: tt+=', marche en montée'
-                    if o in ('marathon','ultra','backyard') and i in RV: tt+=' + ravitaillement'
-                de='Tranquille du début à la fin : tu peux parler.'
-                if o=='ultra' and hill: de+=' Marche vite dans les montées raides.'
-                z=_dose(DOSL[o],jb,.45*m) if i in BL else None
-                if z:
-                    jb+=1; al=_allures(Q).get('course'); tt=tt.replace('Sortie longue',f'Sortie longue, {z[0]} x {z[1]} min {_nomallure(Q)}'); de=f"Tranquille, sauf dans la 2e moitié : {z[0]} fois {z[1]} min à {_nomallure(Q)}"+(f' ({al})' if al else '')+f", avec {2 if z[1]<12 else 3} min lentes entre les deux."
-                if 'ravitaillement' in tt: de+=' Teste ce que tu boiras et mangeras en course.'
-                ss.append((d,mx_,tt,'Facile',de))
-            else: ss.append((d,mx_,'Footing facile','Facile','Tu peux parler en phrases complètes.'))
-        out.append(dict(bloc=bloc,s=ss))
+    def ecrit(dec=0):
+        out=[]; rang=0; ja=0; jb=0
+        for w in S:
+            i=w['_i']; t=w['_t']; ss=[]
+            bloc='Course' if t=='course' else 'Affûtage' if t=='aff' else 'Allégée' if t in ('all','pre') else ('Travail' if not c else 'Base' if i<max(1,(n-kt)*.45) else 'Spécifique')
+            for d,mx_,k in w['_s']:
+                m=_r5(mx_,capl if d==jl else mxs)
+                if k=='course': ss.append((d,0,f"Course : {c['nom']}"[:50],'Course','Jour J. Pars prudemment, allure régulière.'))
+                elif k=='prep': ss.append((d,0,f"Course : {PR[i]['nom']}"[:50],'Course','Course de préparation : comme une sortie longue, sans te mettre dans le rouge.'))
+                elif k=='dur':
+                    prem=not any(z[3] in ('Dur','Soutenu') for z in ss)
+                    if i==itest and prem: ss.append((d,mx_,*_stest(TS[0],m))); rang+=1+dec; continue
+                    tt,it,de=_sdure(Q,m,i,spe.get(i) if prem else None,rang,'course' if t=='course' else t in ('aff','pre'),ja); rang+=1; ja+=prem and spe.get(i)=='allure'; ss.append((d,mx_,tt,it,de))
+                elif k=='longue':
+                    tt='Sortie longue'
+                    if i in F_ or t=='trav':
+                        if o=='backyard': tt='Sortie en boucles de 6,7 km' if m<180 else f'Mini-backyard : {m//60} boucles'
+                        if o=='ultra' and hill: tt+=', marche en montée'
+                        if o in ('marathon','ultra','backyard') and i in RV: tt+=' + ravitaillement'
+                    de='Tranquille du début à la fin : tu peux parler.'
+                    if o=='ultra' and hill: de+=' Marche vite dans les montées raides.'
+                    z=_dose(DOSL[o],jb,.45*m) if i in BL else None
+                    if z:
+                        jb+=1; al=_allures(Q).get('course'); tt=tt.replace('Sortie longue',f'Sortie longue, {z[0]} x {z[1]} min {_nomallure(Q)}'); de=f"Tranquille, sauf dans la 2e moitié : {z[0]} fois {z[1]} min à {_nomallure(Q)}"+(f' ({al})' if al else '')+f", avec {2 if z[1]<12 else 3} min lentes entre les deux."
+                    if 'ravitaillement' in tt: de+=' Teste ce que tu boiras et mangeras en course.'
+                    ss.append((d,mx_,tt,'Facile',de))
+                else: ss.append((d,mx_,'Footing facile','Facile','Tu peux parler en phrases complètes.'))
+            out.append(dict(bloc=bloc,s=ss))
+        return out
+    out=ecrit()
+    if TS:                                                       # après le test, au moins une séance qui s'en sert ; sinon, pas de test
+        sert=lambda o_:sum(q[2].startswith(('VMA','Fractionné') if TS[0]=='vma' else 'Seuil') for w in o_[itest+1:] for q in w['s']); o1=ecrit(1)
+        if sert(o1)>sert(out): out=o1
+        if not sert(out):
+            Q.update(test=None,_test=None,_vain=True); return _pstd(Q)
     return out,T_
 def _pdn(Q,S,T_):
     """Ajoute le D+ de chaque séance (course à 300 m de D+ ou plus)."""
@@ -892,6 +934,9 @@ def _construit(Q,debut,col,R,X):
     if Q['obj']!='debut':
         L_,A_=_reperes(Q2,S)
         if L_: p['reperes']=L_; p['allures']=A_
+        if Q2.get('_test'): p['test']=Q2['_test']; A_=_allures(Q2); p['niveau']=dict(vite=_all(A_.get('vite')),soutenu=_all(A_.get('soutenu')),course=A_.get('course') if (c or {}).get('but') else None)
+        if Q.get('vma'): p['vma']=Q['vma']
+        if Q2.get('_vain'): p['vain']=True
     k=dict(objectif=Q['obj'],jours=sorted(Q['jours']),nb=nb,max_sem=Q['max_sem'],max_long=Q['max_long'],jour_long=Q['jour_long'],
            course=debut+dt.timedelta(7*(n-1)+c.get('jour',Q['jour_long'])) if c else None,longue=Q.get('affilee',0) if Q['obj']=='debut' else Q['longue'],semaine=Q['normale'])
     if c and Q['obj']!='debut' and 'trav' not in _types(Q): k['longue12']=max(Q.get('longue12') or 0,Q['longue'])
@@ -993,14 +1038,14 @@ def _resume(p,k):
     elif k.get('course') and n>3: L.append(f"Ta plus longue sortie : {hm(max(lg))}."+(f" Ton plus gros D+ : {ms(max(dps(w) for w in S),' ')} m par semaine." if dv(p) else ''))
     return '\n'.join(L)
 def etape3(objectif=None,course=None,km=0,dplus=0,boucles=0,but=0,duree=0,ref=None,finir=False,jours=None,nb=0,max_sem=0,max_long=0,jour_long=None,terrain='',
-           longue=0,longue12=0,semaine=0,kmsem=0,dplus_sem=0,affilee=0,plus_longue=None,prep=None,auj=None,regulieres=0,refs=None,**autres):
+           longue=0,longue12=0,semaine=0,kmsem=0,dplus_sem=0,affilee=0,plus_longue=None,prep=None,auj=None,regulieres=0,refs=None,debut=None,vma=0,seuil=0,test=None,**autres):
     """ÉTAPE 3 : le feu, les 3 choix, puis le plan. Renvoie un texte : affiche ce qu'il dit d'afficher et suis ses consignes."""
     g=globals(); g['plan']=None; g['kw']=None; g['infos']={}; g['chronos']=None
-    if autres: return "Nom inconnu : "+', '.join(sorted(autres))+". Les noms exacts : objectif, course, km, dplus, boucles, but, duree, ref, finir, jours, nb, max_sem, max_long, jour_long, terrain, longue, longue12, semaine, kmsem, dplus_sem, affilee, plus_longue, prep, regulieres. Corrige, puis relance etape3. Ne calcule rien de tête."
-    try: return _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_sem,max_long,jour_long,terrain,longue,longue12,semaine,kmsem,dplus_sem,affilee,plus_longue,prep,auj,regulieres,refs)
+    if autres: return "Nom inconnu : "+', '.join(sorted(autres))+". Les noms exacts : objectif, course, km, dplus, boucles, but, duree, ref, finir, jours, nb, max_sem, max_long, jour_long, terrain, longue, longue12, semaine, kmsem, dplus_sem, affilee, plus_longue, prep, regulieres, debut, vma, seuil, test. Corrige, puis relance etape3. Ne calcule rien de tête."
+    try: return _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_sem,max_long,jour_long,terrain,longue,longue12,semaine,kmsem,dplus_sem,affilee,plus_longue,prep,auj,regulieres,refs,debut,vma,seuil,test)
     except ValueError as e: return f"Une valeur est mal écrite : {str(e)[:120]}. Corrige-la, puis relance etape3. Ne calcule rien de tête."
     except Exception as e: return f"Les outils n'ont pas pu calculer ({type(e).__name__}). Vérifie chaque valeur avec l'exemple du prompt (nombres en minutes, dates 'jj/mm/aaaa'), puis relance etape3. Si l'erreur revient, dis-moi que le calcul a échoué : n'invente ni feu ni plan."
-def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_sem,max_long,jour_long,terrain,longue,longue12,semaine,kmsem,dplus_sem,affilee,plus_longue,prep,auj,regulieres=0,refs=None):
+def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_sem,max_long,jour_long,terrain,longue,longue12,semaine,kmsem,dplus_sem,affilee,plus_longue,prep,auj,regulieres=0,refs=None,debut=None,vma=0,seuil=0,test=None):
     M=lambda t:t+' Puis relance etape3. Ne calcule rien de tête.'
     o=_objectif(objectif)
     if not o: return M("objectif : écris exactement 'forme', 'debut', '5 km', '10 km', 'semi', 'marathon', 'trail', 'ultra' ou 'backyard'.")
@@ -1024,7 +1069,12 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
     if not max_sem or not max_long: return M("max_sem et max_long : il manque mon temps maximum pour une séance en semaine, ou pour ma sortie longue, en minutes. Demande-le-moi.")
     if max_sem<20 or max_long<20: return "POUR TOI : avec moins de 20 min par séance, les outils ne construisent pas de plan. Dis-le-moi gentiment et demande-moi si je peux trouver 20 à 30 min. Ne calcule rien de tête."
     if longue>=10 and not semaine: return M("semaine : il manque les minutes de ma semaine normale. Calcule-les avec mes sorties, ou demande-les-moi.")
-    lun=lun0=auj if auj.weekday()==0 else auj+dt.timedelta(7-auj.weekday()); n=0; cdict=None; N_=[]      # lun0 : le lundi d'un plan relancé à une date plus tardive
+    nat=auj if auj.weekday()==0 else auj+dt.timedelta(7-auj.weekday()); debut=_date(debut)      # nat : le premier lundi possible
+    if debut and debut.weekday(): return M(f"debut : le plan commence un lundi, et le {F3(debut)} n'en est pas un. Redemande-moi le lundi.")
+    if debut and debut>nat+dt.timedelta(35): return M(f"debut : le {F3(debut)} est trop loin. Dans plus de 6 semaines, ma forme aura changé : demande-moi un lundi plus proche.")
+    if debut and debut<=nat: debut=None
+    if debut and course and course-dt.timedelta(course.weekday())<debut: return M(f"debut : le {F3(debut)} est après la semaine de ma course. Demande-moi un lundi plus proche.")
+    lun=lun0=debut or nat; n=0; cdict=None; N_=[]      # lun0 : le lundi d'un plan relancé à une date plus tardive
     if o in KMR or o in ('trail','ultra','backyard'):
         if not course: return M("Il manque la date de ma course. Demande-la-moi (jour, mois, année).")
     if course:
@@ -1058,6 +1108,9 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
     tr=_sa(terrain); plat=bool(re.search('plat|tapis',tr) or re.fullmatch(r'[ad ,et]+',tr)) and not re.search(r'cote|montagne|vallon|\bb\b|\bc\b',tr)
     Q=dict(obj=o,n=n,nb=nb,jours=js,jour_long=jl,max_sem=max_sem,max_long=max_long,normale=semaine,longue=longue,longue12=longue12,kmsem=kmsem,affilee=min(affilee,45),dplus_sem=dplus_sem,plat=plat,finir_3A=finir)
     if cdict: Q['course']=dict(cdict,nom=_nomcourse(o if o!='debut' else '5 km',cdict,boucles))
+    vma=_num(vma); seuil=_all(seuil) if isinstance(seuil,str) and re.search(r'\d[:\'’m]\d',seuil) else _num(seuil); test={'vma':'vma','seuil':'seuil'}.get(_sa(test or ''))
+    if vma and not 6<=vma<=25: return M(f"vma : {vma:g} km/h n'est pas possible. Redemande-la-moi, en km/h.")
+    if seuil and not 2.5<=seuil<=12: return M("seuil : cette allure n'est pas possible. Redemande-la-moi, en minutes et secondes par km.")
     Q['refs']=[tuple(_num(v) for v in list(z)[:4])+(0,)*(4-len(z)) for z in refs or []]
     Q['conf']=_conf(Q,int(_num(regulieres or 0)))
     nomc=('un 5 km' if km<=5.05 else f"un {km:g} km".replace('.',',') if (o in KMR and abs(km-KMR[o])>=.6) else NOMC.get(o,'')) if cdict else ''; Q['titre']=_titre(o,cdict,boucles)
@@ -1078,6 +1131,13 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
     N_=[x[1] for x in sorted([x for x in N_ if isinstance(x,tuple)],key=lambda x:x[0])]+[x for x in N_ if not isinstance(x,tuple)]
     if PZ: Q['preps']=sorted(PZ,key=lambda x:x['sem'])
     if course and deb and ZN: N_.append("Le plan pour débuter ne contient pas de course de préparation ("+', '.join(F3(d) for d in sorted({d for z,d in ZN}))+") : on commence par courir sans s'arrêter.")
+    R5=[_riegel(z[0],z[2],5)/5 for z in Q['refs']+([(ref[0],0,ref[1],0)] if ref and o in KMR else []) if z[2] and 3<=z[0]<=45 and z[1]<=10*z[0]]; v5=min(R5) if R5 else 0; kmh=lambda x:f'{x:g}'.replace('.',',')+' km/h'
+    if not deb and o!='debut':                                    # VMA et seuil : gardés s'ils collent avec mes courses. Plus lents que mes chronos : je les crois, c'est plus prudent
+        if vma and v5 and 60/(PVMA*vma)<.85*v5: N_.append(f"Ta VMA de {kmh(vma)} est bien plus rapide que tes courses de référence : j'ai gardé tes chronos pour tes allures. Un test te donnera la bonne."); vma=0
+        if seuil and v5 and seuil<.85*(lambda d:60/d)(5*(60/(5*v5))**(1/1.06)): N_.append("Ton allure au seuil est bien plus rapide que tes courses de référence : j'ai gardé tes chronos pour tes allures. Un test te donnera la bonne."); seuil=0
+        if vma and seuil and seuil<60/(PVMA*vma)+1/12: N_.append("Ton seuil est presque aussi rapide que ta VMA : ce n'est pas possible. J'ai gardé ta VMA."); seuil=0
+        Q.update(vma=vma,seuil=seuil,test=test)
+    if debut: N_.append(f"Tu commences le lundi {F3(debut)}. D'ici là, cours comme d'habitude, sans en faire plus.")
     tete=f"Nous sommes le {F3(auj)}."+(f" Ton plan commence le lundi {F3(lun)}." if lun>=auj else '')+(f" Ta course : le {JR[course.weekday()].lower()}. {F3(course)}, "+(f"dans {n} semaine{'s' if n>1 else ''}, semaine de course comprise." if lun>=auj else 'cette semaine.') if course else '')
     stop="POUR TOI, sans l'afficher : arrête-toi ici et attends mon choix. Ni plan ni fichier pour cette course. {} Si j'insiste pour garder ma course à cette date : garde ta réponse et ces 3 choix. Ne calcule rien de tête : seul etape3 donne le feu, les dates et le plan."
     def realiste(Qx,dep):
@@ -1136,6 +1196,9 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
             globals()['chronos']=dict(ambitieux=amb if amb<reel else None,realiste=reel)
             return (f"À AFFICHER, mot pour mot :\n{tete}\n🔴 PAS POSSIBLE. "+' '.join(R)+("" if X.get('court') else " C'est trop pour une seule préparation.")+" Ce n'est pas un échec. Choisis la suite :\n"+(f"A) Viser {hm(amb)} : ambitieux.\n" if amb<reel else '')+f"B) Viser {hm(reel)} : réaliste.\nC) Préparer cette course sans viser de chrono.\n\n"
                     +stop.format("A ou B : relance etape3 avec ce chrono dans but"+('' if route_ else ' et duree')+". C : relance etape3 sans but"+(', avec finir=True.' if route_ else f', avec duree={reel}.')))
+    if col=='rouge' and debut and not etape2:                      # commencer plus tôt suffirait ?
+        Qt=dict(Q,n=Q['n']+(debut-nat).days//7); Qt.pop('preps',None)
+        if _essai(Qt,nat)[0]!='rouge': R=R+[f"En commençant dès le lundi {F3(nat)}, c'est possible."]
     if col=='rouge':
         na=realiste(Q,n+1 if lun==lun0 else 1); b=choix_b(Q) if Q['obj']!='debut' else None
         da=lun0+dt.timedelta(7*((na or 1)-1)+course.weekday()); av_=f", en visant {hm(globals()['chronos']['realiste'])}" if globals().get('chronos') else ''
@@ -1164,8 +1227,14 @@ def _etape3(objectif,course,km,dplus,boucles,but,duree,ref,finir,jours,nb,max_se
     if _chrono(Q) and n>=8:
         mv=max(sum(q[1] for q in w['s']) for w in p['semaines'])
         if mv<1.05*semaine<_volmax(Q): N_.append(f"Tes choix ({nb} séances, {hm(max_sem)} au plus en semaine) limitent ton plan à {hm(mv)} par semaine : à peu près comme aujourd'hui ({hm(semaine)}). Pour mieux préparer ton chrono, ajoute "+('une séance, ou ' if nb<5 else '')+"15 à 30 min à tes séances de semaine, dans « Tes réponses ».")
+    if test and Q['obj']=='debut': N_.append("Pas de test à fond dans un plan pour débuter : d'abord, courir sans s'arrêter.")
+    elif test:
+        z=p.get('test'); nt={'vma':'VMA','seuil':'seuil'}
+        if p.get('vain'): N_.append(f"Pas de test {nt[test]} dans ton plan : il ne contient aucune séance qui s'en servirait. En côte et à l'allure de ta course, pas besoin.")
+        elif not z: N_.append(f"Ton test {nt[test]} n'est pas dans le plan : "+('ta course est trop proche, garde tes jambes.' if 'trav' not in _types(Q) else f"ton plan ou tes séances sont trop courts. Il faut une séance dure d'au moins {TDUR['vma']} min en début de plan, et du temps pour s'en servir après."))
+        else: N_.append((f"Le test seuil demande une séance de {TDUR['seuil']} min : trop long au début de ton plan. J'ai mis le test VMA à la place. " if z[0]!=test else '')+f"Ton test {nt[z[0]]} est en semaine {z[1]+1}. Après, donne ton résultat à ton coach : il met tes allures à jour.")
     g=globals(); g['plan']=p; g['kw']=k
-    g['infos']=dict(objectif=Q['obj'],choix=o,titre=p['titre'],course=k['course'],feu=col,raisons=R,chiffres=X,etape2=etape2,semaine=semaine,longue=longue,kmsem=kmsem,dplus_sem=dplus_sem,affilee=affilee,plus_longue=plus_longue,but=(Q.get('course') or {}).get('but'),ref=ref,km=km,dplus=dplus,boucles=boucles,jours=js,nb=k['nb'],max_sem=max_sem,max_long=max_long,jour_long=jl,terrain=terrain,plat=plat,debut=lun,erreurs=E,notes=N_)
+    g['infos']=dict(objectif=Q['obj'],choix=o,titre=p['titre'],course=k['course'],feu=col,raisons=R,chiffres=X,etape2=etape2,semaine=semaine,longue=longue,kmsem=kmsem,dplus_sem=dplus_sem,affilee=affilee,plus_longue=plus_longue,but=(Q.get('course') or {}).get('but'),ref=ref,km=km,dplus=dplus,boucles=boucles,jours=js,nb=k['nb'],max_sem=max_sem,max_long=max_long,jour_long=jl,terrain=terrain,plat=plat,debut=lun,erreurs=E,notes=N_,vma=Q.get('vma') or 0,seuil=Q.get('seuil') or 0)
     out=["À AFFICHER, mot pour mot :",tete]+([feu] if feu else [])+N_+[_resume(p,k),"À ajouter chaque semaine : 2 fois 10 à 15 min de renforcement (hanches, gainage) et un peu de mobilité.","Ça te va ? Sinon, dis-moi ce que tu veux changer.",""]
     out.append("POUR TOI, sans l'afficher : attends ma réponse. Si je change mes jours, mon nombre de séances, mes durées, ma date ou mon objectif : relance etape3 avec les nouvelles valeurs. Ne crée aucun fichier avant mon accord. Le plan est dans la variable plan et les valeurs du contrôle dans kw : ne les réécris pas. Ne calcule rien de tête.")
     if etape2: out.append(f"Si j'insiste pour avoir tout de suite le plan de ma course : explique-moi qu'il sera calculé sur mes vraies sorties, le {F3(etape2[0])}, et garde ce plan.")
@@ -1224,6 +1293,8 @@ def _lignes(p,k,I,allure):
     else:
         pr.append(f"Semaine normale : {hm(I['semaine'])}"+(f", {g(round(I['kmsem'],1))} km" if I.get('kmsem') else '')+(f", {ms(I['dplus_sem'],' ')} m de D+" if I.get('dplus_sem') else '')+'.'); pr.append(f"Plus longue sortie des 30 derniers jours : {hm(I['longue'])}.")
         if _all(allure): pr.append(f"Allure facile : {str(allure).strip()[:12]}.")
+    if I.get('vma'): pr.append(f"Ma VMA : {g(I['vma'])} km/h.")
+    if I.get('seuil'): pr.append(f"Mon allure au seuil : {int(I['seuil'])}:{round(60*(I['seuil']%1)):02d}/km.")
     if I.get('refs_txt'): pr.append('Courses de référence : '+I['refs_txt']+'.')
     elif I.get('ref'): pr.append(f"Course de référence : {g(I['ref'][0])} km en {hm(I['ref'][1])}.")
     ob=([f"Ma course : « {I['nom']} », {g(I['km'])} km"+(f", {ms(I['dplus'],' ')} m de D+" if I.get('dplus') else '')+'.']+([f"Chrono visé : {p['titre'].rsplit(' en ',1)[1]}."] if I.get('but') and k['objectif'] in KMR and ' en ' in p['titre'] else []) if I.get('nom') and not e2 else [p['titre']+'.'])+([f"Course le {F3(c)}."] if c else [])+[('Feu : '+p['feu']+' '+p.get('raison','')).strip() if c or e2 else 'Pas de course : pas de feu.']
@@ -1256,7 +1327,7 @@ def fichiers(sorties=0,regulieres=None,km_semaines=None,allure=None,profil=None,
             regulieres=max(0,min(12,int(_num(regulieres))))
         pr,ob,vi=_lignes(p,k,I,allure); ok=lambda l:isinstance(l,(list,tuple)) and l and all(isinstance(x,str) and x.strip() for x in l)
     except Exception as e: return f"Les outils n'ont pas pu préparer les fichiers ({type(e).__name__} : {str(e)[:100]}). Vérifie les valeurs données à fichiers, puis relance une fois."+secours.replace('Dis-le-moi','Si l\'erreur revient, dis-le-moi')
-    F_=[('2_Mon_Plan.pdf',lambda:plan_pdf(p)),('3_MON_COACH.md',lambda:coach_md(p,list(profil) if ok(profil) else pr,ob,list(vie) if ok(vie) else vi)),('4_Tuto_Projet.pdf',lambda:tuto(course=bool(k.get('course')),trail=bool(dv(p)))),
+    F_=[('2_Mon_Plan.pdf',lambda:plan_pdf(p)),('3_MON_COACH.md',lambda:coach_md(p,list(profil) if ok(profil) else pr,ob,list(vie) if ok(vie) else vi)),('4_Tuto_Projet.pdf',lambda:tuto(course=bool(k.get('course')),trail=bool(dv(p)),test=p.get('test'))),
         ('1_Ma_Carte.png',lambda:(lambda a,kc:carte(*a,**kc))(*_carte_auto(p,k,I,sorties,regulieres,km_semaines,allure)))]
     bon=[]; rate=[]
     for nom,f in F_:
@@ -1282,7 +1353,7 @@ FORMAT = """LE PLAN À LA MAIN. Le plan est dans la variable plan. Modifie seule
 1) LE FORMAT DU PLAN :
 plan = dict(titre='Semi en 1 h 50', sous='12 semaines · 3 séances', feu='Réaliste.', raison='Tu vaux environ 1 h 53 aujourd\\'hui. Il te reste 3 minutes à gagner.', debut=dt.date(2026,12,28),
  blocs=['S1 à S4 : la base.','S5 à S10 : allure semi et sorties longues.','S11 et S12 : on réduit pour arriver frais.'], regles=['Facile = tu peux parler en phrases complètes.','Une séance ratée ne se rattrape pas.'],
- semaines=[dict(bloc='Base', s=[(1,45,'2 x 8 min soutenu, 2 min lent','Soutenu',"Échauffement : 15 min facile. Puis 2 fois : 8 min soutenu et 2 min lent. Finis en footing facile, jusqu'à 45 min au total."),(3,40,'Footing facile','Facile','Tu peux parler en phrases complètes.'),(6,70,'Sortie longue','Facile','Tranquille du début à la fin.')])])
+ semaines=[dict(bloc='Base', s=[(1,45,'Seuil : 2 x 8 min, 2 min lent','Soutenu',"Échauffement : 15 min facile. Puis 2 fois : 8 min au seuil et 2 min lent. Finis en footing facile, jusqu'à 45 min au total."),(3,40,'Footing facile','Facile','Tu peux parler en phrases complètes.'),(6,70,'Sortie longue','Facile','Tranquille du début à la fin.')])])
 - debut : toujours un lundi. bloc : exactement un de ces mots : Base, Spécifique, Allégée, Affûtage, Course, Travail, Alternance ou Continu.
 - séance : (jour de 0 lundi à 6 dimanche, minutes, titre court, intensité, explication). Intensité : exactement Facile, Soutenu, Dur ou Course (tout autre mot est refusé). Course : 0 minute. Minutes : un nombre entier.
 - débutant (plan 1B) : 3 séances de 45 min au plus. Titre avec le temps de course : « 8 fois : 1 min de course, 1 min 30 de marche », plus tard « 25 min de course sans arrêt ». Ce temps ne fait jamais plus que doubler d'une semaine à l'autre. Explication : « Avant et après : 5 min de marche rapide. » Un jour de repos entre 2 séances de course ; si mes jours se suivent, une des deux devient « Marche active ». Ajoute dans regles : « Trop dur ? Refais la même semaine. »
@@ -1313,7 +1384,7 @@ LES SÉANCES SPÉCIFIQUES. Dans les 8 semaines avant l'allègement, le plan cont
 - backyard : au moins 2 semaines avec une sortie en boucles de 6,7 km, un départ toutes les heures dès que la durée le permet. Titre avec « boucle ». Exemple : « Mini-backyard : 3 boucles + ravitaillement ».
 - forme et débutant : rien de plus.
 Titres courts : 50 signes au plus.
-Les autres séances dures : du soutenu ou du fractionné classique. Les séances faciles restent faciles.
+Les autres séances dures : du seuil (« Seuil : 2 x 8 min ») ou du fractionné (« Fractionné : 6 x 2 min »). Les séances faciles restent faciles.
 
 2) LE CONTRÔLE :
 print(verifie(plan, **kw))
@@ -1347,7 +1418,7 @@ def etape4():
 def format_plan():
     """Le format du plan, pour le modifier à la main, et les fichiers un par un."""
     return FORMAT
-VERSION = '9.3 du 31/12/2026'
+VERSION = '9.4 du 31/12/2026'
 print('Outils du Coach IA chargés, version ' + VERSION.split(' ')[0] + '. Ne les modifie pas. Étape 3 : print(etape3(...)). Étape 4 : print(etape4()).')
 
 #FIN_OUTILS

@@ -29,6 +29,9 @@ def _lance(rep, auj):
     if len(nums('ref')) == 2 and all(nums('ref')): a['ref'] = tuple(nums('ref'))
     if nums('plus_longue'): a['plus_longue'] = tuple((nums('plus_longue') + [0])[:2]) if nums('plus_longue')[0] else 0
     if isinstance(R.get('refs_l'), list): a['refs'] = [tuple(x) for x in R['refs_l'][:5]]
+    if not vide(R.get('debut')): a['debut'] = R.get('debut')
+    a['vma'] = n('vma'); a['test'] = R.get('test') or None
+    if R.get('seuil'): mi, _, se = str(R['seuil']).partition('-'); a['seuil'] = int(mi) + int(se or 0) / 60
     if not vide(R.get('prep')):
         a['prep'] = []
         for u in str(R.get('prep')).split(';')[:5]:
@@ -48,7 +51,7 @@ def _lance(rep, auj):
             o = I['objectif']; I['nom'] = nom; suite = P['titre'].split(' en ', 1)
             P['titre'] = (f"{nom} en {suite[1]}" if len(suite) == 2 and o not in ('trail', 'ultra') else nom + (f" · {I['km']:g} km".replace('.', ',') if o in ('trail', 'ultra') else ''))[:44]; I['titre'] = P['titre']
             w = P['semaines'][-1]['s']; w[:] = [(*q[:2], f'Course : {nom}'[:50], *q[3:]) if q[3] == 'Course' else q for q in w]
-        P = g['plan']; out['consigne'] = g['CONSIGNE']; out['p'] = dict(titre=P['titre'], sous=P['sous'], feu=P['feu'], raison=P['raison'], debut=P['debut'].isoformat(), reperes=P.get('reperes') or [], chiffres=bool(P.get('allures')), semaines=[dict(bloc=w['bloc'], s=[list(q) for q in w['s']]) for w in P['semaines']])
+        P = g['plan']; out['consigne'] = g['CONSIGNE']; out['p'] = dict(titre=P['titre'], sous=P['sous'], feu=P['feu'], raison=P['raison'], debut=P['debut'].isoformat(), reperes=P.get('reperes') or [], chiffres=bool(P.get('allures')), test=(P.get('test') or [None])[0], semaines=[dict(bloc=w['bloc'], s=[list(q) for q in w['s']]) for w in P['semaines']])
         os.chdir('/mnt/data')
         for f in os.listdir('.'): os.remove(f)
         km = [round(x, 1) for x in nums('km_semaines')]
