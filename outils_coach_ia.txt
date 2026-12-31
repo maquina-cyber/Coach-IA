@@ -1,4 +1,4 @@
-# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.6 du 31/12/2026
+# OUTILS DU COACH IA DE YO.MAQUINA (instagram.com/yo.maquina) - version 9.7 du 31/12/2026
 # Fichier à joindre dans ChatGPT avec le prompt du tuto. Ne le modifie pas.
 
 #DEBUT_OUTILS
@@ -339,7 +339,18 @@ def verifie(p,jours,nb,max_sem,max_long,jour_long,debutant=None,tres_long=None,c
     return E
 WARN='⚠️ **ATTENTION. Ce plan est créé par une IA, qui peut se tromper.** Il ne remplace ni un médecin, ni un coach diplômé. Demande un avis médical avant de commencer si tu débutes, si tu reprends ou au moindre doute. **Douleur dans la poitrine, palpitations, malaise, essoufflement inhabituel : arrête-toi et appelle le 15 ou le 112.** Écoute toujours ton ressenti.'
 def _montest(p):
-    return ''.join(_montest1(p,k,i) for k,i in p['test'])
+    K=[k for k,_ in p['test']]
+    return f"""
+## Réussir mon test
+Quand je te demande ma séance le jour d'un test, donne-moi ces conseils.
+- Où : une piste d'athlétisme, si possible. Un tour du couloir 1 fait 400 m : je compte mes tours. Sinon, un parcours plat, sans arrêt ni carrefour.
+- La veille : repos ou footing facile. J'évite la forte chaleur et le grand vent : je décale plutôt de 1 ou 2 jours, sans coller le test à une autre séance dure.
+- Juste avant : mon échauffement facile, avec 3 accélérations de 20 s à la fin.
+{'''- Test VMA : je pars vite mais sans sprinter, je reste régulier, et j'accélère la dernière minute.
+''' if 'vma' in K else ''}{'''- Test seuil : je pars un peu prudemment, je reste régulier, et j'accélère les 10 dernières minutes.
+''' if 'seuil' in K else ''}- Douleur ou malaise : j'arrête. Le test attendra.
+- Après : je te donne mes mètres (VMA) ou mes kilomètres (seuil).
+"""+''.join(_montest1(p,k,i) for k,i in p['test'])
 def _montest1(p,k,i):
     """Mon test, et le tableau tout prêt : mon résultat → mes allures. ChatGPT n'a rien à calculer."""
     N=p.get('niveau') or {}; g=lambda x:f'{x:g}'.replace('.',','); f=lambda m:(lambda s:f'{s//60}:{s%60:02d}/km')(5*int(12*m+.5)); v0,s0=N.get('vite'),N.get('soutenu')
@@ -730,8 +741,8 @@ def _sdure(Q,m,i,spe,rang,leger=False,j=0):
 BIG_=10**9
 def _stest(k,m):
     """La séance de test, de m minutes : un effort à fond, à la place d'une séance dure."""
-    if k=='vma': return 'Test VMA : 6 min à fond','Dur',f"Sur du plat. Échauffement : 20 min facile. Puis le plus loin possible en 6 min, régulier. Tes mètres divisés par 100 = ta VMA. Finis en footing, jusqu'à {hm(m)} au total. Fatigué ? Décale."
-    return 'Test seuil : 30 min à fond','Dur',f"Sur du plat. Échauffement : {20 if m>=60 else 15} min facile. Puis le plus loin possible en 30 min, régulier. Ton allure moyenne = ton seuil. Finis en footing, jusqu'à {hm(m)} au total. Fatigué ? Décale."
+    if k=='vma': return 'Test VMA : 6 min à fond','Dur',f"Sur piste ou sur du plat. Échauffement : 20 min facile. Puis le plus loin possible en 6 min. Tes mètres divisés par 100 = ta VMA. Finis en footing ({hm(m)} en tout). Fatigué ? Décale."
+    return 'Test seuil : 30 min à fond','Dur',f"Sur piste ou sur du plat. Échauffement : {20 if m>=60 else 15} min facile. Puis le plus loin possible en 30 min. Ton allure moyenne = ton seuil. Finis en footing ({hm(m)} en tout). Fatigué ? Décale."
 def _pstd(Q,volume=False):
     o=Q['obj']; n=Q['n']; c=Q.get('course'); nb=Q['nb']; jl=Q['jour_long']; T_=_types(Q); kt=_kt(Q)
     capl=min(Q['max_long'],PLAF.get(o,10**9)); tl=240 if o in ('ultra','backyard') else 150; mxs=Q['max_sem']
@@ -1455,7 +1466,7 @@ def etape4():
 def format_plan():
     """Le format du plan, pour le modifier à la main, et les fichiers un par un."""
     return FORMAT
-VERSION = '9.6 du 31/12/2026'
+VERSION = '9.7 du 31/12/2026'
 print('Outils du Coach IA chargés, version ' + VERSION.split(' ')[0] + '. Ne les modifie pas. Étape 3 : print(etape3(...)). Étape 4 : print(etape4()).')
 
 #FIN_OUTILS
