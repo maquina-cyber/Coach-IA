@@ -108,7 +108,7 @@ ${MONDE.avant}${MONDE.scene}void main(){vec2 p=vec2(uv.x,1.-uv.y);vec3 c;
   uni(pr) {
     const gl = this.gl, { m } = this.cur, u = pr.u, f = (k, v) => u[k] != null && gl.uniform1f(u[k], v), v3 = (k, v) => u[k] != null && gl.uniform3fv(u[k], v); gl.useProgram(pr.p);
     for (const k of ['s0', 's1', 's2', 's3', 's4', 'sun', 'haze', 'hazeS', 'amb', 'line', 'shore', 'deep']) v3(k, m[k]);
-    for (const k of ['sx', 'sy', 'star', 'moon', 'disc', 'cloud', 'hy', 'sunI', 'ambI', 'hz', 'side', 'fut', 'wl', 'sb', 'sa', 'tree', 'shx', 'shw', 'bk', 'win', 'fol']) f(k, m[k]); if (pr === this.sky) f('hy', m.hs); f('ph', this.phase); f('mr', this.W < this.H ? .030 : .044); f('par', (this.cur.c.cx - 28) * .02); f('ex', m.exp); f('time', this.t); f('asp', this.W / this.H); f('today', this.today); f('grow', this.grow); f('d0', this.d0);
+    for (const k of ['sx', 'sy', 'star', 'moon', 'disc', 'cloud', 'hy', 'sunI', 'ambI', 'hz', 'side', 'fut', 'wl', 'sb', 'sa', 'tree', 'shx', 'shw', 'bk', 'win', 'fol']) f(k, m[k]); if (this.W < this.H) f('sy', Math.min(m.sy, .13 + m.moon * .2)); /* écran en hauteur : le soleil passe sous le titre */ if (pr === this.sky) f('hy', m.hs); f('ph', this.phase); f('mr', this.W < this.H ? .030 : .044); f('par', (this.cur.c.cx - 28) * .02); f('ex', m.exp); f('time', this.t); f('asp', this.W / this.H); f('today', this.today); f('grow', this.grow); f('d0', this.d0);
     u.res != null && gl.uniform2f(u.res, this.cv.width, this.cv.height);
   }
   frame(now) {
