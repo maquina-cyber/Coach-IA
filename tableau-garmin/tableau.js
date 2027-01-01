@@ -179,5 +179,6 @@ function fabriquer(d, connectee, encore) {
       return } }
   finir(d); etat.fini = 1; ranger();
   if (connectee) artefact(); else dire(`Maintenant, ${ENVOI()}. Termine par : « ${etat.page ? 'Voici ta page complète, avec toute ton année' : 'Ouvre le fichier : c\'est ta page'}. Pour la mettre à jour demain, écris-moi ici : mets à jour mon tableau. » ${FIN}`);
-  dire(`Mise à jour, plus tard : node "${__filename}" ${style} --base donnees.json${leger ? ' --leger' : ''}${connectee ? ' --connectee' : ''}`);
+  // git d'abord : une page créée aujourd'hui profite des corrections de demain. Un échec (pas de réseau) laisse la suite se faire
+  dire(`Mise à jour, plus tard, en une seule commande. Elle récupère les corrections du modèle, puis relit Garmin ; si git échoue, continue sans :\ngit -C "${__dirname}" pull -q --ff-only; node "${__filename}" ${style} --base donnees.json${leger ? ' --leger' : ''}${connectee ? ' --connectee' : ''}`);
 })().catch(e => stop(e?.message || String(e)));

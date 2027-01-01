@@ -21,6 +21,7 @@ Glisse ton doigt sur une courbe : chaque valeur s'affiche. Touche une paire de c
 
 1. **Connecte MissingMCP** à Claude : `https://missingmcp.com/garmin/mcp`. Gratuit, à faire une seule fois, sur téléphone ou sur ordinateur.
 2. **Choisis ton style et tes objectifs**, copie le message et colle-le dans Claude. Il lit tes données et t'envoie ta page dans un fichier : tu le touches, elle s'ouvre. Avec un compte gratuit, elle arrive d'abord avec tes trois derniers mois, puis avec toute ton année. Avec un compte Pro ou Max, elle arrive en artefact privé, déjà remplie, et se met à jour toute seule quand tu l'ouvres. Tout peut se faire dans l'appli Claude, sans ordinateur.
+3. **Plus tard**, écris « mets à jour mon tableau » dans la même discussion : Claude relit Garmin et récupère aussi les dernières corrections du modèle. Une page Pro ou Max relit tes chiffres toute seule, mais garde son modèle du premier jour : pour avoir le dernier, recolle le message du tuto.
 
 Le tuto montre chaque écran : ouvre le lien ci-dessus.
 
