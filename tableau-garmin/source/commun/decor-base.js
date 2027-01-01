@@ -1,4 +1,4 @@
-/* Moteur commun des décors : ciel, caméra, reflet dans l'eau, transitions. Chaque style ajoute son monde (MONDE) et ses ambiances (MOODS). */
+/* Moteur commun des décors. Chaque style ajoute son monde (MONDE) et ses ambiances (MOODS). */
 const hex = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 const COLK = ['s0', 's1', 's2', 's3', 's4', 'sun', 'amb', 'haze', 'hazeS', 'line', 'shore', 'deep'], NUMK = ['sunI', 'ambI', 'hz', 'star', 'moon', 'side', 'sx', 'sy', 'disc', 'cloud', 'exp', 'hy', 'win'];
 

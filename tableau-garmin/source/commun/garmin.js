@@ -11,7 +11,7 @@ const Garmin = (() => {
     'get_scheduled_workouts', 'get_workout_by_id', 'get_calendar_events'].filter(o => !SANS.has(o));
   const deux = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   const plus = (s, n) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return iso(new Date(a, m - 1, j + n)) };
-  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d + 1e-7) / 10 ** d; // 8,665 km s'arrondit à 8,67, comme chez Garmin
+  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d + 1e-7) / 10 ** d; // 8,665 donne 8,67
 
   // réponse d'un connecteur → objet JavaScript (ou null si c'est une phrase du genre « No data found »)
   const decoder = r => {
@@ -37,7 +37,7 @@ const Garmin = (() => {
     seuil: R => R.lactate_threshold_speed_mps || R.lactate_threshold_heart_rate_bpm ? { allure: R.lactate_threshold_speed_mps ? ar(1000 / R.lactate_threshold_speed_mps) : null, fc: ar(R.lactate_threshold_heart_rate_bpm), watts: ar(R.functional_threshold_power_watts), date: (R.speed_hr_date || '').slice(0, 10) } : null,
     // compte léger : un total par famille de sport sur 12 mois, { famille: [séances, secondes] }
     groupes: P => { const o = {}; for (const [k, x] of Object.entries(P?.stats_by_activity_type || {})) if (+x?.count > 0) o[k] = [+x.count, Math.round((+x.sum || 0) / 1000)]; return Object.keys(o).length ? o : null },
-    // les totaux de l'année pour le sport de la page, tant que ses sorties ne sont pas toutes lues. Garmin compte en millisecondes et en centimètres
+    // totaux de l'année du sport de la page, si ses sorties ne sont pas toutes lues. Garmin compte en millisecondes et en centimètres
     an: (T, K, H, f) => { const u = P => P?.stats_by_activity_type?.[f]; return +u(T)?.count > 0 ? { n: +u(T).count, s: ar((+u(T).sum || 0) / 1000), km: u(K) ? ar(+u(K).sum / 1e5) : null, dp: u(H) ? ar(+u(H).sum / 100) : null } : null },
     capacite: R => R.tolerance_km ? { max: ar(R.tolerance_km, 1), charge: ar(R.acute_load_km, 1), km: ar(R.distance_km, 1) } : null,
     charge: (T, S, E) => { const v = (T?.trend || []).map(x => [x.date, ar(x.atl), ar(x.ctl), ar(x.optimal_chronic_load_min), ar(x.optimal_chronic_load_max)]); return v.length ? { v, ratio: S?.load_ratio ?? T.trend.at(-1).acwr ?? null, zone: S?.acwr_status ?? T.trend.at(-1).acwr_status ?? '', statut: (S?.training_status_feedback || T.trend.at(-1).training_status || '').replace(/_\d+$/, ''), equilibre: M.equilibre(E) } : null },
@@ -101,7 +101,7 @@ const Garmin = (() => {
     // 1. la forme du jour, seule : c'est elle qui déclenche la demande d'autorisation
     const N0 = D.nuits?.[0]?.[0], N1 = D.nuits?.at(-1)?.[0], nuitDe = !leger ? plus(auj, -13) : neuf ? plus(auj, -6) : tard(plus(auj, -13), N1 || plus(auj, -6)), dormir = () => q('get_sleep_summary_range', { start_date: nuitDe, end_date: auj }); let nuit;
     let R = await q('get_training_readiness', { date: auj }), tot = R !== undefined && !Array.isArray(R); if (tot && leger && (await (nuit = dormir()))?.nights?.some(n => n.date === auj)) tot = false; /* la nuit d'aujourd'hui est là : cette montre n'a pas de score de forme, inutile de redemander la veille */ if (tot) R = await q('get_training_readiness', { date: plus(auj, -1) }); if (!Array.isArray(R)) R = null; if (R) { const f = M.forme(R); if (f) D.forme = { ...f, matins: D.forme?.matins || [] } }
-    // trop tôt dans la journée, la montre n'a encore rien pour aujourd'hui : on prend la veille, comme pour la forme. « le » : le jour de la réponse
+    // tôt le matin, la montre n'a rien pour aujourd'hui : on prend la veille. « le » : le jour de la réponse
     const duJour = async (outil, bon) => { const x = await q(outil, { date: auj }); if (x) x.le = auj; if (x === undefined || bon(x) || !tot) return x; const y = await q(outil, { date: plus(auj, -1) }); if (y) y.le = plus(auj, -1); return y && bon(y) ? y : x };
     // 2. les activités
     const pages = async args => { // la première page dit combien il en reste : on les demande d'un coup

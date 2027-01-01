@@ -13,7 +13,7 @@ const typo = z => { const w = document.createTreeWalker(z, NodeFilter.SHOW_TEXT)
 // ---------- décor ----------
 const val = c => (X.haut ? c.dplus : c.km) || 0, HMIN = () => X.haut ? Math.max(SPORT.plancher?.[0] ?? 6000, ...X.semaines.map(s => s.dp), ...X.courses.map(val)) : Math.max(SPORT.plancher?.[1] ?? 60, ...X.semaines.map(s => s.km), ...X.courses.map(val));
 const semX = d => 52 + ecart(jour(d), X.lundi) / 7;
-// hauteur dans le décor, de 0 à 9. Un objectif géant n'écrase pas les semaines : la plus grosse monte au moins à 5, les autres gardent leurs proportions
+// hauteur dans le décor, de 0 à 9. Même avec un objectif géant, la plus grosse semaine monte au moins à 5
 const hauteur = () => { const H = HMIN(), b = Math.max(0, ...X.semaines.map(X.v)), s = Math.max(5, 9 * b / H); return v => !b ? 9 * v / H : v <= b ? s * v / b : s + (9 - s) * (v - b) / (H - b) };
 function reliefs() { const haut = hauteur(), P = []; let s = 7; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647; X.semaines.forEach((w, i) => { const h = haut(X.v(w)); P.push({ x: i, h, z: 8.5 + 9 * Math.pow(h / 9, .55) + (rn() - .5) * 2.4, r: 1.25 + .80 * h, f: 0, s: i }) }); X.courses.forEach((c, i) => { const v = X.haut ? c.dplus : c.km; if (!v) return; const h = haut(v); P.push({ x: Math.min(100, semX(c.d)), h, z: 9 + 7 * Math.pow(h / 9, .55), r: 1.25 + .80 * h, f: 1, c: i, but: X.buts.includes(c) }) }); return P }
 const signature = () => X.semaines.map(w => Math.round(X.v(w) / 40)).join() + '|' + X.courses.map(c => c.d + (X.haut ? c.dplus : c.km)).join();

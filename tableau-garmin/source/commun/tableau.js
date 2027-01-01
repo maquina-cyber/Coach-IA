@@ -1,4 +1,4 @@
-/* Affichage, commun à tous les styles. Tout vient de donnees.json (ou de la dernière lecture de Garmin) : aucun chiffre n'est écrit ici. */
+/* Affichage, commun à tous les styles. Tout vient de donnees.json ou de Garmin : aucun chiffre n'est écrit ici. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, petit = innerWidth < 700;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -22,11 +22,11 @@ const VITE = SPORT.rythme === 'vitesse', rythme = v => VITE ? nf(v * 3.6, 1) : a
 
 // ---------- 1. ce qu'on calcule à partir des données ----------
 let D, R, X, sortie;
-// compte gratuit : la page sort d'abord avec trois mois. D.attend : ce que Claude n'a pas encore lu ; D.depuis : le premier jour connu ; D.an : les totaux de l'année
+// compte gratuit, page de trois mois. D.attend : pas encore lu ; D.depuis : premier jour connu ; D.an : totaux de l'année
 const attend = k => !!D?.attend?.includes(k), bientot = t => `<p class="info">${t} : <button class="ajout" data-suite>ajoute ton année</button></p>`;
 // données d'exemple : toutes les dates avancent jusqu'à aujourd'hui, la démonstration a toujours l'air du jour
 const avancer = (o, n) => Array.isArray(o) ? o.map(v => avancer(v, n)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [/^\d{4}-\d\d(-\d\d)?$/.test(k) ? avancer(k, n) : k, avancer(v, n)])) : typeof o === 'string' && /^\d{4}-\d\d-\d\d/.test(o) ? Garmin.iso(plus(jour(o), n)) + o.slice(10) : o;
-// sauf l'année passée, qui reste au bon endroit du calendrier : l'UTMB est toujours fin août. Une fois passée, une date revient 52 semaines plus tard, le même jour de la semaine
+// sauf l'année passée : l'UTMB reste fin août. Une date passée revient 52 semaines plus tard, le même jour
 const edition = (t, futur) => { let x = jour(t); while (futur ? x < auj : x >= auj) x = plus(x, futur ? 364 : -364); while (!futur && plus(x, 364) < auj) x = plus(x, 364); return Garmin.iso(x) + t.slice(10) };
 const rejouer = d => { const n = ecart(auj, jour(d.maj)), V = new Set(d.vraies), E = new Map(), A = [], r = d.reglages, bord = Garmin.iso(plus(jour(d.maj), -42));
   for (const a of d.activites) { const t = edition(a[0]), vraie = V.has(a[2]); if (vraie) E.set(a[0].slice(0, 10), t.slice(0, 10)); if (vraie || J(t) < -42) A.push([t, ...a.slice(1)]); if (!vraie && a[0] >= bord) A.push(avancer(a, n)) } // les six dernières semaines suivent la date du jour
@@ -48,6 +48,7 @@ function calculer(brut) {
   x.nuits = (D.nuits || []).map(([d, score, p, l, r, e, fc, hrv]) => ({ d, score, p, l, r, e, fc, hrv, min: p + l + r })); x.nuit = x.nuits.at(-1);
   // 53 semaines et 12 mois, recomptés à partir des activités
   const A = D.activites || [], run = A.filter(a => estCourse(a[1])), lundi = x.lundi = plus(auj, -((auj.getDay() + 6) % 7)), S = x.semaines = Array.from({ length: 53 }, (_, i) => ({ d: plus(lundi, 7 * (i - 52)), km: 0, dp: 0, h: 0, n: 0, top: null }));
+  if (sc != null && run.some(a => !J(a[0]) && a[3] >= 1200)) x.etat.splice(2, 2, 'Séance faite.', 'Bien joué, séance faite.'); // sortie du jour, 20 minutes au moins
   run.forEach(a => { const w = S[Math.floor(ecart(jour(a[0]), S[0].d) / 7)]; if (!w) return; w.km += a[4]; w.dp += a[5]; w.h += a[3] / 3600; w.n++; if (!w.top || SPORT.poids(a) > SPORT.poids(w.top)) w.top = a });
   const M = x.mois = Array.from({ length: 12 }, (_, i) => { const d = new Date(auj.getFullYear(), auj.getMonth() - 11 + i, 1); return { d, k: Garmin.iso(d).slice(0, 7), km: 0, dp: 0, h: 0, n: 0 } }), im = new Map(M.map(m => [m.k, m]));
   run.forEach(a => { const m = im.get(a[0].slice(0, 7)); if (!m) return; m.km += a[4]; m.dp += a[5]; m.h += a[3] / 3600; m.n++ });
@@ -72,7 +73,7 @@ function calculer(brut) {
   x.seances = (D.seances || []).filter(s => J(s[0]) >= 0); x.sorties = (D.sorties || []).filter(s => s.kms?.length); x.sorties.forEach(preparer); x.a0 = A.find(a => estCourse(a[1])); x.der = x.sorties.find(s => !x.a0 || s.d.slice(0, 10) === x.a0[0].slice(0, 10)); /* a0 : la dernière sortie ; der : son détail, s'il est lu */ if (!sortie || !x.sorties.some(s => s.id === sortie.id)) sortie = x.sorties[1] || x.sorties[0]; else sortie = x.sorties.find(s => s.id === sortie.id);
   const s8 = S.slice(-9, -1); x.moy8 = som(s8, s => s.dp) / 8; x.moy8km = som(s8, s => s.km) / 8;
 }
-// une sortie sans tracé détaillé : on reconstruit une courbe à partir des kilomètres. « relatif » : l'altitude part de zéro, elle dessine le terrain mais ne s'affiche pas
+// sortie sans tracé détaillé : courbe refaite avec les kilomètres. « relatif » : l'altitude part de zéro, elle ne s'affiche pas
 function preparer(s) {
   s.sansC ??= s.kms.every(k => k[1] == null); s.sansM ??= s.kms.every(k => k[2] == null); // ce que la montre n'a pas donné ne s'affiche pas
   s.kms.forEach(k => { k[1] ??= s.fc; k[2] ??= 0; k[3] ??= k[2] }); if (!(s.flux?.length > 8)) { s.relatif = 1; let a = 0; s.flux = [[0, s.kms[0][1], 1000 / s.kms[0][0], a]]; s.kms.forEach((k, i) => { a += k[2] / 2; s.flux.push([i + .5, k[1], 1000 / k[0], a]); a += k[2] / 2 - k[3]; s.flux.push([i + 1, k[1], 1000 / k[0], a]) }) }
@@ -204,7 +205,7 @@ const CARTES = {
     return carte(W.total, X.trois ? puce('3 derniers mois') : A.n ? puce(`${nf(A.n)} sortie${A.n > 1 ? 's' : ''}, ${nf(A.h)} h`) : '', `${gros(Math.floor(A.km), 'km')}${!A.jours || D.depuis ? '' : `<p class="info">${W.jours} <b>${A.jours} jours</b>, ${A.jours > 243 ? 'plus de deux sur trois' : A.jours > 170 ? 'presque un sur deux' : A.jours > 110 ? 'un sur trois' : `soit ${nf(A.jours / 52, 1)} par semaine`}.</p>`}<p class="info egal">${debut} <b>${nf(n, Math.round(n * 10) % 10 ? 1 : 0)} ${quoi}</b></p>${g(dessin, 'margin-top:10px;min-height:84px')}`) },
   egal: () => [X.an.dp / 8849, 'fois l’Everest', `${nf(X.an.dp)} m de montée, soit`, 'everest'],
   sports() { const an = periode === 'an', L = an ? X.sports : X.recents, h = v => `${nf(v, v < 9.95 && Math.round(v * 10) % 10 ? 1 : 0)} h`, mx = Math.max(1e-6, ...L.map(s => s.h)), n = som(L, s => s.n);
-    // le relevé léger de Garmin range l'escalade, le yoga ou le rameur avec la musculation : on le dit, le détail est dans les quatre semaines
+    // le relevé léger range l'escalade, le yoga ou le rameur avec la musculation : on le dit, le détail est sur quatre semaines
     const melange = an && !D.sports && D.groupes?.fitness_equipment ? X.recents.filter(s => EN_SALLE.includes(s.nom)).map(s => min1(s.nom)) : [];
     return carte('Mes\u00a0sports', `<div class="seg" role="group" aria-label="Période affichée"><button data-p="an" aria-pressed="${an}">12 mois</button><button data-p="mois" aria-pressed="${!an}">4 semaines</button></div>`, L.length ? `${!an || X.complet ? `${gros(Math.round(som(L, s => s.h)), 'h')}<p class="info">${nf(n)} séance${n > 1 ? 's' : ''} en ${an ? '12 mois' : '4 semaines'}.</p>` : ''}<div class="sports">${L.map(s => `<div data-t="${esc(`${s.nom} : ${h(s.h)}, ${nf(s.n)} séance${s.n > 1 ? 's' : ''}`)}"><span>${esc(s.nom)}</span><i><u style="width:${Math.max(1.5, s.h / mx * 100)}%;--c:${s.moi ? 'var(--or)' : 'rgba(255,255,255,.66)'}"></u></i><b>${h(s.h)}</b></div>`).join('')}</div>${melange.length ? `<p class="pied">« Muscu et salle » comprend aussi : ${esc(melange.join(', '))}. Le détail est dans « 4 semaines ».</p>` : an && !X.complet ? '<p class="pied">Tes autres sports arrivent à la prochaine mise à jour.</p>' : ''}` : an && X.trois ? bientot('Pour voir tes sports sur 12 mois') : vide(an ? 'Aucune activité sur 12 mois.' : 'Aucune activité sur 4 semaines.')) },
   mois() { if (attend('annee')) return carte('Mois par mois', '', '<p class="info">Tes trois derniers mois sont là.</p><p class="rang"><button class="oui" data-suite>Ajouter mon année</button></p>'); const M = X.mois, k = mesure0(), mx = M.reduce((a, m) => m[k] > a[k] ? m : a);
