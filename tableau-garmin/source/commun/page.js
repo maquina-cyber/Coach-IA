@@ -4,7 +4,9 @@ let reglagesPerso = null, vue = '', S = null, sommets = [], etiq = [], plafond =
 // ---------- écrire les écrans, puis dessiner chaque graphique à sa taille ----------
 const ORDRE = ['jour', 'nuit', 'sortie', 'perf', 'entr', 'saison', 'annee'];
 const trace = e => { const w = Math.floor(e.clientWidth), h = Math.floor(e.clientHeight); if (w > 40 && h > 8 && (e._w !== w || e._h !== h || e._f)) { e._w = w; e._h = h; e._f = 0; e.innerHTML = G[e.dataset.g](w, h, e) } };
-const ro = new ResizeObserver(L => L.forEach(x => trace(x.target))), suivre = () => { ro.disconnect(); $$('.g').forEach(e => { e.style.position = 'relative'; ro.observe(e) }) };
+// un tableau trop large pour sa carte se resserre, cran par cran
+const serrer = b => { b.className = 'boite'; for (const c of ['s1', 's2', 's3', 's4']) { if (b.firstElementChild.offsetWidth <= b.clientWidth) break; b.classList.add(c) } };
+const ro = new ResizeObserver(L => L.forEach(x => { const b = x.target.closest('.boite'); if (!b) trace(x.target); else if (b.clientWidth) serrer(b) })), suivre = () => { ro.disconnect(); $$('.g').forEach(e => { e.style.position = 'relative'; ro.observe(e) }); $$('.boite,.boite>*').forEach(e => ro.observe(e)) };
 function ecrire() { ORDRE.forEach(k => $('#v-' + k).innerHTML = ECRANS[k]()); suivre(); bouton(); etatMaj(); typo($('main')) }
 const typo = z => { const w = document.createTreeWalker(z, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, d = n.data.replace(/'/g, '’').replace(/(\d) (h|km|m|min|ms|°C|mai|juin|jours|semaines|ans|watts)(?![a-zà-ÿ])/g, '$1\u00a0$2').replace(/ ([:;?!»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); if (d !== n.data) n.data = d } };
 
