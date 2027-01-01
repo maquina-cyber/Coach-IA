@@ -11,7 +11,7 @@ const Garmin = (() => {
     'get_scheduled_workouts', 'get_workout_by_id', 'get_calendar_events'].filter(o => !SANS.has(o));
   const deux = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   const plus = (s, n) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return iso(new Date(a, m - 1, j + n)) };
-  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d) / 10 ** d;
+  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d + 1e-7) / 10 ** d; // 8,665 km s'arrondit à 8,67, comme chez Garmin
 
   // réponse d'un connecteur → objet JavaScript (ou null si c'est une phrase du genre « No data found »)
   const decoder = r => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QJ+Rrf65eIG02icKCzm03xpaXADdOGSChNDOkYH9rfA=' 'sha256-Z9mZXgevly8q+ZNRqi59rqJrAM/LWEnbiKt6gCM/rIE=' 'sha256-OdXes36+oSIqR/yVxiBXKwQelD6o+o+5+yrYtpq7EnA=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-Ih1WbD+Ix39ZwNfghEBpcu+N7k8EyOvKOLWV3LjJZO4=' 'sha256-QAjh8F7fbsiG3qaAzc3ygEo57sOWRu4tXnhc7ZxqrBE=' 'sha256-B+eksen1iuV+uJcq89FgiYLUj6GsmQShWg5zxCQUJWQ='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QJ+Rrf65eIG02icKCzm03xpaXADdOGSChNDOkYH9rfA=' 'sha256-Z9mZXgevly8q+ZNRqi59rqJrAM/LWEnbiKt6gCM/rIE=' 'sha256-q12+0LYkjAPPqicZU4xynhNiRkQ/OzV1APKkDaYEfzE=' 'sha256-Toxb1XrQV7L4EMuUxUZsGMCok4ZZk1D7wLGvs2sbbfo=' 'sha256-Ih1WbD+Ix39ZwNfghEBpcu+N7k8EyOvKOLWV3LjJZO4=' 'sha256-QAjh8F7fbsiG3qaAzc3ygEo57sOWRu4tXnhc7ZxqrBE=' 'sha256-B+eksen1iuV+uJcq89FgiYLUj6GsmQShWg5zxCQUJWQ='; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Le Massif</title>
 <meta name="description" content="Tableau de bord Garmin pour le trail : chaque semaine de course devient une montagne.">
@@ -244,7 +244,7 @@ const Garmin = (() => {
     'get_scheduled_workouts', 'get_workout_by_id', 'get_calendar_events'].filter(o => !SANS.has(o));
   const deux = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
   const plus = (s, n) => { const [a, m, j] = s.slice(0, 10).split('-').map(Number); return iso(new Date(a, m - 1, j + n)) };
-  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d) / 10 ** d;
+  const ar = (x, d = 0) => x == null || isNaN(x) ? null : Math.round(x * 10 ** d + 1e-7) / 10 ** d; // 8,665 km s'arrondit à 8,67, comme chez Garmin
 
   // réponse d'un connecteur → objet JavaScript (ou null si c'est une phrase du genre « No data found »)
   const decoder = r => {
