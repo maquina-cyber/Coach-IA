@@ -51,9 +51,10 @@ La personne dit oui, écrit « Complète mon tableau », ou « Continue » aprè
 
 ## Mise à jour
 
-Même discussion, dans `~/tableau` :
+Même discussion, dans `~/tableau`. La première ligne récupère les dernières corrections du modèle. Elle échoue ? Continue sans.
 
 ```bash
+git -C "$(dirname "$OUTIL")" pull -q --ff-only
 node "$OUTIL" STYLE --leger --base donnees.json       # gratuit
 node "$OUTIL" STYLE --connectee --base donnees.json   # payant
 ```
